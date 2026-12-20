@@ -10,15 +10,18 @@ All data are open access without any restriction.
 - Dataset page: <https://koreanreference.org/datasets/KOREF1-G-TTAGGA/>
 - Genome browser: <https://koreanreference.org/browser/>
 - Reference materials: <https://koreanreference.org/materials/>
+- Archived release with all tracks and code (Zenodo): <https://doi.org/10.5281/zenodo.22064223>
 
-This repository holds the code used to build the assembly (see [Code in this repository](#code-in-this-repository)).
+This repository holds the code used to build, evaluate and annotate the assembly, and the [figures](figures/README.md) of the article (see [Code in this repository](#code-in-this-repository)).
 
 ## Assembly
 
-| Haplotype | Parent | Sequences | Size | Merqury QV |
+| Haplotype | Parent | Sequences | Size | Consensus quality (QV) |
 |---|---|---|---|---|
-| KOREF1_HAP1 | Paternal | chr1–22, chrY | 2.914 Gb | 81.19 |
-| KOREF1_HAP2 | Maternal | chr1–22, chrX | 3.029 Gb | 79.03 |
+| KOREF1_HAP1 | Paternal | chr1–22, chrY | 2.914 Gb | 67.45 |
+| KOREF1_HAP2 | Maternal | chr1–22, chrX | 3.029 Gb | 67.89 |
+
+QV was computed with Merqury from a hybrid Illumina and HiFi k-mer database (k = 31); it equals about one error per 5.6 Mb (paternal) and 6.2 Mb (maternal).
 
 Haplotypes were separated by trio binning. Hi-C and other orthogonal libraries were used to evaluate the assembly, not to build it.
 
@@ -35,10 +38,10 @@ All files are served over HTTPS from `koreanreference.org`. FASTA, GFF3, BED and
 
 [KOREF1-G-TTAGGA: Personal Genome Annotation](https://koreanreference.org/datasets/koref1-ttagga-genome-annotation/)
 
-- [KOREF1_HAP1.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1/assemblies/KOREF1_HAP1/annotation/genes.gff3.gz)
-- [KOREF1_HAP2.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1/assemblies/KOREF1_HAP2/annotation/genes.gff3.gz)
+- [KOREF1_HAP1.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1.1/assemblies/KOREF1_HAP1/annotation/genes.gff3.gz)
+- [KOREF1_HAP2.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1.1/assemblies/KOREF1_HAP2/annotation/genes.gff3.gz)
 
-Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Liftoff of GENCODE (GRCh38) and the CHM13 annotation.
+Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Liftoff of GENCODE (GRCh38) and the CHM13 annotation. Version 1.1 has 19,368 paternal and 20,219 maternal protein-coding genes. It corrects the names of three HLA-DRB genes and returns 248 genes from `protein_coding` to `unknown_likely_coding`; coordinates and identifiers did not change.
 
 ### Repeat annotation
 
@@ -48,7 +51,7 @@ Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Lif
 - Centromeric satellites (CenSat)
   - [KOREF1_HAP1.alpha_censat.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP1/centromeres/alpha_censat.bed.gz)
   - [KOREF1_HAP2.alpha_censat.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP2/centromeres/alpha_censat.bed.gz)
-- Active centromeres (live α-satellite HOR arrays)
+- Extent of the centromeric satellite region on each chromosome (from the CenSat annotation; not defined by CENP-A or methylation data)
   - [KOREF1_HAP1.alpha_active.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP1/centromeres/alpha_active.bed.gz)
   - [KOREF1_HAP2.alpha_active.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP2/centromeres/alpha_active.bed.gz)
 
@@ -70,9 +73,18 @@ Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Lif
   - [KOREF1_HAP1.ccre_screen_v4.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP1/regulatory/ccre_screen_v4.bed.gz)
   - [KOREF1_HAP2.ccre_screen_v4.bed.gz](https://koreanreference.org/data/releases/korefome-p1-annotation-tracks-v2/tracks/KOREF1_HAP2/regulatory/ccre_screen_v4.bed.gz)
 
+### Assembly quality
+
+The known-issues track marks sequence that may be unreliable (207 entries, 0.28% of the assembly). Check it before interpreting a locus.
+
+- [KOREF1_HAP1.known_issues.bed.gz](https://koreanreference.org/data/releases/korefome-p2-assembly-qc-v1/tracks/KOREF1_HAP1/known_issues/KOREF1_HAP1.known_issues.bed.gz)
+- [KOREF1_HAP2.known_issues.bed.gz](https://koreanreference.org/data/releases/korefome-p2-assembly-qc-v1/tracks/KOREF1_HAP2/known_issues/KOREF1_HAP2.known_issues.bed.gz)
+
+The calls of every assessment tool, hap-mers, and HiFi and ONT read depth are in the [genome browser](https://koreanreference.org/browser/) and in the Zenodo record.
+
 ### Multi-omic data
 
-Sequencing and other omics data from KOREF-S1 (195 experiments across 6 omics layers) are listed in the [data catalog](https://koreanreference.org/catalog/).
+Sequencing and other omics data from KOREF-S1 are listed in the [data catalog](https://koreanreference.org/catalog/).
 
 ## Notes on downloading files
 
@@ -87,7 +99,7 @@ The dataset pages also provide a `manifest.tsv` and a generated verified-fetch s
 
 ## Code in this repository
 
-The scripts that produced the assembly, ordered by pipeline stage. Most scripts generate and submit SGE jobs, and paths are hard-coded to the KOGIC cluster. Treat them as a record of what was run, not a portable pipeline. Details are in [docs/assembly_pipeline.md](docs/assembly_pipeline.md).
+The scripts that produced, evaluated and annotated the assembly, ordered by stage. Most scripts generate and submit SGE jobs. Internal paths were replaced by `/path/to/...`: `/path/to/KOREF` is the project folder and `/path/to/conda` the conda installation. Treat them as a record of what was run, not a portable pipeline. Details are in [docs/assembly_pipeline.md](docs/assembly_pipeline.md).
 
 | Folder | Stage |
 |---|---|
@@ -100,6 +112,9 @@ The scripts that produced the assembly, ordered by pipeline stage. Most scripts 
 | `07_Evaluation/` | Final-assembly QC (Merqury, Hi-C, GCI, CRAQ, Compleasm, SyRI, Flagger) |
 | `08_Gene_Annotation/` | Iso-Seq, CAT and Liftoff gene annotation |
 | `09_Repeat_Annotation/` | RepeatMasker, BISER segmental duplications, centromeres |
+| `10_Evaluation_of_final_assembly/` | Analyses behind the quality values, figures and tables of the article ([script list](10_Evaluation_of_final_assembly/README.md)) |
+| `11_Release_tracks/` | Scripts that made the annotation and quality-control tracks of the release |
+| `figures/` | Main figures of the article (PDF and PNG) with the script of each figure |
 | `common/` · `Archive/` | Shared helpers, and superseded branches |
 
 ## Data reuse and license

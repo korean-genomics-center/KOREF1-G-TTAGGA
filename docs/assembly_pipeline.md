@@ -2,7 +2,7 @@
 
 Detailed notes on the scripts used to build the **KOREF1 telomere-to-telomere diploid assembly** (KOREF_S1, trio-phased), organised by pipeline stage.
 
-The code was written and run by Yoonsung Kwon on the KOGIC SGE cluster. The commit history up to 2026-03-29 is preserved from the original repository (`KOGIC_KOREF_AGGA`). The stage layout below was added afterwards by moving files; script contents are unchanged except for `sys.path` lines (see [Notes](#notes)).
+The code was written and run by Yoonsung Kwon on an SGE cluster. The stage layout below was added afterwards by moving files; script contents are unchanged except for `sys.path` lines (see [Notes](#notes)).
 
 ## Final assembly lineage
 
@@ -37,10 +37,10 @@ The final haplotypes (`Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{1,2}.f
 | `05_Polishing/` | Read alignment, k-mer DB, SV / SNV / manual polishing |
 | `06_Final_Assembly/` | Combined and diploid FASTA generation |
 | `common/` | Shared helpers (`fasta_parser.py`, modified Merqury scripts) |
+| `Archive/` | Superseded or exploratory branches, kept for the record |
 | `07_Evaluation/` | QC of the final assembly (`a`–`i` in run order); `00_Build_QC/` holds QC of intermediate assemblies |
 | `08_Gene_Annotation/` | Iso-Seq preprocessing, Cactus/STAR alignment, CAT, Liftoff, post-processing |
 | `09_Repeat_Annotation/` | RepeatMasker, BISER segmental duplications, alphaAnnotation centromeres |
-| `Archive/` | Superseded or exploratory branches, kept for the record |
 
 ## Stages
 
@@ -86,11 +86,13 @@ Gap closing used a modified TGS-GapCloser: <https://github.com/Yoonsung1203/TGS-
 | R1 | Scaffold split + manual scaffolding from a JSON config | `TGS_GapCloser/run_tgsseqsplit_for_split_scaffold.py`, `Manual_Scaffolding/run_manual_scaffolding_by_config.py` |
 | R2 | Local HiFi assemblies (hap1 chr13, hap2 chr15) | `Local_Assembly_Donor/*`, `TGS_GapCloser/run_tgsgapcloser_with_assemblies.py` |
 | R3 | Unplaced scaffolds | `TGS_GapCloser/run_tgsgapcloser_with_unplaced_scaffolds.py` |
-| R4–R7 | Trio-binned hifiasm / Flye assemblies, contigs filtered to QV≥50 and Hamming ≤0.05 | `Binned_Assembly_Donor/*`, `common/Merqury_modified/filter_contig_by_{qv,hamming}.py`, `run_tgsgapcloser_with_assemblies.py` |
+| R4–R7 | Trio-binned hifiasm / Flye assemblies, contigs filtered to QV > 50 and hap-mer Hamming error < 0.05 (R8 also used two contigs of a Flye assembly of haplotype-binned ONT reads) | `Binned_Assembly_Donor/*`, `common/Merqury_modified/filter_contig_by_{qv,hamming}.py`, `run_tgsgapcloser_with_assemblies.py` |
 | R8 | Manual scaffolding with custom PAF alignments | `Manual_Scaffolding/*` (incl. `run_tgsgapcloser_with_custom_alignment.py`) |
 | R9 | Trio-binned HiFi reads (hap1 `-x lr:hq -w5 -e0`, idy_hard 0.97; hap2 `-x map-hifi`, idy_hard 0.98) | `TGS_GapCloser/run_tgsgapcloser_with_HiFi.py` |
 
 TGS-GapCloser settings shared across rounds: `--ne --tgstype pb --min_idy 0.9 --hard`.
+
+The 46 gaps of the chromosome-scale scaffolds (23 per haplotype), the round and source that closed each of them, its sequence context and its interval in the final assembly are recorded in [`04_Gap_Filling/Gap_Ledger`](../04_Gap_Filling/Gap_Ledger/README.md) (`run_all.sh`; Figure 4 of the article).
 
 ### 05 Polishing
 
@@ -155,7 +157,7 @@ All final-assembly QC was run on the Round8 haplotypes (or their reordered copie
 
 ## Notes
 
-- **Paths are server-specific.** Input, output, tool and `dir_workspace` paths are hard-coded to `/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/...` and were left as they were run. Some scripts reused from other projects still point to their paths: `Archive/Annotation/Repeat_Annotation/*` SRF scripts (Endangered_Jindo_Dog), `Archive/HiC_Scaffolding/*` and `Archive/Local_Assembly/Assemble_missed_telomere_end/*` (Endangered_Goral).
+- **Paths are server-specific.** Input, output, tool and `dir_workspace` paths are hard-coded to `/path/to/KOREF/...` and were left as they were run.
 - **Imports.** Helper modules now live in `common/`. Scripts that used `sys.path.append(Path(__file__).parents[N])` to reach the old repository root now append `<repo>/common` instead. That one line is the only content change made during the reorganisation.
 - **Generators that call other scripts by absolute path** still use the original server layout (e.g. `.../Scripts/Merqury_modified/get_qv_only.sh`).
 - **Not every file in a lineage folder was used in the final round.** `05_Polishing/SV_calling`, `SNV_calling` and `04_Gap_Filling/Manual_Scaffolding` were kept whole so that sibling imports keep working. They may contain helpers that only earlier rounds used.
