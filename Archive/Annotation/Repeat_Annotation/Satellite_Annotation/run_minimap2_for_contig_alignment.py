@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
+PATH_MINIMAP2 = "/path/to/other_project/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -80,24 +80,24 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
     )
     
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Jindo_Dog/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
     
 
     for hap in [1, 2]:
-        path_ref = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Genome_Assembly/Final_Assembly/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
-        # path_qry = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k151.ci20.srf_output.min_length_100.fa"
-        path_qry = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Reference/Repeat_Library/canis_familiaris_clone1_satellite/sequence.fa"
+        path_ref = f"/path/to/other_project/Results/Genome_Assembly/Final_Assembly/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
+        # path_qry = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k151.ci20.srf_output.min_length_100.fa"
+        path_qry = "/path/to/other_project/Resources/Reference/Repeat_Library/canis_familiaris_clone1_satellite/sequence.fa"
         
         
         # jobname = f"Align.Ref.J495799_Child_Assembly_Hap{hap}.QRY_SRF_result.k151.ci20.min100bp.srcN1000000"
 
-        # path_save = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_SRF_result.k151.ci20.min100bp.srcN1000000.Pcf1000r100100.paf"
+        # path_save = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_SRF_result.k151.ci20.min100bp.srcN1000000.Pcf1000r100100.paf"
         
         jobname = f"Align.Ref.J495799_Child_Assembly_Hap{hap}.QRY_known_satellite.srcN1000000"
 
-        path_save = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_known_satellite.srcN1000000.Pcf1000r100100.paf"
+        path_save = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_known_satellite.srcN1000000.Pcf1000r100100.paf"
 
         run(
             path_qry, 

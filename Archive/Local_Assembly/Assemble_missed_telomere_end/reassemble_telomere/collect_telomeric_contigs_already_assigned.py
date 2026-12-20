@@ -6,9 +6,9 @@ from joblib import Parallel, delayed
 
 
 #%%
-path_paf = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Minimap2_Align/Align_Minimap2.REF_Hap1.QRY_Racon_contig_unclustered.mapontPcw5r2ke0nolongjoin.idy95align1000hang1000000a2h0.paf"
+path_paf = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Minimap2_Align/Align_Minimap2.REF_Hap1.QRY_Racon_contig_unclustered.mapontPcw5r2ke0nolongjoin.idy95align1000hang1000000a2h0.paf"
 
-path_save_aligned_ratio = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Minimap2_Align/Align_Minimap2.REF_Hap1.QRY_Racon_contig_unclustered.mapontPcw5r2ke0nolongjoin.idy95align1000hang1000000a2h0.alignment_ratio.txt"
+path_save_aligned_ratio = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Minimap2_Align/Align_Minimap2.REF_Hap1.QRY_Racon_contig_unclustered.mapontPcw5r2ke0nolongjoin.idy95align1000hang1000000a2h0.alignment_ratio.txt"
 
 n_jobs = 64
 

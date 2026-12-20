@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_TGSGAPCLOSER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/TGSGapcloser/TGSGapcloser_1.2.1_Modifiy/TGS-GapCloser/tgsgapcloser"
+PATH_TGSGAPCLOSER = "/path/to/KOREF/Resources/Tools/TGSGapcloser/TGSGapcloser_1.2.1_Modifiy/TGS-GapCloser/tgsgapcloser"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -69,18 +69,18 @@ def run(path_scaffolds, path_reads, path_output_prefix, dir_tmp, dir_shell, dir_
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_hap_to_parental = {
         1:'p',
         2:'m'
     }
     
-    path_scaffolds = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round7.Flye_Hifi_Bin0/Hap1/CuratedDraftASM.KOREF_S1.Trio_Specific.hap1.Round7.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.scaff_seqs"
+    path_scaffolds = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round7.Flye_Hifi_Bin0/Hap1/CuratedDraftASM.KOREF_S1.Trio_Specific.hap1.Round7.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.scaff_seqs"
 
-    path_reads = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/custom_data_for_gapclosing.maphifiPw5s100c.contigs_gathered.fasta"
+    path_reads = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/custom_data_for_gapclosing.maphifiPw5s100c.contigs_gathered.fasta"
 
-    path_output_prefix = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/CuratedDraftASM.KOREF_S1.Trio_Specific.hap1.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff"
+    path_output_prefix = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/CuratedDraftASM.KOREF_S1.Trio_Specific.hap1.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff"
 
     assert os.path.exists(path_scaffolds), path_scaffolds
     assert os.path.exists(path_reads), path_reads

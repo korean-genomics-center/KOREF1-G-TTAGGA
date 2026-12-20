@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_GCI = "/BiO/Access/yoonsung/anaconda3/envs/gci/bin/GCI"
+PATH_GCI = "/path/to/conda/envs/gci/bin/GCI"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -71,19 +71,19 @@ if __name__ == "__main__":
         2:'m'
     }
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     for hap in [1, 2]:
         
         trioset = f"{dict_hap_to_parental[hap]}0a"
         
-        path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
         
-        path_hifi_winnowmap2_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{trioset}.sorted.bam"
-        path_hifi_minimap2_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{trioset}.bam2paf.sorted.paf"
-        path_ont_winnowmap2_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{trioset}.sorted.bam"
-        path_ont_minimap2_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{trioset}.bam2paf.sorted.paf"
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{trioset}"
+        path_hifi_winnowmap2_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{trioset}.sorted.bam"
+        path_hifi_minimap2_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{trioset}.bam2paf.sorted.paf"
+        path_ont_winnowmap2_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{trioset}.sorted.bam"
+        path_ont_minimap2_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{trioset}.bam2paf.sorted.paf"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{trioset}"
 
         assert os.path.exists(path_reference)
         assert os.path.exists(path_hifi_minimap2_paf)

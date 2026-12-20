@@ -2,8 +2,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_WINNNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/winnowmap"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_WINNNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/winnowmap"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,12 +66,12 @@ def run(path_fasta_qry, path_fasta_ref, path_ref_merylcount, qry_type, path_save
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    path_pacbio_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
-    path_ont_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_pacbio_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_ont_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{parental}.fq.gz"
         
-    dir_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2"
+    dir_save = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2"
 
     list_qry_fasta = [
         ("map-ont", path_ont_file_format, "ONT_UL.Filter_L50kb_QV20_Q30Perc80"),
@@ -81,8 +81,8 @@ if __name__ == "__main__":
     # for parental in ['m', 'p']:
     for hap in [1, 2]:
         
-        path_fasta_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.with_teloboth.hap{hap}.RagTag_with_Telomere_Assign.minimap2_latest.CHM13.n_pseudo_telorepeat5.fasta"
-        path_ref_merylcount = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/MerylDB/KOREF_DraftASM.Hap{hap}.repetitive_k15.txt"
+        path_fasta_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.with_teloboth.hap{hap}.RagTag_with_Telomere_Assign.minimap2_latest.CHM13.n_pseudo_telorepeat5.fasta"
+        path_ref_merylcount = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/MerylDB/KOREF_DraftASM.Hap{hap}.repetitive_k15.txt"
         for parental in ['a', '0', 'm', 'p']:
             for qry_type, path_qry_format, jobname_suffix in list_qry_fasta:
                 path_fasta_qry = path_qry_format.format(parental = parental)

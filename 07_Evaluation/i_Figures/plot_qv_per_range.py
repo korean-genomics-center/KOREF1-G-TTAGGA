@@ -9,8 +9,8 @@ from matplotlib.gridspec import GridSpec
 k=21
 window = 10000
 #%%
-path_qv_total_result_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{{hap}}.k{k}.perseq.qv"
-path_qv_per_window_result_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{{hap}}.QV_per_window.k{k}.chunked.{window}.qv"
+path_qv_total_result_format = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{{hap}}.k{k}.perseq.qv"
+path_qv_per_window_result_format = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{{hap}}.QV_per_window.k{k}.chunked.{window}.qv"
 
 #%%
 dict_table_qv_total = dict()

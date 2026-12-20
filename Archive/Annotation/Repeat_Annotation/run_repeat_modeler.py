@@ -2,7 +2,7 @@ import os, time
 import subprocess
 from copy import deepcopy
 
-PATH_REPEATMODELER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/RepeatMasker/RepeatModeler_v2.0.7/RepeatModeler-2.0.7/RepeatModeler"
+PATH_REPEATMODELER = "/path/to/KOREF/Resources/Tools/RepeatMasker/RepeatModeler_v2.0.7/RepeatModeler-2.0.7/RepeatModeler"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -81,7 +81,7 @@ def run(path_db, path_save_log, dir_tmp, dir_shell, dir_log, jobname, n_jobs, ho
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -94,8 +94,8 @@ if __name__ == "__main__":
     }
     
     for hap in [1, 2]:
-        path_db = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatModeler/Hap{hap}/DB/KOREF1_{dict_hap_to_trio[hap]}_v1"
-        path_save_log = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatModeler/Hap{hap}/DB/KOREF1_{dict_hap_to_trio[hap]}_v1.run_repeatmodeler.rerun_repeatmasker.log"
+        path_db = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatModeler/Hap{hap}/DB/KOREF1_{dict_hap_to_trio[hap]}_v1"
+        path_save_log = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatModeler/Hap{hap}/DB/KOREF1_{dict_hap_to_trio[hap]}_v1.run_repeatmodeler.rerun_repeatmasker.log"
     
         jobname = f"RepeatModeler_KOREF_ASM_Hap{hap}"
         

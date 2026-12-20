@@ -2,8 +2,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_WINNNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_WINNNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,27 +66,27 @@ def run(path_fasta_qry, path_fasta_ref, path_ref_merylcount, qry_type, path_save
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_qry_fastq = {
         "ONT_10kb_QV15" : {
             "preset" : "map-ont",
-            "path":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.fastq"
+            "path":"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.fastq"
         },
         "HiFi_1kb_QV20" : {
             "preset" : "map-pb",
-            "path":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
+            "path":"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
         }
     }
 
     for datatype in dict_qry_fastq.keys():
                 
-        path_fasta_ref = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Diploid_Fasta/FinalASM.KOREF_S1.Trio_Specific.Diploid.Reordered.fasta"
-        path_ref_merylcount = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Diploid_Fasta/MerylDB/KOREF_FinalASM.Diploid.kmer15.repetitive_k15.txt"
+        path_fasta_ref = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Diploid_Fasta/FinalASM.KOREF_S1.Trio_Specific.Diploid.Reordered.fasta"
+        path_ref_merylcount = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Diploid_Fasta/MerylDB/KOREF_FinalASM.Diploid.kmer15.repetitive_k15.txt"
 
         path_fasta_qry = dict_qry_fastq[datatype]["path"]
 
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Winnowmap_Align/Winnowmap_Align.Ref_KOREF_FinalASM_Diploid.Qry_{datatype}.bam"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Winnowmap_Align/Winnowmap_Align.Ref_KOREF_FinalASM_Diploid.Qry_{datatype}.bam"
 
         assert os.path.exists(path_fasta_qry)
         assert os.path.exists(path_fasta_ref)

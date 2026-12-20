@@ -2,9 +2,9 @@
 import subprocess, os, time
 from copy import deepcopy
 
-DIR_HIFIADAPTERFILT = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/HiFiAdapterFilt"
-DIR_BLAST = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/BLAST/ncbi-blast-2.16.0+/bin"
-DIR_BAMTOOLS = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/Bamtools/bamtools/build/src"
+DIR_HIFIADAPTERFILT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/HiFiAdapterFilt"
+DIR_BLAST = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/BLAST/ncbi-blast-2.16.0+/bin"
+DIR_BAMTOOLS = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Tool/HiFiAdapterFilt/Bamtools/bamtools/build/src"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -76,11 +76,11 @@ def run_job(prefix_input, prefix_save, n_jobs, jobsuffix, dir_tmp, dir_shell, di
     )
 
 if __name__ == "__main__":
-    workspace = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Analysis/Adapter_Filt_Pacbio"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Adapter_Filt_Pacbio"
     
     run_job(
-        prefix_input = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.converted",
-        prefix_save = f"/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Adapter_Trimmed/CHM13",
+        prefix_input = "/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.converted",
+        prefix_save = f"/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Adapter_Trimmed/CHM13",
         n_jobs = 16,
         jobsuffix = f"CHM13_m64062_190803_042216",
         dir_tmp = os.path.join(workspace, "tmp"),
@@ -89,7 +89,7 @@ if __name__ == "__main__":
     )
 
 if __name__ == "__main2__":
-    workspace = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Analysis/Adapter_Filt_Pacbio"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Adapter_Filt_Pacbio"
     
     list_bam_names = [
         "KOREF-S1_Blood_WGS_Sequel-II_20190614_FC00",
@@ -103,8 +103,8 @@ if __name__ == "__main2__":
     for name in list_bam_names:
     
         run_job(
-            prefix_input = f"/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.converted",
-            prefix_save = f"/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Adapter_Trimmed/{name}",
+            prefix_input = f"/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.converted",
+            prefix_save = f"/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Adapter_Trimmed/{name}",
             n_jobs = 16,
             jobsuffix = f"KOREFS1_PB_{name}",
             dir_tmp = os.path.join(workspace, "tmp"),

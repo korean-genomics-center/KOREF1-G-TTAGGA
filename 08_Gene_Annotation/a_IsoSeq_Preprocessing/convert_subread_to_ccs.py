@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_CCS = "/BiO/Access/yoonsung/anaconda3/envs/pacbio/bin/ccs"
+PATH_CCS = "/path/to/conda/envs/pacbio/bin/ccs"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -65,10 +65,10 @@ def run_job(path_bam, path_save, jobsuffix, dir_tmp, dir_shell, dir_log, n_jobs 
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Analysis/CAT_Annotation/Subread_to_CCS"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/CAT_Annotation/Subread_to_CCS"
     
-    path_bam = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/KOREF1_Iso-Seq/Celline_Sequel/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.subreads.bam"
-    path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Subread_to_CCS/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.bam"
+    path_bam = "/path/to/KOREF/Resources/KOREF1_Iso-Seq/Celline_Sequel/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.subreads.bam"
+    path_save = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Subread_to_CCS/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.bam"
     
     
     for fc in range(5):

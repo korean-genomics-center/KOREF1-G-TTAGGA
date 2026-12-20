@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_SAMTOOLS = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
+PATH_SAMTOOLS = "/path/to/other_project/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,7 +65,7 @@ def run(path_input_bam, path_output_bam, dir_tmp, dir_shell, dir_log, jobname, n
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     dict_hap_to_parental = {
         1:"p",
@@ -80,9 +80,9 @@ if __name__ == "__main__":
     curr_time = int(time.time())
 
     for hap in [1, 2]:
-        path_input_bam = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5._KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.bam"
+        path_input_bam = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/sample.Merged.HiC_reads.fastp.trim_F15_T5._sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.bam"
 
-        path_output_bam = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5._KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.bam"
+        path_output_bam = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/sample.Merged.HiC_reads.fastp.trim_F15_T5._sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.bam"
 
         assert os.path.exists(path_input_bam)
         run(

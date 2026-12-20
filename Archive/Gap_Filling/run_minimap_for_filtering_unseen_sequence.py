@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -81,7 +81,7 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -100,12 +100,12 @@ if __name__ == "__main__":
                 # triobin = dict_hap_to_parental[hap]
                 triobin = additional_bin
 
-                path_qry = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.fasta"
-                path_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat{telorepeat}/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.hap{hap}.Assigned_with_CHM13.n_pseudo_telorepeat{telorepeat}.GapFilling.Unplaced_Scf.SeqSplit.contig"
+                path_qry = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.fasta"
+                path_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat{telorepeat}/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.hap{hap}.Assigned_with_CHM13.n_pseudo_telorepeat{telorepeat}.GapFilling.Unplaced_Scf.SeqSplit.contig"
                 
                 jobname = f"Align.ONT_UL.triobin_{triobin}.Ref_Chromosome_Assigned.hap{hap}.n_pseudo_telorepeat{telorepeat}"
 
-                path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat{telorepeat}/Minimap2_Align.Ref_CuratedDraftASM.Trio_Specific.hap{hap}.n_pseudo_telorepeat{telorepeat}.GapFilling.Unplaced_Scf.SeqSplit.Qry_ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_{triobin}.mapont.paf"
+                path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat{telorepeat}/Minimap2_Align.Ref_CuratedDraftASM.Trio_Specific.hap{hap}.n_pseudo_telorepeat{telorepeat}.GapFilling.Unplaced_Scf.SeqSplit.Qry_ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_{triobin}.mapont.paf"
 
                 assert os.path.exists(path_qry)
                 assert os.path.exists(path_ref)

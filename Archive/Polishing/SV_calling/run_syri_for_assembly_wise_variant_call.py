@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_SYRI = "/BiO/Access/yoonsung/anaconda3/envs/syri/bin/syri"
+PATH_SYRI = "/path/to/conda/envs/syri/bin/syri"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -91,7 +91,7 @@ def run(path_bam, path_ref, path_qry, output_prefix, dir_tmp, dir_shell, dir_log
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:"p",
@@ -110,10 +110,10 @@ if __name__ == "__main__":
 
     for hap in [1, 2]:
 
-        path_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Align_Minimap2.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.bam"
-        path_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
-        path_qry = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{dict_hap_exchange[hap]}.fasta"
-        output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Syri_Call/Variant_Call.Syri.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.SV"
+        path_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Align_Minimap2.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.bam"
+        path_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+        path_qry = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{dict_hap_exchange[hap]}.fasta"
+        output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Syri_Call/Variant_Call.Syri.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.SV"
 
         jobname_suffix = f"Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}"
 

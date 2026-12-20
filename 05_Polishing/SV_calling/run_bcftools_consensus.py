@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_BCFTOOLS = "/BiO/Access/yoonsung/anaconda3/envs/bcftools/bin/bcftools"
+PATH_BCFTOOLS = "/path/to/conda/envs/bcftools/bin/bcftools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,7 +65,7 @@ def run(path_reference, path_vcf, path_save, dir_tmp, dir_shell, dir_log, jobnam
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:'p',
@@ -76,9 +76,9 @@ if __name__ == "__main__":
 
     for filter_mode in ["polish.polish", "loose.filter", "strict.filter"]:
         for hap in [1, 2]:
-            path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round4/Round7.Manual_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R7.Man.hap{hap}.fasta"
-            path_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SV_Call/SV_Call_Merged/Merged_Call/Merfin/SV_Call.KOREF_PolishedASM_Round8_SV.hap{hap}.hifi_ont.sametrio.filtered.iris.final_evaluated.indel_only.additional_support_of_unclassified_reads_on_depth_5.manual_curation.filter_overlap.merfin_{filter_mode}.vcf"
-            path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/Test_merfin_mode/{filter_mode}/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.merfin_{filter_mode}.fasta"
+            path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round4/Round7.Manual_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R7.Man.hap{hap}.fasta"
+            path_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SV_Call/SV_Call_Merged/Merged_Call/Merfin/SV_Call.KOREF_PolishedASM_Round8_SV.hap{hap}.hifi_ont.sametrio.filtered.iris.final_evaluated.indel_only.additional_support_of_unclassified_reads_on_depth_5.manual_curation.filter_overlap.merfin_{filter_mode}.vcf"
+            path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/Test_merfin_mode/{filter_mode}/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.merfin_{filter_mode}.fasta"
 
             assert os.path.exists(path_reference)
             assert os.path.exists(path_vcf)

@@ -5,8 +5,8 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parents[2] / "common"))
 from fasta_parser import *
 # %%
-path_grch38 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/GRCh38/NCBI_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.fna"
-path_save_renamed_primary = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/GCF_000001405.40_GRCh38.p14_genomic.major_chromosome.id_conv.fa"
+path_grch38 = "/path/to/KOREF/Resources/ReferenceGenome/GRCh38/NCBI_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.fna"
+path_save_renamed_primary = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/GCF_000001405.40_GRCh38.p14_genomic.major_chromosome.id_conv.fa"
 
 
 #%%

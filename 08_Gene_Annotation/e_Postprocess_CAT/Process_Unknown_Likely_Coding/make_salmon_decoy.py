@@ -28,12 +28,12 @@ if __name__ == "__main__":
         2:"chrX"
     }
 
-    path_mitochr = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/Mitochondria_Assembly/final_mitogenome.fasta"
+    path_mitochr = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/Mitochondria_Assembly/final_mitogenome.fasta"
     mitochrname = "chrM"
 
-    path_genome_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+    path_genome_format = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
 
-    path_save_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.decoy.fa"
+    path_save_format = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.decoy.fa"
 
     for hap in [1, 2]:
         anotherhap = dict_hap_exchange[hap]

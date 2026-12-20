@@ -2,7 +2,7 @@ import os, time, math
 import subprocess
 from copy import deepcopy
 
-PATH_REPEATMASKER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/RepeatMasker/RepeatMasker_v4.2.2/RepeatMasker/RepeatMasker"
+PATH_REPEATMASKER = "/path/to/KOREF/Resources/Tools/RepeatMasker/RepeatMasker_v4.2.2/RepeatMasker/RepeatMasker"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -82,7 +82,7 @@ def run(path_fasta, dir_out, dir_tmp, dir_shell, dir_log, jobname, n_jobs, hostn
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -90,8 +90,8 @@ if __name__ == "__main__":
     }
     
     for hap in [1]:
-        path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker.rerun/Hap{hap}"
+        path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker.rerun/Hap{hap}"
         
         jobname = f"RepeatMasker_KOREF_ASM_Hap{hap}"
         

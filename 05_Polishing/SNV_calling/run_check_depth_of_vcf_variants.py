@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_SCRIPT = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Polishing/SNV_calling/check_depth_of_vcf_variants.py"
+PATH_SCRIPT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Polishing/SNV_calling/check_depth_of_vcf_variants.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -63,7 +63,7 @@ def run(path_vcf, path_mosdepth, path_output, dir_tmp, dir_shell, dir_log, jobna
     
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_tgs_to_name = {
         "HiFi":"PacBio_HiFi_ccs_converted.Filter_L1000_QV20",
@@ -78,11 +78,11 @@ if __name__ == "__main2__":
     
     for hap in [1, 2]:        
         for tgs_type, tgs_name in dict_tgs_to_name.items():
-            path_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_for_Evaluation/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.{tgs_type}.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.Multiallelic_Norm.VAF05.NonHomRef.vcf.gz"
+            path_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_for_Evaluation/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.{tgs_type}.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.Multiallelic_Norm.VAF05.NonHomRef.vcf.gz"
             
-            path_mosdepth = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{dict_hap_to_parental[hap]}.per-base.bed.gz"
+            path_mosdepth = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{dict_hap_to_parental[hap]}.per-base.bed.gz"
             
-            path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_for_Evaluation/Aligned_Depth.hap{hap}.{tgs_type}.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.Multiallelic_Norm.VAF05.NonHomRef.on_triobin_{dict_hap_to_parental[hap]}.tsv"
+            path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_for_Evaluation/Aligned_Depth.hap{hap}.{tgs_type}.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.Multiallelic_Norm.VAF05.NonHomRef.on_triobin_{dict_hap_to_parental[hap]}.tsv"
             
             assert os.path.exists(path_vcf), path_vcf
             assert os.path.exists(path_mosdepth), path_mosdepth
@@ -100,7 +100,7 @@ if __name__ == "__main2__":
             
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_tgs_to_name = {
         "HiFi":"PacBio_HiFi_ccs_converted.Filter_L1000_QV20",
@@ -114,11 +114,11 @@ if __name__ == "__main__":
     curr_time = int(time.time())
     
     for hap in [1, 2]:   
-        path_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_ONT_HomoAlt/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.ONT.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.biallelic.VAF08.DP10.Norm.vcf.gz"
+        path_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_ONT_HomoAlt/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.ONT.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.biallelic.VAF08.DP10.Norm.vcf.gz"
         
-        path_mosdepth = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{dict_hap_to_parental[hap]}.per-base.bed.gz"
+        path_mosdepth = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{dict_hap_to_parental[hap]}.per-base.bed.gz"
             
-        path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_ONT_HomoAlt/Aligned_Depth.hap{hap}.ONT.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.biallelic.VAF08.DP10.Norm.on_triobin_{dict_hap_to_parental[hap]}.tsv"
+        path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Triobinned_ONT_HomoAlt/Aligned_Depth.hap{hap}.ONT.triobin_{dict_hap_to_parental[hap]}0a.PASS.NonHomRef.biallelic.VAF08.DP10.Norm.on_triobin_{dict_hap_to_parental[hap]}.tsv"
         
         assert os.path.exists(path_vcf), path_vcf
         assert os.path.exists(path_mosdepth), path_mosdepth

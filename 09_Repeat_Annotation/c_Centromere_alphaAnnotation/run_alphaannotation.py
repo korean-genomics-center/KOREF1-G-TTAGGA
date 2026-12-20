@@ -2,14 +2,14 @@ import os, time, math
 import subprocess, json
 from copy import deepcopy
 
-DIR_HMMER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HumASHMMER/Prerequisite/hmmer-3.4/bin/bin"
-DIR_BEDOPS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HumASHMMER/Prerequisite/bedops_v2.4.42"
-DIR_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
-DIR_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools"
-DIR_SEQTK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/SeqTK/seqtk"
+DIR_HMMER = "/path/to/KOREF/Resources/Tools/HumASHMMER/Prerequisite/hmmer-3.4/bin/bin"
+DIR_BEDOPS = "/path/to/KOREF/Resources/Tools/HumASHMMER/Prerequisite/bedops_v2.4.42"
+DIR_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
+DIR_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools"
+DIR_SEQTK = "/path/to/KOREF/Resources/Tools/SeqTK/seqtk"
 
-PATH_CROMWELL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Cromwell/release_91/cromwell-91.jar"
-DIR_ALPHAANNOTATION = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/AlphaAnnotation/AlphaAnnotation_commit_35e53eb/alphaAnnotation"
+PATH_CROMWELL = "/path/to/KOREF/Resources/Tools/Cromwell/release_91/cromwell-91.jar"
+DIR_ALPHAANNOTATION = "/path/to/KOREF/Resources/Tools/AlphaAnnotation/AlphaAnnotation_commit_35e53eb/alphaAnnotation"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -125,15 +125,15 @@ java -jar {PATH_CROMWELL} run centromereAnnotation.wdl -i {path_input_json} > {p
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        path_rm_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.rm.bed"
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/AlphaAnnotation/Hap{hap}"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_rm_out = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.rm.bed"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/AlphaAnnotation/Hap{hap}"
         
         jobname = f"KOREF_ASM_Hap{hap}"
         

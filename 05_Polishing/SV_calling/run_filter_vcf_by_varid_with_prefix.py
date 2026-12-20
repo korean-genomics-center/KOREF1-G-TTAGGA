@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_SCRIPT = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Polishing/SV_calling/filter_sniffles_svcall_by_varid_with_prefix.py"
+PATH_SCRIPT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Polishing/SV_calling/filter_sniffles_svcall_by_varid_with_prefix.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):

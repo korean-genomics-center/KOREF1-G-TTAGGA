@@ -4,8 +4,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_HICNORMALIZE = "/BiO/Access/yoonsung/anaconda3/envs/hicexplorer/bin/hicNormalize"
-PATH_HICCORRECTMATRIX = "/BiO/Access/yoonsung/anaconda3/envs/hicexplorer/bin/hicCorrectMatrix"
+PATH_HICNORMALIZE = "/path/to/conda/envs/hicexplorer/bin/hicNormalize"
+PATH_HICCORRECTMATRIX = "/path/to/conda/envs/hicexplorer/bin/hicCorrectMatrix"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -72,13 +72,13 @@ def run(path_matrix, path_output_prefix, dir_tmp, dir_shell, dir_log, jobname, n
 
 
 if __name__ == "__main__":    
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     for window in [20000, 40000, 150000, 500000, 1000000]:
         for hap in [1, 2]:
-            path_matrix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix/sample_{window}.HiCExplorer.h5"
+            path_matrix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix/sample_{window}.HiCExplorer.h5"
 
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix.Normalized/sample_{window}.HiCExplorer"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix.Normalized/sample_{window}.HiCExplorer"
 
             assert os.path.exists(path_matrix)
 

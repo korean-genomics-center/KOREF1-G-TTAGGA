@@ -262,9 +262,9 @@ list_seqname = [
 ]
 
 for seqname in list_seqname:
-    path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq"
+    path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq"
 
-    path_save_stat = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.NoIndexing.pickle"
+    path_save_stat = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.NoIndexing.pickle"
 
     dict_stat = get_stat_from_file_with_ncores(path_fasta, n_cpu=100, kmer_chop_length=kmer_chop_length, n_kmer=n_kmer, index_low_quality = index_lowquality, count_low_quality = count_low_quality, filesize = None, is_gzip = False, readid_suffix = readid_suffix)
 

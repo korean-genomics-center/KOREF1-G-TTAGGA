@@ -7,12 +7,12 @@ import pandas as pd
 sys.path.append(str(Path(__file__).parents[1] / "common"))
 from fasta_parser import *
 # %%
-path_fasta1 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta"
-path_fasta2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
+path_fasta1 = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta"
+path_fasta2 = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
 
-path_vote = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/Vote_Chromosomes_for_Combined.tsv"
+path_vote = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/Vote_Chromosomes_for_Combined.tsv"
 
-path_save_combined = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.Combined.Reordered.fasta"
+path_save_combined = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.Combined.Reordered.fasta"
 # %%
 dict_fasta1 = read_fasta_as_dict(path_fasta1)
 dict_fasta2 = read_fasta_as_dict(path_fasta2)

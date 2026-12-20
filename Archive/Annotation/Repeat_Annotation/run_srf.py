@@ -2,9 +2,9 @@ import os, time, math
 import subprocess
 from copy import deepcopy
 
-PATH_KMC = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/KMC/KMC_v3.2.4/bin/kmc"
-PATH_KMC_DUMP = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/KMC/KMC_v3.2.4/bin/kmc_dump"
-PATH_SRF = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/SRF/SRF_commit_e54ca8c/srf/srf"
+PATH_KMC = "/path/to/other_project/Resources/Tools/KMC/KMC_v3.2.4/bin/kmc"
+PATH_KMC_DUMP = "/path/to/other_project/Resources/Tools/KMC/KMC_v3.2.4/bin/kmc_dump"
+PATH_SRF = "/path/to/other_project/Resources/Tools/SRF/SRF_commit_e54ca8c/srf/srf"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -82,7 +82,7 @@ def run(path_asm, path_output_prefix, kmer_size, min_k_count, dir_tmp, dir_shell
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Jindo_Dog/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
 
@@ -93,8 +93,8 @@ if __name__ == "__main__":
     min_k_count = 20
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
-        path_output_prefix = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k{kmer_size}.ci{min_k_count}"
+        path_asm = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
+        path_output_prefix = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k{kmer_size}.ci{min_k_count}"
         
         jobname = f"J495799_Child_Hap{hap}.k{kmer_size}.ci{min_k_count}"
         

@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
-# PATH_MINIMAP2 = "/BiO/Access/yoonsung/anaconda3/envs/RagTag/bin/minimap2"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+# PATH_MINIMAP2 = "/path/to/conda/envs/RagTag/bin/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -83,24 +83,24 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     modified_option = {
     }
     dict_refname_to_path = {
-        "CHM13" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-        "CN1_combine" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_combine.v1.0.1.fasta"
+        "CHM13" : "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+        "CN1_combine" : "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_combine.v1.0.1.fasta"
     }
 
     for refname, path_ref in dict_refname_to_path.items():
         for hap in ["1", "2"]:
-            path_qry = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+            path_qry = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
 
             jobname = f"Align.KOREF_GapclosedASM_Hap{hap}.Ref_{refname}"
 
-            path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/Minimap2_Align/Align_Minimap2.Ref_{refname}.Qry_KOREF_GapclosedASM_Hap{hap}.paf"
+            path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/Minimap2_Align/Align_Minimap2.Ref_{refname}.Qry_KOREF_GapclosedASM_Hap{hap}.paf"
 
             run(
                 path_qry, 

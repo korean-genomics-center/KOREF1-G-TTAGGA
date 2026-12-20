@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_B2F = "/BiO/Access/yoonsung/anaconda3/envs/pbtk/bin/bam2fastq"
+PATH_B2F = "/path/to/conda/envs/pbtk/bin/bam2fastq"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -66,10 +66,10 @@ def run_job(path_bam, path_save, jobsuffix, dir_tmp, dir_shell, dir_log, n_jobs 
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Analysis/Bam2Fastq"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Bam2Fastq"
     
-    path_bam = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.bam"
-    path_save = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.converted"
+    path_bam = "/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.bam"
+    path_save = "/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/CHM13/m64062_190803_042216.ccs.converted"
     
     
     run_job(
@@ -92,11 +92,11 @@ if __name__ == "__main2__":
         "KOREF-S1_Blood_WGS_Sequel-II_20191210_FC00"
     ]
     
-    workspace = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Analysis/Bam2Fastq"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Bam2Fastq"
     
     for name in list_bam_names:
-        path_bam = f"/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.bam"
-        path_save = f"/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.converted"
+        path_bam = f"/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.bam"
+        path_save = f"/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS/{name}/{name}.ccs.converted"
     
         run_job(
             path_bam,

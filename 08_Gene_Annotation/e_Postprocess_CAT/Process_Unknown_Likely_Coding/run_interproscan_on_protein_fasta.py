@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_INTERPROSCAN = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/InterProScan/InterProScan_v5.77-108.0/interproscan-5.77-108.0/interproscan.sh"
-DIR_JAVA = "/BiO/Access/yoonsung/anaconda3/envs/interproscan/lib/jvm"
+PATH_INTERPROSCAN = "/path/to/KOREF/Resources/Tools/InterProScan/InterProScan_v5.77-108.0/interproscan-5.77-108.0/interproscan.sh"
+DIR_JAVA = "/path/to/conda/envs/interproscan/lib/jvm"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -73,14 +73,14 @@ grep -v "AntiFam" {path_output_prefix}.tsv > {path_output_prefix}.Without_AntiFa
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     for hap in [1, 2]:
-        path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_gff.protein.skip_internalstop.fa"
+        path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_gff.protein.skip_internalstop.fa"
 
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite"
         
         run(
             path_fasta, path_output_prefix,

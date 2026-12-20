@@ -3,8 +3,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_BWAMEM2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/bwa/bwa-mem_v2.3/bwa-mem2-2.3_x64-linux/bwa-mem2"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_BWAMEM2 = "/path/to/KOREF/Resources/Tools/bwa/bwa-mem_v2.3/bwa-mem2-2.3_x64-linux/bwa-mem2"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -72,16 +72,16 @@ if __name__ == "__main__":
         2:'m'
     }
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
         
-    dir_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2"
+    dir_save = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2"
     
-    path_read1 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R1.trimPolyG.Trim_F15_T5.fq.gz"
-    path_read2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R2.trimPolyG.Trim_F15_T5.fq.gz"
+    path_read1 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R1.trimPolyG.Trim_F15_T5.fq.gz"
+    path_read2 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R2.trimPolyG.Trim_F15_T5.fq.gz"
 
     for hap in [1, 2]:
             
-        path_fasta_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2/Reference/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_fasta_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2/Reference/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
 
         path_save = os.path.join(dir_save, f"Bwamem2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.IlluminaWGS.bam")
 

@@ -14,8 +14,8 @@ from fasta_parser import read_fasta_as_dict
 hap = 2
 triobin = 'm'
 
-path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80/Hap{hap}/assembly.fasta"
-# path_qv = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.HiFi.Filter_L1000_QV20/Hap{hap}/Merqury_QV/KOREF_S1.Binned_Assembly.ul_L50kb_QV20_Q30Perc80.triobin_{triobin}.hifi_L1000_QV20.triobin_{triobin}.haploid.l0.asm.bp.p_ctg.qv"
+path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80/Hap{hap}/assembly.fasta"
+# path_qv = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.HiFi.Filter_L1000_QV20/Hap{hap}/Merqury_QV/KOREF_S1.Binned_Assembly.ul_L50kb_QV20_Q30Perc80.triobin_{triobin}.hifi_L1000_QV20.triobin_{triobin}.haploid.l0.asm.bp.p_ctg.qv"
 path_qv = os.path.join(
     os.path.dirname(path_fasta),
     "Merqury_QV",

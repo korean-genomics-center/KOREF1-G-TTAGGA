@@ -2,9 +2,9 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin/meryl"
-PATH_RSCRIPT = "/BiO/Access/yoonsung/anaconda3/envs/genomescope2/bin/Rscript"
-PATH_GENOMESCOPE2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/GenomeScope2/GenomeScope_v2.0.1/genomescope2.0/genomescope.R"
+PATH_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin/meryl"
+PATH_RSCRIPT = "/path/to/conda/envs/genomescope2/bin/Rscript"
+PATH_GENOMESCOPE2 = "/path/to/KOREF/Resources/Tools/GenomeScope2/GenomeScope_v2.0.1/genomescope2.0/genomescope.R"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -80,12 +80,12 @@ def run(dir_meryldb, kmer_size, path_output_prefix, dir_tmp, dir_shell, dir_log,
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     kmer_size = 21
 
-    dir_meryldb = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/MerylDB/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.meryl"
-    path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/MerylDB/GenomeScope2/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.l40"
+    dir_meryldb = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/MerylDB/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.meryl"
+    path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/MerylDB/GenomeScope2/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.l40"
     
     curr_time = int(time.time())
         

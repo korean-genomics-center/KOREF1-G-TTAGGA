@@ -4,7 +4,7 @@ from matplotlib import pyplot as plt
 import numpy as np
 
 #%%
-path_hamming = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap1/Merqury_Hamming/assembly.hapmers.count"
+path_hamming = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap1/Merqury_Hamming/assembly.hapmers.count"
 
 col_origin = "PATERNAL_Trimmed_F15_T5.noNbase.merged.k21.hapmer"
 #%%

@@ -10,24 +10,24 @@ from matplotlib.gridspec import GridSpec
 
 dict_asm_to_compleasm = {
     "KOREF1-G-TTAGGA v1":{
-        "Paternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap1/summary.txt",
-        "Maternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap2/summary.txt" ,
-        "Maternal w/o X":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap2.Autosome/summary.txt"   
+        "Paternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap1/summary.txt",
+        "Maternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap2/summary.txt" ,
+        "Maternal w/o X":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/Hap2.Autosome/summary.txt"   
     },
     "CHM13 v2":{
-        "Haploid":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CHM13_v2/Haploid/summary.txt"
+        "Haploid":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CHM13_v2/Haploid/summary.txt"
     },
     "T2T-YAO v1.1":{
-        "Paternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/T2T_YAO/Paternal/summary.txt",
-        "Maternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/T2T_YAO/Maternal/summary.txt"
+        "Paternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/T2T_YAO/Paternal/summary.txt",
+        "Maternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/T2T_YAO/Maternal/summary.txt"
     },
     "CN1 v1.0.1":{
-        "Paternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CN1/Paternal/summary.txt",
-        "Maternal":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CN1/Maternal/summary.txt"
+        "Paternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CN1/Paternal/summary.txt",
+        "Maternal":"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/CN1/Maternal/summary.txt"
     },
     "I002C v0.7":{
-        "Paternal" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/I002C/Paternal/summary.txt",
-        "Maternal" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/I002C/Maternal/summary.txt"
+        "Paternal" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/I002C/Paternal/summary.txt",
+        "Maternal" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Compleasm_Evaluation/I002C/Maternal/summary.txt"
     }
 }
 # %%

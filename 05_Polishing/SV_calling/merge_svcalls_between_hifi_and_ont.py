@@ -2,8 +2,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_JASMINE = "/BiO/Access/yoonsung/anaconda3/envs/jasmine/bin/jasmine"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
+PATH_JASMINE = "/path/to/conda/envs/jasmine/bin/jasmine"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -76,7 +76,7 @@ def run(list_vcf_files, path_genome, path_output_prefix, dir_tmp, dir_shell, dir
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_hap_to_parental = {
         1:'p',
@@ -89,11 +89,11 @@ if __name__ == "__main__":
 
     for hap in [1, 2]:
         list_vcf_files = [
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_UL.Filter_L10kb_QV15/Filtered/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.triobin_{dict_hap_to_parental[hap]}.filtered.iris.vcf",
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/PacBio_HiFi_ccs_converted.Filter_L1000_QV20/Filtered/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.filtered.iris.vcf"
+            f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_UL.Filter_L10kb_QV15/Filtered/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.triobin_{dict_hap_to_parental[hap]}.filtered.iris.vcf",
+            f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/PacBio_HiFi_ccs_converted.Filter_L1000_QV20/Filtered/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.filtered.iris.vcf"
         ]
 
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_HiFi_Merged/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.filtered.iris"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_HiFi_Merged/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.filtered.iris"
 
         jobname_suffix = f"merge_ONT_UL_PacBio_HiFi_ccs_converted_triobin_{dict_hap_to_parental[hap]}"
 

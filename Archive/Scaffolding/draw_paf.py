@@ -4,7 +4,7 @@ import os
 import numpy as np
 from collections import Counter
 
-path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi/Hap1/chr13_1_5000000.Mapped_KOREF_DraftASM_hap2.with_0.l0/Align/Align.REF.KOREF_DraftASM_hap1.QRY.LocalASM_Hap1_chr13_1_5000000.asm5Pc.paf"
+path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi/Hap1/chr13_1_5000000.Mapped_KOREF_DraftASM_hap2.with_0.l0/Align/Align.REF.KOREF_DraftASM_hap1.QRY.LocalASM_Hap1_chr13_1_5000000.asm5Pc.paf"
 
 paf_filt_len = 0
 paf_filt_quality = 0

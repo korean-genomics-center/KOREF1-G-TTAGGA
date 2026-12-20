@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_YAK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/yak/yak/yak"
+PATH_YAK = "/path/to/KOREF/Resources/Tools/yak/yak/yak"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,17 +67,17 @@ def run(path_assembly, path_bin_pat, path_bin_mat, path_save_out, dir_tmp, dir_s
 
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     
     curr_time = int(time.time())
     
     for hap in ["1", "2"]:
-        path_assembly = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.fasta"
-        paternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
-        maternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
+        path_assembly = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.fasta"
+        paternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
+        maternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
         
-        path_save_stdout = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TrioEval/KKOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.trioeval_err_stdout"
+        path_save_stdout = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TrioEval/KKOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.trioeval_err_stdout"
         
         curr_time = int(time.time())
         run(
@@ -96,7 +96,7 @@ if __name__ == "__main2__":
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_triobin = {
         "1":'p',
@@ -106,11 +106,11 @@ if __name__ == "__main__":
     curr_time = int(time.time())
     
     for hap in ["1", "2"]:
-        path_assembly = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.with_0/Hap{hap}/assembly.fasta"
-        paternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.only.kmer_count.b0_k31.yak"
-        maternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.only.kmer_count.b0_k31.yak"
+        path_assembly = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.with_0/Hap{hap}/assembly.fasta"
+        paternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.only.kmer_count.b0_k31.yak"
+        maternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.only.kmer_count.b0_k31.yak"
         
-        path_save_stdout = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.with_0/Hap{hap}/assembly.parental_only_kmer.trioeval_err_stdout"
+        path_save_stdout = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80.with_0/Hap{hap}/assembly.parental_only_kmer.trioeval_err_stdout"
         
         curr_time = int(time.time())
         run(

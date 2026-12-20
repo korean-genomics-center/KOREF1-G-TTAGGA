@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_SYRI = "/BiO/Access/yoonsung/anaconda3/envs/syri/bin/syri"
-# PATH_MINIMAP2 = "/BiO/Access/yoonsung/anaconda3/envs/RagTag/bin/minimap2"
+PATH_SYRI = "/path/to/conda/envs/syri/bin/syri"
+# PATH_MINIMAP2 = "/path/to/conda/envs/RagTag/bin/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -81,7 +81,7 @@ def run(path_paf, reffasta, qryfasta, path_output_prefix, dir_tmp, dir_shell, di
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -89,26 +89,26 @@ if __name__ == "__main__":
     }
     
     dict_refname_to_path = {
-        "CHM13" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-        "CN1_Pat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
-        "CN1_Mat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
-        "YAO_Pat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
-        "YAO_Mat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
-        "I002C_Pat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
-        "I002C_Mat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta",
-        "KOREF_Hap1":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
-        "KOREF_Hap2":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
+        "CHM13" : "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+        "CN1_Pat" : "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
+        "CN1_Mat" : "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
+        "YAO_Pat" : "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
+        "YAO_Mat" : "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
+        "I002C_Pat" : "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
+        "I002C_Mat" : "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta",
+        "KOREF_Hap1":"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
+        "KOREF_Hap2":"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
     }
 
     for (refname, qryname) in [("CHM13", "KOREF_Hap2")]:
         
         reffasta = dict_refname_to_path[refname]
         qryfasta = dict_refname_to_path[qryname]
-        path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/Align_Minimap2/Minimap2_Align.Ref_{refname}.QRY_{qryname}.asm5c.paf"
+        path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/Align_Minimap2/Minimap2_Align.Ref_{refname}.QRY_{qryname}.asm5c.paf"
 
         jobname = f"REF_{refname}.QRY_{qryname}"
 
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/{refname}.{qryname}/syri.ref_{refname}.qry_{qryname}"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/{refname}.{qryname}/syri.ref_{refname}.qry_{qryname}"
 
         assert os.path.exists(reffasta)
         assert os.path.exists(qryfasta)

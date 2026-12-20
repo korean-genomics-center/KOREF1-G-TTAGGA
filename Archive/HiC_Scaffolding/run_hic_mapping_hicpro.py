@@ -1,9 +1,9 @@
 #%%
 import subprocess, os, time
 
-PATH_BOWTIEBUILD = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/Bowtie2/Bowtie2_v2.5.4/bowtie2-2.5.4-linux-x86_64/bowtie2-build"
-PATH_SAMTOOLS = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
-PATH_HICPRO_DIGESTGENOME = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/digest_genome.py"
+PATH_BOWTIEBUILD = "/path/to/other_project/Resources/Tools/Bowtie2/Bowtie2_v2.5.4/bowtie2-2.5.4-linux-x86_64/bowtie2-build"
+PATH_SAMTOOLS = "/path/to/other_project/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
+PATH_HICPRO_DIGESTGENOME = "/path/to/other_project/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/digest_genome.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -221,20 +221,20 @@ docker run --ipc=host \\
     )
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     list_restriction_motifs = ["^GATC", "G^ANTC", "C^TNAG", "T^TAA"]
     list_ligation_motifs = ["GATCGATC","GATCANTC","GATCTNAG","GATCTAA","GANTGATC","GANTANTC","GANTTNAG","GANTTAA","CTNAGATC","CTNAANTC","CTNATNAG","CTNATAA","TTAGATC","TTAANTC","TTATNAG","TTATAA"]
     
     for hap in [1]:
-        path_genome = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Initial_Assembly/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
+        path_genome = f"/path/to/other_project/Results/Genome_Assembly/Initial_Assembly/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
         
-        dir_hic_data = "/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ShortRead/HiC/KoGoral/Merged_Fastq"
+        dir_hic_data = "/path/to/other_project/Results/Input_Data_Filtering/ShortRead/HiC/sample/Merged_Fastq"
         
         read1_suffix = "R1"
         read2_suffix = "R2"
         
-        dir_output = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}"
+        dir_output = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}"
         
         curr_time = int(time.time())
         run(
@@ -248,7 +248,7 @@ if __name__ == "__main2__":
             f"{dir_workspace}/HiC_Alignment/tmp",
             f"{dir_workspace}/HiC_Alignment/sh",
             f"{dir_workspace}/HiC_Alignment/log",
-            f"HiC_Alignment.4Enz.HiCPro.KoGoral.DraftASM.Hap{hap}.{curr_time}",
+            f"HiC_Alignment.4Enz.HiCPro.sample.DraftASM.Hap{hap}.{curr_time}",
             n_jobs = 192,
             ram = "4000M",
             hostname = [],
@@ -257,20 +257,20 @@ if __name__ == "__main2__":
 #%%
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     list_restriction_motifs = ["^GATC", "G^ANTC", "C^TNAG", "T^TAA"]
     list_ligation_motifs = ["GATCGATC","GATCANTC","GATCTNAG","GATCTAA","GANTGATC","GANTANTC","GANTTNAG","GANTTAA","CTNAGATC","CTNAANTC","CTNATNAG","CTNATAA","TTAGATC","TTAANTC","TTATNAG","TTATAA"]
     
     for hap in [1]:
-        path_genome = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.with_additional_teloseq.with_unclustered_rawONT.fasta"
+        path_genome = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.with_additional_teloseq.with_unclustered_rawONT.fasta"
         
-        dir_hic_data = "/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ShortRead/HiC/KoGoral/Merged_Fastq"
+        dir_hic_data = "/path/to/other_project/Results/Input_Data_Filtering/ShortRead/HiC/sample/Merged_Fastq"
         
         read1_suffix = "R1"
         read2_suffix = "R2"
         
-        dir_output = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/HiC_Alignment.4Enz.with_raw_unclustered_read"
+        dir_output = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/HiC_Alignment.4Enz.with_raw_unclustered_read"
         
         curr_time = int(time.time())
         run(
@@ -284,7 +284,7 @@ if __name__ == "__main__":
             f"{dir_workspace}/HiC_Alignment/tmp",
             f"{dir_workspace}/HiC_Alignment/sh",
             f"{dir_workspace}/HiC_Alignment/log",
-            f"HiC_Alignment.4Enz.HiCPro.KoGoral.DraftASM.AdditionalTelo.with_raw_unclustered_read.Hap{hap}.{curr_time}",
+            f"HiC_Alignment.4Enz.HiCPro.sample.DraftASM.AdditionalTelo.with_raw_unclustered_read.Hap{hap}.{curr_time}",
             n_jobs = 256,
             ram = "4000M",
             hostname = [],

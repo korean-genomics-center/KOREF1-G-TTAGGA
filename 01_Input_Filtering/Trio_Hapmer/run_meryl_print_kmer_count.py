@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin/meryl"
+PATH_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -64,28 +64,28 @@ def run(path_meryldb, path_save, dir_tmp, dir_shell, dir_log, jobname, n_jobs, m
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     list_meryl_count_target = [
         # (
-        #     "U10K_00016_hapmer",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.meryl",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt"
+        #     "KOREF-S1M_hapmer",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.meryl",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt"
         # ),
         # (
-        #     "U10K_00020_hapmer",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.meryl",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt"
+        #     "KOREF-S1P_hapmer",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.meryl",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt"
         # ),
         # (
-        #     "U10K_00016_U10K_00020_Shared",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31_and_MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.meryl",
-        #     "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31_and_MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.kmer_count.txt"
+        #     "KOREF-S1M_KOREF-S1P_Shared",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k31/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31_and_MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.meryl",
+        #     "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31_and_MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.kmer_count.txt"
         # )
         (
             "KOREF_HiFi",
-            "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.gt1.meryl",
-            "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.gt1.kmer_count.txt"
+            "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.gt1.meryl",
+            "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.gt1.kmer_count.txt"
         )
     ]
     

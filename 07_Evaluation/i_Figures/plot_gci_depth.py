@@ -11,9 +11,9 @@ from fasta_parser import read_fasta_as_dict
 
 
 #%%
-path_depth = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap2/GCI_Result.hap2.HiFi_ONT.Winnowmap2_Minimap2.triobin_m0a_two_type.depth"
-path_issue = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap2/GCI_Result.hap2.HiFi_ONT.Winnowmap2_Minimap2.triobin_m0a_two_type.0.depth.bed"
-path_fasta = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
+path_depth = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap2/GCI_Result.hap2.HiFi_ONT.Winnowmap2_Minimap2.triobin_m0a_two_type.depth"
+path_issue = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap2/GCI_Result.hap2.HiFi_ONT.Winnowmap2_Minimap2.triobin_m0a_two_type.0.depth.bed"
+path_fasta = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
 
 window_size = 10000
 

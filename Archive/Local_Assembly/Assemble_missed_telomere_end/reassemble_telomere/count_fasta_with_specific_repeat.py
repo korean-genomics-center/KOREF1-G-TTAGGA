@@ -79,8 +79,8 @@ def count_repeat_from_fasta_with_offsets(path_file, path_save_tmp, offset_start,
                 break
 # %%
 if __name__ == "__main__":
-    path_file = "/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ONT/KoGoral/Merged_Fastq/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fasta"
-    path_save = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.txt"
+    path_file = "/path/to/other_project/Results/Input_Data_Filtering/ONT/sample/Merged_Fastq/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fasta"
+    path_save = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.txt"
     
     n_jobs = 64
     

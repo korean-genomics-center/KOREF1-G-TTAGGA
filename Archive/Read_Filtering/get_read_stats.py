@@ -221,14 +221,14 @@ kmer_chop_length = None
 index_lowquality = None
 readid_suffix = "40GB"
 #%%
-path_fasta = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.fastq"
+path_fasta = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.fastq"
 
 dict_stat = get_stat_from_file_with_ncores(path_fasta, n_cpu=100, kmer_chop_length=kmer_chop_length, n_kmer=n_kmer, index_low_quality = index_lowquality, filesize = None, is_gzip = False, readid_suffix = readid_suffix)
 
 #%%
 import pickle
 
-with open("/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_20240517_1158_P2S-01506-B_PAW01562_215af4e8.Adapt_Filt.pickle", "rb") as frb:
+with open("/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_20240517_1158_P2S-01506-B_PAW01562_215af4e8.Adapt_Filt.pickle", "rb") as frb:
     dict_stat = pickle.load(frb)
 
 #%%
@@ -493,7 +493,7 @@ for seqname in list_seqname:
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}:{list_name_val[-1]}"
     
     assert dict_seqname_to_stat_duplex.get(seqname_repr) == None
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}_duplex.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}_duplex.pickle", "rb") as frb:
         dict_seqname_to_stat_duplex[seqname_repr] = pickle.load(frb)
         
 dict_seqname_to_stat_simplex = dict()
@@ -504,7 +504,7 @@ for seqname in list_seqname:
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}:{list_name_val[-1]}"
     
     assert dict_seqname_to_stat_simplex.get(seqname_repr) == None
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}_simplex.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}_simplex.pickle", "rb") as frb:
         dict_seqname_to_stat_simplex[seqname_repr] = pickle.load(frb)
         
 #%%
@@ -550,7 +550,7 @@ for seqname in list_seqname:
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}"
     
     assert dict_seqname_to_stat.get(seqname_repr) == None
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.NoIndexing.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.NoIndexing.pickle", "rb") as frb:
         dict_seqname_to_stat[seqname_repr] = pickle.load(frb)
 #%%
 dict_seqname_to_stat_unfilt = dict()
@@ -561,7 +561,7 @@ for seqname in list_seqname:
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}"
     
     assert dict_seqname_to_stat_unfilt.get(seqname_repr) == None
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.pickle", "rb") as frb:
         dict_seqname_to_stat_unfilt[seqname_repr] = pickle.load(frb)
 #%%
 dict_seqname_to_stat_trimmed = dict()
@@ -572,7 +572,7 @@ for seqname in list_seqname:
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}"
     
     assert dict_seqname_to_stat_trimmed.get(seqname_repr) == None
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.NoIndexing.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.NoIndexing.pickle", "rb") as frb:
         dict_seqname_to_stat_trimmed[seqname_repr] = pickle.load(frb)
 # %%
 def mean_confidence_interval(data, confidence=0.95):
@@ -1188,10 +1188,10 @@ for seqname in list_seqname:
     list_name_val = seqname.split('_')
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}"
     
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.pickle", "rb") as frb:
         dict_seqname_to_stat_untrimmed = pickle.load(frb)
         
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as frb:
         dict_seqname_to_stat_trimmed = pickle.load(frb)
         
     cnt_front_unt, cnt_end_unt = get_lowquality_base_count_from_end(dict_seqname_to_stat[seqname_repr], 5000)
@@ -1219,10 +1219,10 @@ for seqname in list_seqname:
     del dict_seqname_to_stat_trimmed, dict_seqname_to_stat_untrimmed
 # %%
 ######################################
-with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.pickle", "rb") as fwb:
+with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.pickle", "rb") as fwb:
     dict_seqname_to_lowqcnt_untrimmed = pickle.load(fwb)
     
-with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as fwb:
+with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as fwb:
     dict_seqname_to_lowqcnt_trimmed = pickle.load(fwb)
 # %%
 def get_length_count(list_length, check_length):

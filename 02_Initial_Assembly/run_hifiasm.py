@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_HIFIASM = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/hifiasm_v0.25.0-r726/hifiasm/hifiasm"
+PATH_HIFIASM = "/path/to/KOREF/Resources/Tools/hifiasm_v0.25.0-r726/hifiasm/hifiasm"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -71,16 +71,16 @@ def run_fastp_report(path_hifi_read, path_ul_read, paternal_count, maternal_coun
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Hifiasm_Assembly"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Hifiasm_Assembly"
     
     
     curr_time = int(time.time())
     
-    path_hifi_read = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
-    path_ul_read = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L100kb_QV15.merged.fastq"
-    paternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
-    maternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
-    path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Hapmer.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Hapmer.asm"
+    path_hifi_read = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
+    path_ul_read = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L100kb_QV15.merged.fastq"
+    paternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
+    maternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
+    path_save = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Hapmer.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Hapmer.asm"
     
     curr_time = int(time.time())
     
@@ -97,8 +97,8 @@ if __name__ == "__main__":
     #     'd' : 10
     # }
     # moditifed_option = {
-    #     "h1" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz,/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R1.dedup.trim_F15_T0.fq.gz,/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz",
-    #     "h2" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz,/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R2.dedup.trim_F15_T0.fq.gz,/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz"
+    #     "h1" : "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz,/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R1.dedup.trim_F15_T0.fq.gz,/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz",
+    #     "h2" : "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz,/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R2.dedup.trim_F15_T0.fq.gz,/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz"
     # }
     
     run_fastp_report(

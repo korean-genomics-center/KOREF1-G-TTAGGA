@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_FASTP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Fastp-0.23.4/fastp"
+PATH_FASTP = "/path/to/KOREF/Resources/Tools/Fastp-0.23.4/fastp"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,21 +66,21 @@ def run_fastp_report(path_read1, path_read2, path_save_read1, path_save_read2, p
     )    
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Trim_Trio_FQ"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Trim_Trio_FQ"
     
     
     curr_time = int(time.time())
     for sampleid in ["MATERNAL", "PATERNAL"]:
         for run in range(1, 9):
     
-            path_fasta_read1 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/KOREF-S1_Trio/{sampleid}/Blood/WGS/{sampleid}_L{run}_R1.fq.gz"
-            path_fasta_read2 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/KOREF-S1_Trio/{sampleid}/Blood/WGS/{sampleid}_L{run}_R2.fq.gz"
+            path_fasta_read1 = f"/path/to/KOREF/Resources/KOREF-S1_Trio/{sampleid}/Blood/WGS/{sampleid}_L{run}_R1.fq.gz"
+            path_fasta_read2 = f"/path/to/KOREF/Resources/KOREF-S1_Trio/{sampleid}/Blood/WGS/{sampleid}_L{run}_R2.fq.gz"
             
-            path_save_read1 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.R1.fq.gz"
-            path_save_read2 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.R2.fq.gz"
+            path_save_read1 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.R1.fq.gz"
+            path_save_read2 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.R2.fq.gz"
             
-            path_save_json = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.report.json"
-            path_save_html = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.report.html"
+            path_save_json = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.report.json"
+            path_save_html = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F0_T0.noNbase.report.html"
             
             trim_front = 0
             trim_tail = 0

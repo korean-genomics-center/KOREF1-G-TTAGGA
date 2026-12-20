@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_QUARTET = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/quarTeT/quarTeT.v1.2.5/quarTeT/quartet.py"
+PATH_QUARTET = "/path/to/KOREF/Resources/Tools/quarTeT/quarTeT.v1.2.5/quarTeT/quartet.py"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -76,8 +76,8 @@ def run(reference_fasta, scaffolds_fasta, path_output_prefix, dir_tmp, dir_shell
 
 if __name__ == "__main__":
     dict_refname_to_path = {
-        "CHM13" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-        "CN1_combine" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_combine.v1.0.1.fasta"
+        "CHM13" : "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+        "CN1_combine" : "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_combine.v1.0.1.fasta"
     }
     
     dict_hap_to_side = {
@@ -85,7 +85,7 @@ if __name__ == "__main__":
         "2" : "m"
     }
 
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     modified_options = {
         "i" : 80
@@ -94,9 +94,9 @@ if __name__ == "__main__":
     for hap in ["1", "2"]:
         for refname in dict_refname_to_path.keys():
             reference_fasta = dict_refname_to_path[refname]
-            scaffolds_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fasta"
+            scaffolds_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fasta"
             
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.quarTet.i_80.{refname}"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.quarTet.i_80.{refname}"
             
             curr_time = int(time.time())
             run(
@@ -116,9 +116,9 @@ if __name__ == "__main__":
     # for hap in ["1", "2"]:
     #     for refname in dict_refname_to_path.keys():
     #         reference_fasta = dict_refname_to_path[refname]
-    #         scaffolds_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.LongStitch.ONT_triobin_{dict_hap_to_side[hap]}.L50kb_QV20_Q30Perc80.round5_gapfilling.scaffolds.fa"
+    #         scaffolds_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.LongStitch.ONT_triobin_{dict_hap_to_side[hap]}.L50kb_QV20_Q30Perc80.round5_gapfilling.scaffolds.fa"
             
-    #         path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling.quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.LongStitch.ONT_triobin_specific.round5_gapfilling.quarTet.i_80.{refname}"
+    #         path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling.quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.LongStitch.ONT_triobin_specific.round5_gapfilling.quarTet.i_80.{refname}"
             
     #         curr_time = int(time.time())
     #         run(
@@ -137,9 +137,9 @@ if __name__ == "__main__":
     for hap in ["1", "2"]:
         for refname in dict_refname_to_path.keys():
             reference_fasta = dict_refname_to_path[refname]
-            scaffolds_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fa.k32.w100.z1000.ntLink.5rounds.fa"
+            scaffolds_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fa.k32.w100.z1000.ntLink.5rounds.fa"
             
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling.quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.ntLink.ONT_triobin_specific.round5_gapfilling.quarTet.i_80.{refname}"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling.quarTeT.i_80.{refname}/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap{hap}.ntLink.ONT_triobin_specific.round5_gapfilling.quarTet.i_80.{refname}"
             
             curr_time = int(time.time())
             run(

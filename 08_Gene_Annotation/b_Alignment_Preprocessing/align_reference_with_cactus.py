@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_CACTUSPAN = "/BiO/Access/yoonsung/anaconda3/envs/cactus/bin/cactus-pangenome"
+PATH_CACTUSPAN = "/path/to/conda/envs/cactus/bin/cactus-pangenome"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -70,16 +70,16 @@ def run_job(path_reference, path_assembly, name_ref, name_asm, dir_save, name_ou
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/CAT_Annotation/Cactus_Alignment"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/CAT_Annotation/Cactus_Alignment"
     
-    path_reference = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/GRCh38.primary_assembly.genome.noMT.fa"
+    path_reference = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/GRCh38.primary_assembly.genome.noMT.fa"
     name_ref = "GRCh38"
     
     for hap in [1, 2]:
-        path_assembly = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.masked"
+        path_assembly = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.masked"
         name_asm = f"KOREF1_ASM_Hap{hap}"
         
-        dir_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/Align.Hap{hap}.GRCh38_Primary"
+        dir_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/Align.Hap{hap}.GRCh38_Primary"
         name_out = f"grch38pri_koref1hap{hap}"
         
         run_job(

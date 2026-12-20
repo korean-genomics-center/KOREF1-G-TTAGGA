@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_DIAMOND = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/DIAMOND/DIAMOND_v2.1.22/diamond"
+PATH_DIAMOND = "/path/to/KOREF/Resources/Tools/DIAMOND/DIAMOND_v2.1.22/diamond"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -65,16 +65,16 @@ def run(path_fasta, path_diamond_db, path_output, dir_tmp, dir_shell, dir_log, j
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
-    path_diamond_db = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Database/Swiss_Prot/UniProt_Release_2026_01/swissprot_diamond_db.dmnd"
+    path_diamond_db = "/path/to/KOREF/Resources/Database/Swiss_Prot/UniProt_Release_2026_01/swissprot_diamond_db.dmnd"
 
     for hap in [1, 2]:
-        path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_gff.protein.fa"
+        path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_gff.protein.fa"
 
-        path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Diamond_Blastp/Diamond_Blastp.KOREF1_ASM_Hap{hap}.unknown_gff.protein.against_swissprot.tsv"
+        path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Diamond_Blastp/Diamond_Blastp.KOREF1_ASM_Hap{hap}.unknown_gff.protein.against_swissprot.tsv"
         
         run(
             path_fasta, path_diamond_db, path_output,

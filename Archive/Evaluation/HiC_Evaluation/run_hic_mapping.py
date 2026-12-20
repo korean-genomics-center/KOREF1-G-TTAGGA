@@ -1,9 +1,9 @@
 #%%
 import subprocess, os, time
 
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
-PATH_BWA = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/bwa/bwa-0.7.19/bwa/bwa"
-PATH_PAIRTOOLS = "/BiO/Access/yoonsung/anaconda3/envs/pairtools/bin/pairtools"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_BWA = "/path/to/KOREF/Resources/Tools/bwa/bwa-0.7.19/bwa/bwa"
+PATH_PAIRTOOLS = "/path/to/conda/envs/pairtools/bin/pairtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -92,15 +92,15 @@ cut -f1,2 {path_copy_asm}.fai > {path_save_asm_size};
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.fasta"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.fasta"
         
-        path_hic_1 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz"
-        path_hic_2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz"
+        path_hic_1 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.dedup.trim_F15_T0.fq.gz"
+        path_hic_2 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Trim_FQ/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.dedup.trim_F15_T0.fq.gz"
         
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/Hap{hap}/HiC_Processing.Ref.KOREF_S1.PolishedASM_Hap{hap}"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/Hap{hap}/HiC_Processing.Ref.KOREF_S1.PolishedASM_Hap{hap}"
         
         curr_time = int(time.time())
         run(

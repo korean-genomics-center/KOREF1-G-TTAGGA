@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_YAHS_JUICER = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/YaHS/YaHS-v1.2.2/yahs/juicer"
-PATH_JUICER_TOOLS = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/Juicer/Juicer_v1.6_master/juicer_1.6_CPU/juicer_tools_1.22.01.jar"
+PATH_YAHS_JUICER = "/path/to/other_project/Resources/Tools/YaHS/YaHS-v1.2.2/yahs/juicer"
+PATH_JUICER_TOOLS = "/path/to/other_project/Resources/Tools/Juicer/Juicer_v1.6_master/juicer_1.6_CPU/juicer_tools_1.22.01.jar"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,14 +67,14 @@ def run(path_bin, path_agp, path_fai, path_output_prefix, dir_tmp, dir_shell, di
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     for hap in [1]:
-        path_bin = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/YaHS_Run.KoGoral_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read.bin"
-        path_agp = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/YaHS_Run.KoGoral_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read_scaffolds_final.agp"
-        path_fai = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/HiC_Alignment.4Enz.with_raw_unclustered_read/genome/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap1.p_ctg.with_additional_teloseq.with_unclustered_rawONT.fasta.fai"
+        path_bin = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/YaHS_Run.sample_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read.bin"
+        path_agp = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/YaHS_Run.sample_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read_scaffolds_final.agp"
+        path_fai = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/HiC_Alignment.4Enz.with_raw_unclustered_read/genome/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap1.p_ctg.with_additional_teloseq.with_unclustered_rawONT.fasta.fai"
         
-        path_output_prefix = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/JBAT/JBAT_out.KoGoral_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read"
+        path_output_prefix = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/HiC_Scaffolding_with_additional_contigs/YaHS_Run.with_additional_teloseq.with_raw_unclustered_read/JBAT/JBAT_out.sample_DraftASM.Hap1.with_additional_teloseq.with_raw_unclustered_read"
         
         curr_time = int(time.time())
         run(
@@ -82,7 +82,7 @@ if __name__ == "__main__":
             f"{dir_workspace}/Convert_YaHS_to_HiC/tmp",
             f"{dir_workspace}/Convert_YaHS_to_HiC/sh",
             f"{dir_workspace}/Convert_YaHS_to_HiC/log",
-            f"Convert_YaHS_to_HiC.KoGoral.DraftASM.Hap{hap}.with_additional_teloseq.with_raw_unclustered_read.{curr_time}",
+            f"Convert_YaHS_to_HiC.sample.DraftASM.Hap{hap}.with_additional_teloseq.with_raw_unclustered_read.{curr_time}",
             8,
             [],
             []

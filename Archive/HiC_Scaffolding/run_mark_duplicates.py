@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_PICARD = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/Picard/Picard_v3.4.0/picard.jar"
+PATH_PICARD = "/path/to/other_project/Resources/Tools/Picard/Picard_v3.4.0/picard.jar"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -63,12 +63,12 @@ def run(path_bam, path_output_prefix, dir_tmp, dir_shell, dir_log, jobname, n_jo
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     for hap in [1, 2]:
-        path_bam = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5._KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.bam"
+        path_bam = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/sample.Merged.HiC_reads.fastp.trim_F15_T5._sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.bam"
         
-        path_output_prefix = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5._KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.mark_duplicates"
+        path_output_prefix = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.4Enz/Hap{hap}/results/bowtie_results/bwt2/sample/sample.Merged.HiC_reads.fastp.trim_F15_T5._sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.bwt2pairs.sorted.mark_duplicates"
         
         curr_time = int(time.time())
         run(
@@ -77,7 +77,7 @@ if __name__ == "__main__":
             f"{dir_workspace}/Run_YaHS/MarkDuplicates/tmp",
             f"{dir_workspace}/Run_YaHS/MarkDuplicates/sh",
             f"{dir_workspace}/Run_YaHS/MarkDuplicates/log",
-            f"MarkDuplicates.HiC_Alignment.KoGoral.DraftASM.Hap{hap}.{curr_time}",
+            f"MarkDuplicates.HiC_Alignment.sample.DraftASM.Hap{hap}.{curr_time}",
             8,
             ["Abe", "Crane"],
             []

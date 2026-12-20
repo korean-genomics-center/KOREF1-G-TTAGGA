@@ -1,10 +1,10 @@
 #%%
 import subprocess, os, time
 
-DIR_MERQURY = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/merqury"
-DIR_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin"
-DIR_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
-DIR_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools"
+DIR_MERQURY = "/path/to/KOREF/Resources/Tools/merqury"
+DIR_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin"
+DIR_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
+DIR_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -72,16 +72,16 @@ def run(path_asm1, path_asm2, path_paternal_meryl, path_maternal_meryl, path_chi
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
-    path_asm1 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.fasta"
-    path_asm2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.fasta"
+    path_asm1 = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.fasta"
+    path_asm2 = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.fasta"
     
-    path_paternal_meryl = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k21/PATERNAL_Trimmed_F15_T5.noNbase.merged.k21.hapmer.meryl"
-    path_maternal_meryl = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k21/MATERNAL_Trimmed_F15_T5.noNbase.merged.k21.hapmer.meryl"
-    path_child_meryl = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.meryl"
+    path_paternal_meryl = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k21/PATERNAL_Trimmed_F15_T5.noNbase.merged.k21.hapmer.meryl"
+    path_maternal_meryl = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k21/MATERNAL_Trimmed_F15_T5.noNbase.merged.k21.hapmer.meryl"
+    path_child_meryl = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k21.meryl"
     
-    path_output_prefix = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R8.SV_SNV.merqury.k21/PolishedASM.KOREF_S1.Polish_R8.SV_SNV.merqury.k21"
+    path_output_prefix = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R8.SV_SNV.merqury.k21/PolishedASM.KOREF_S1.Polish_R8.SV_SNV.merqury.k21"
     
     curr_time = int(time.time())
     run(

@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_SNIFFLES = "/BiO/Access/yoonsung/anaconda3/envs/sniffles_v1/bin/sniffles"
+PATH_SNIFFLES = "/path/to/conda/envs/sniffles_v1/bin/sniffles"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -64,7 +64,7 @@ def run(path_input_bam, path_reference, path_save_vcf, dir_tmp, dir_shell, dir_l
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:"p",
@@ -79,9 +79,9 @@ if __name__ == "__main__":
     for hap in [1, 2]:
         for triobins in [dict_hap_to_parental[hap], dict_hap_exchange[dict_hap_to_parental[hap]]]:
 
-            path_input_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam"
-            path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
-            path_save_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles1/PacBio_HiFi_ccs_converted.Filter_L1000_QV20/VariantCall.SV_call.Sniffles1.Ref.KOREF_ASM.hap{hap}.Read.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{triobins}.vcf"
+            path_input_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam"
+            path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+            path_save_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles1/PacBio_HiFi_ccs_converted.Filter_L1000_QV20/VariantCall.SV_call.Sniffles1.Ref.KOREF_ASM.hap{hap}.Read.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{triobins}.vcf"
 
             jobname_suffix = f"Hap{hap}.Align_PacBio_HiFi_ccs_converted.triobin_{triobins}"
 
@@ -104,7 +104,7 @@ if __name__ == "__main__":
             )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:"p",
@@ -119,9 +119,9 @@ if __name__ == "__main__":
     for hap in [1, 2]:
         for triobins in [dict_hap_to_parental[hap], dict_hap_exchange[dict_hap_to_parental[hap]]]:
 
-            path_input_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{triobins}.sorted.bam"
-            path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
-            path_save_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles1/ONT_UL.Filter_L10kb_QV15/VariantCall.SV_call.Sniffles1.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.triobin_{triobins}.vcf"
+            path_input_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{triobins}.sorted.bam"
+            path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+            path_save_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles1/ONT_UL.Filter_L10kb_QV15/VariantCall.SV_call.Sniffles1.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.triobin_{triobins}.vcf"
 
             jobname_suffix = f"Hap{hap}.Align_ONT_UL.triobin_{triobins}"
 

@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin/meryl"
+PATH_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -74,11 +74,11 @@ def run(kmer_size, list_reads, path_save_bin, dir_tmp, dir_shell, dir_log, jobna
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     kmer_size = 21
 
-    path_fastq_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_fastq_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
     
 
 
@@ -88,7 +88,7 @@ if __name__ == "__main__":
         name = f"PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{triobin}"
         list_read = [path_fastq_format.format(parental = triobin)]
 
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{triobin}.k{kmer_size}"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{triobin}.k{kmer_size}"
         
         curr_time = int(time.time())
         run(

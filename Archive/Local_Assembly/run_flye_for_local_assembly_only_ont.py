@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_FLYE = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Flye/Flye_v2.9.6/Flye/bin/flye"
+PATH_FLYE = "/path/to/KOREF/Resources/Tools/Flye/Flye_v2.9.6/Flye/bin/flye"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,7 +65,7 @@ def run(path_ont_hq, dir_out, dir_tmp, dir_shell, dir_log, jobname, n_jobs, host
 
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:'p',
@@ -104,9 +104,9 @@ if __name__ == "__main2__":
     for hap in dict_name_to_triobins.keys():
         for region in dict_name_to_triobins[hap].keys():
             for name, seq_comb in dict_name_to_triobins[hap][region].items():
-                dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/ONT_only/Hap{hap}/{region}.{name}"
+                dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/ONT_only/Hap{hap}/{region}.{name}"
 
-                path_ont_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.CHM13.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_{trio_classify}.{region}.fastq"
+                path_ont_format = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.CHM13.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_{trio_classify}.{region}.fastq"
 
                 list_path_ont = list(map(lambda trio_classify: path_ont_format.format(region = region, trio_classify = trio_classify), seq_comb))
 
@@ -127,13 +127,13 @@ if __name__ == "__main2__":
                 )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     region_name = "chr13_1_5000000"
     
-    dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/ONT_only/Hap1/{region_name}.Mapped_KOREF_DraftASM_hap2.with_Specific"
+    dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/ONT_only/Hap1/{region_name}.Mapped_KOREF_DraftASM_hap2.with_Specific"
 
-    path_ont = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap2.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_p.chr13_1_5000000.fastq"
+    path_ont = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap2.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_p.chr13_1_5000000.fastq"
 
     curr_time = int(time.time())
     run(

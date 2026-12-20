@@ -1,8 +1,8 @@
 import os, time, json
 import subprocess
 
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
-PATH_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools/bedtools"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools/bedtools"
 
 
 def run_cmd(cmd):
@@ -66,20 +66,20 @@ def run(path_wholegenome_bed, list_cntr_bed, path_cntrnoct_bed, path_sd_bed, pat
 
 
 if __name__ == "__main__":
-    path_wholegenome_bed = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/WholeGenome.both.suffixed.bed"
+    path_wholegenome_bed = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/WholeGenome.both.suffixed.bed"
     
     list_cntr_bed = [
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.active_hor.bed",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.bsat.bed",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat1A.bed",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat1B.bed",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat2.bed",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat3.bed"
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.active_hor.bed",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.bsat.bed",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat1A.bed",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat1B.bed",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat2.bed",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.decomposed.hsat3.bed"
     ]
 
-    path_cntrnoct_bed = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.no_ct.bed"
-    path_sd_bed = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/SD.both.suffixed.range_merged.bed"
-    path_sex_bed = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/Sex.bed"
+    path_cntrnoct_bed = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/CenSat.both.suffixed.no_ct.bed"
+    path_sd_bed = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/SD.both.suffixed.range_merged.bed"
+    path_sex_bed = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED/Sex.bed"
 
-    dir_out = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Final_Annotations"
+    dir_out = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Final_Annotations"
     run(path_wholegenome_bed, list_cntr_bed, path_cntrnoct_bed, path_sd_bed, path_sex_bed, dir_out)

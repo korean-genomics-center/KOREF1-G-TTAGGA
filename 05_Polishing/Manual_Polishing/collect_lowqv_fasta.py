@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_SCRIPT = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Polishing/Manual_Polishing/module_collect_lowqv_bed.py"
-PATH_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools/bedtools"
+PATH_SCRIPT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Polishing/Manual_Polishing/module_collect_lowqv_bed.py"
+PATH_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools/bedtools"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -72,7 +72,7 @@ python {PATH_SCRIPT} --path_qv {path_qv} --qv_thresh {qv_thresh} --extra_ranges 
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     qv_thresh = 60
     extra_ranges = 250
@@ -86,11 +86,11 @@ if __name__ == "__main__":
     curr_time = int(time.time())
 
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round{afterround}/Round{n_round-1}.Manual_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.fasta"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round{afterround}/Round{n_round-1}.Manual_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.fasta"
         
-        path_qv_calc = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round{afterround}/Round{n_round-1}.Manual_Polished_Fasta/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k{k}.chunked.{window_size}.qv"
+        path_qv_calc = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Manual_Polishing/After_Round{afterround}/Round{n_round-1}.Manual_Polished_Fasta/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k{k}.chunked.{window_size}.qv"
 
-        output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Collect_LowQV_Region/LowQVRegion.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k{k}.chunked.{window_size}.qv_less{qv_thresh}.extra_range{extra_ranges}"
+        output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Collect_LowQV_Region/LowQVRegion.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k{k}.chunked.{window_size}.qv_less{qv_thresh}.extra_range{extra_ranges}"
 
         assert os.path.exists(path_asm)
         assert os.path.exists(path_qv_calc)

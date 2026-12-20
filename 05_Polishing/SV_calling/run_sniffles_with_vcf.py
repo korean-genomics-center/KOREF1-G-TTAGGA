@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_SNIFFLES = "/BiO/Access/yoonsung/anaconda3/envs/sniffles/bin/sniffles"
+PATH_SNIFFLES = "/path/to/conda/envs/sniffles/bin/sniffles"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -64,7 +64,7 @@ def run(path_input_bam, path_reference, path_genotype, path_save_vcf, dir_tmp, d
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:"p",
@@ -77,8 +77,8 @@ if __name__ == "__main__":
     }
 
     dict_bam_format = {
-        "PacBio_HiFi_ccs_converted" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.MapQ20.Err0.05.bam",
-        "ONT_UL" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{triobins}.sorted.MapQ20.Err0.1.bam"
+        "PacBio_HiFi_ccs_converted" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.MapQ20.Err0.05.bam",
+        "ONT_UL" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap{hap}.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_{triobins}.sorted.MapQ20.Err0.1.bam"
     }
 
 
@@ -88,9 +88,9 @@ if __name__ == "__main__":
 
             path_input_bam = dict_bam_format[tgs_type].format(triobins = triobin_opp, hap = hap)
 
-            path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+            path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
 
-            path_genotype = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_HiFi_Merged/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.MapQ20.Err0.1.filtered.iris.merged.split.hetalt_only.vcf"
+            path_genotype = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call/Sniffles2/ONT_HiFi_Merged/VariantCall.SV_call.Sniffles2.Ref.KOREF_ASM.hap{hap}.Read.ONT_UL.Filter_L10kb_QV15.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{dict_hap_to_parental[hap]}.MapQ20.Err0.1.filtered.iris.merged.split.hetalt_only.vcf"
 
             path_save_vcf = path_genotype.replace(".vcf", f".opp_trio.{tgs_type}.vcf")
 

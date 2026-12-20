@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin/meryl"
+PATH_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,10 +65,10 @@ def run(list_meryldb, path_save_bin, dir_tmp, dir_shell, dir_log, jobname, n_job
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     kmer_size = 21
-    path_meryl_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{{triobin}}.k{kmer_size}"
+    path_meryl_format = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{{triobin}}.k{kmer_size}"
     
     curr_time = int(time.time())
     for triobin_set in [
@@ -82,7 +82,7 @@ if __name__ == "__main__":
 
         list_meryldb = list(map(lambda triobin: path_meryl_format.format(triobin = triobin), triobin_set))
 
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{setname}.k{kmer_size}"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/MerylDB/PacBio_HiFi.triobin_{setname}.k{kmer_size}"
         
         curr_time = int(time.time())
         run(

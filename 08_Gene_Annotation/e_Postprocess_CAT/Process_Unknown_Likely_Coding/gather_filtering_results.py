@@ -79,17 +79,17 @@ def make_table_with_filtering_evaluations(list_total_transcripts, dict_evaluatio
 if __name__ == "__main__":
     tpm_cutoff = 0.5
     for hap in [1, 2]:
-        path_unknown_transcript_gff = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_transcript.gff3"
+        path_unknown_transcript_gff = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_transcript.gff3"
 
-        path_diamond_result = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Diamond_Blastp/Diamond_Blastp.KOREF1_ASM_Hap{hap}.unknown_gff.protein.against_swissprot.evalue_1e5.tsv"
-        path_interproscan_result = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite.Without_AntiFam.tsv"
-        path_interproscan_result_antifam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite.Spurious_AntiFam.tsv"
-        path_isoseq_supp_gff = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_transcript.isoseq_supported.gff3"
-        path_check_duplicated_with_known = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.similar_to_known.txt"
-        path_lowexpression_check = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.TPM_cutoff_{tpm_cutoff}.lowexpression.txt"
-        path_shortcds_check = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/CDS_Length/GFF_unknown/Transcript_Filtering.Hap{hap}.GFF_unknown.CDSLength_cutoff_100.tooshort.txt"
+        path_diamond_result = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Diamond_Blastp/Diamond_Blastp.KOREF1_ASM_Hap{hap}.unknown_gff.protein.against_swissprot.evalue_1e5.tsv"
+        path_interproscan_result = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite.Without_AntiFam.tsv"
+        path_interproscan_result_antifam = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/InterProScan/InterProScan_Result.KOREF1_ASM_Hap{hap}.unknown_gff.protein.db_without_Coils_MobiDBLite.Spurious_AntiFam.tsv"
+        path_isoseq_supp_gff = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_transcript.isoseq_supported.gff3"
+        path_check_duplicated_with_known = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.similar_to_known.txt"
+        path_lowexpression_check = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.TPM_cutoff_{tpm_cutoff}.lowexpression.txt"
+        path_shortcds_check = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/CDS_Length/GFF_unknown/Transcript_Filtering.Hap{hap}.GFF_unknown.CDSLength_cutoff_100.tooshort.txt"
 
-        path_save_total_check = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/Evaluate.KOREF1_ASM_Hap{hap}.unknown_transcript.TPM_cutoff_{tpm_cutoff}.tsv"
+        path_save_total_check = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/Evaluate.KOREF1_ASM_Hap{hap}.unknown_transcript.TPM_cutoff_{tpm_cutoff}.tsv"
 
         run(
             path_unknown_transcript_gff,

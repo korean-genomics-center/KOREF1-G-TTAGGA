@@ -9,8 +9,8 @@ from matplotlib.gridspec import GridSpec
 hap = 2
 k=21
 #%%
-path_qv_total_result = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv"
-path_qv_per_window_result = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.QV_per_window.k{k}.chunked.10000.qv"
+path_qv_total_result = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv"
+path_qv_per_window_result = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.QV_per_window.k{k}.chunked.10000.qv"
 
 #%%
 table_qv_total = pd.read_csv(path_qv_total_result, names = ["seqname", "wrong", "total", "qv", "error"], sep = '\t')
@@ -150,8 +150,8 @@ def calculate_combined_qv(path_qv1, path_qv2, k):
     return table_combined, qv_comb
 # %%
 table_combined, qv_combined = calculate_combined_qv(
-    "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv".format(hap = 1, k = 21),
-    "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv".format(hap = 2, k = 21),
+    "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv".format(hap = 1, k = 21),
+    "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_SNV_Polished_Fasta/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k{k}.perseq.qv".format(hap = 2, k = 21),
     k = 21
 )
 #%%
@@ -187,8 +187,8 @@ import sys
 sys.path.append(Path(__file__).parents[1])
 from fasta_parser import *
 
-dict_fasta1 = read_fasta_as_dict("/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta")
-dict_fasta2 = read_fasta_as_dict("/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta")
+dict_fasta1 = read_fasta_as_dict("/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta")
+dict_fasta2 = read_fasta_as_dict("/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta")
 
 dict_combined = dict()
 
@@ -202,5 +202,5 @@ for _, row in table_combined_sorted.iterrows():
     
     dict_combined[row["chrname"]] = dict_hap_to_fasta[row["source"]][row["chrname"]]
 # %%
-save_dict_fasta_into_file(dict_combined, "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.Combined.Reordered.fasta")
+save_dict_fasta_into_file(dict_combined, "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.Combined.Reordered.fasta")
 # %%

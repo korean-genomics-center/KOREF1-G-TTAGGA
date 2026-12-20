@@ -298,18 +298,18 @@ if __name__ == "__main__":
     hap = '1'
     triobin = 'p'
     
-    path_scaff_name = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/tgsseqsplit/CuratedDraftASM.KOREF_S1.Trio_Specific.hap{hap}.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff.name_map"
-    path_scaff_info = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/tgsseqsplit/CuratedDraftASM.KOREF_S1.Trio_Specific.hap{hap}.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff.orignial_scaff_infos"
+    path_scaff_name = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/tgsseqsplit/CuratedDraftASM.KOREF_S1.Trio_Specific.hap{hap}.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff.name_map"
+    path_scaff_info = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/tgsseqsplit/CuratedDraftASM.KOREF_S1.Trio_Specific.hap{hap}.Round8.GapFilling.Manual_Scaff.LocalASM.Unplaced_Scf.Hifiasm_Hifi_Bin.Hifiasm_Hifi_Bin0.Flye_Hifi_Bin.Flye_Hifi_Bin0.Manual_Scaff.orignial_scaff_infos"
 
     list_pafs_anchored = [
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Anchored_Alignments/maphifiPw5s100c/Anchored_Alignments.REF_KOREFDraftASM_Hap1_Split.chrname_chr22.contig_index_1.End.tsv",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Anchored_Alignments/maphifiPw5s100c/Anchored_Alignments.REF_KOREFDraftASM_Hap1_Split.chrname_chr22.contig_index_2.Front.tsv"
+        "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Anchored_Alignments/maphifiPw5s100c/Anchored_Alignments.REF_KOREFDraftASM_Hap1_Split.chrname_chr22.contig_index_1.End.tsv",
+        "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Anchored_Alignments/maphifiPw5s100c/Anchored_Alignments.REF_KOREFDraftASM_Hap1_Split.chrname_chr22.contig_index_2.Front.tsv"
     ]
 
     list_paf_name_pairwise = list()
     list_paf_path_pairwise = list()
 
-    path_paf_pairwise_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Contig_Alignment/Hap{hap}/Align.Pairwise/qv40.hamming0.05/maphifiPw5s100c/Align.Hap{hap}.REF.{name1}.QRY.{name2}.qv40.maphifiPw5s100c_triobin_{triobin}.filt_match100.paf"
+    path_paf_pairwise_format = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Contig_Alignment/Hap{hap}/Align.Pairwise/qv40.hamming0.05/maphifiPw5s100c/Align.Hap{hap}.REF.{name1}.QRY.{name2}.qv40.maphifiPw5s100c_triobin_{triobin}.filt_match100.paf"
     for name1 in list_paf_name:
         for name2 in list_paf_name:
             n1, n2 = [name1, name2]
@@ -323,7 +323,7 @@ if __name__ == "__main__":
             list_paf_name_pairwise.append(f"{n1}::{n2}")
             list_paf_path_pairwise.append(path_paf)
 
-    path_save_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/Align_Graph/Alignment_Graph.stats_of_contigs_joining_gap.qv40.maphifiPw5s100c.with_maphifiw5s100Pc_anchor.idy97"
+    path_save_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap{hap}/Prealignment/Align_Graph/Alignment_Graph.stats_of_contigs_joining_gap.qv40.maphifiPw5s100c.with_maphifiw5s100Pc_anchor.idy97"
 
     min_idy_contig_to_contig = 0.97
     min_idy_contig_to_ref = 0.97

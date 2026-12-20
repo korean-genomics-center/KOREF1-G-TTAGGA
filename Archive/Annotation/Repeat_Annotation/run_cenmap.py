@@ -2,7 +2,7 @@ import os, time, math
 import subprocess
 from copy import deepcopy
 
-PATH_CENMAP = "/BiO/Access/yoonsung/anaconda3/envs/cenmap_conda/bin/cenmap"
+PATH_CENMAP = "/path/to/conda/envs/cenmap_conda/bin/cenmap"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -79,18 +79,18 @@ def run(path_asm, path_chm13, asm_name, dir_out, dir_tmp, dir_shell, dir_log, jo
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     modified_option = {
     }
     
-    path_chm13 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa"
+    path_chm13 = "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa"
     
     for hap in [2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/CenMap/Hap{hap}"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/CenMap/Hap{hap}"
         
         jobname = f"KOREF_ASM_Hap{hap}"
         asm_name = f"KOREF1_G_TTAGGA_Hap{hap}"

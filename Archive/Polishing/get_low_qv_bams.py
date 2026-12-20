@@ -5,7 +5,7 @@ from joblib import Parallel, delayed
 import pandas as pd
 import numpy as np
 
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def main(path_qv, path_bam, qv_thresh, output_prefix, n_jobs):
@@ -40,10 +40,10 @@ def index_bam(path_bam):
 
 
 if __name__ == "__main__":
-    path_bam_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Polished_ASM.From_R2/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.R2_SNV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobin}0a.sorted.bam"
-    path_qv_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round2.SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R2.SNV.QV_per_window.k21/PolishedASM.KOREF_S1.Polish_R2.SNV.Hap{hap}.QV_per_window.k21.chunked.100000.qv"
+    path_bam_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Polished_ASM.From_R2/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.R2_SNV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobin}0a.sorted.bam"
+    path_qv_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round2.SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R2.SNV.QV_per_window.k21/PolishedASM.KOREF_S1.Polish_R2.SNV.Hap{hap}.QV_per_window.k21.chunked.100000.qv"
 
-    output_prefix_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round2.SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R2.SNV.QV_per_window.k21/Align_on_LowQV_Region/Hap{hap}.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{triobin}0a/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.R2_SNV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobin}0a.sorted"
+    output_prefix_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round2.SNV_Polished_Fasta/Merqury/PolishedASM.KOREF_S1.Polish_R2.SNV.QV_per_window.k21/Align_on_LowQV_Region/Hap{hap}.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_{triobin}0a/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.R2_SNV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobin}0a.sorted"
 
     dict_hap_to_triobin = {
         1:'p',

@@ -74,7 +74,7 @@ def run(path_paf, path_lowqv_region_info, path_output, anchor_min_idy, anchor_mi
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     curr_time = int(time.time())
     
@@ -96,10 +96,10 @@ if __name__ == "__main__":
     
     for hap in [1, 2]:
         for name in list_ref_assemblies:
-            path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Align.Binned_Contig/Align.REF_{name}.QRY_LowQVRegionHap{hap}_extra_range250.maphifiPw5s100cU101000000.filt_match1000_idy0.2.paf"
-            path_lowqv_region_info = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Collect_LowQV_Region/LowQVRegion.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k31.chunked.2000.qv_less60.extra_range250.region.tsv"
+            path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Align.Binned_Contig/Align.REF_{name}.QRY_LowQVRegionHap{hap}_extra_range250.maphifiPw5s100cU101000000.filt_match1000_idy0.2.paf"
+            path_lowqv_region_info = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Collect_LowQV_Region/LowQVRegion.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.QV_per_window.k31.chunked.2000.qv_less60.extra_range250.region.tsv"
 
-            path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Alignments/Hap{hap}/Filter_Anchor_Alignment.on.{name}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.extra_range250.idy95.a2h95.align1k.hang1k.tsv"
+            path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Alignments/Hap{hap}/Filter_Anchor_Alignment.on.{name}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.extra_range250.idy95.a2h95.align1k.hang1k.tsv"
 
             assert os.path.exists(path_paf)
             assert os.path.exists(path_lowqv_region_info), path_lowqv_region_info

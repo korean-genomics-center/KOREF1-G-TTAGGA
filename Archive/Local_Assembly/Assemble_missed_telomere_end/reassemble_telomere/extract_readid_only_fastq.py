@@ -5,7 +5,7 @@ import os, time
 import subprocess
 
 
-PATH_SCRIPT = "/BiO/Research/Project2/Endangered_Goral/Resources/Scripts/KOGIC_KOREF_AGGA/Local_Assembly/get_subseq_of_fastq.py"
+PATH_SCRIPT = "/path/to/other_project/Resources/Scripts/KOGIC_KOREF_AGGA/Local_Assembly/get_subseq_of_fastq.py"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -65,10 +65,10 @@ def run(path_fastq, path_readid, path_save, dir_tmp, dir_shell, dir_log, jobname
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
       
     
-    path_reads_format = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{ratio}.fastq"
+    path_reads_format = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{ratio}.fastq"
     
     dict_ratio_to_comb = {
         "60":[
@@ -87,19 +87,19 @@ if __name__ == "__main__":
     for ratio in ["60", "65"]:
         for comb in dict_ratio_to_comb[ratio]:
             
-            table_classified = pd.read_csv(f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Classify_ONT_reads/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{ratio}.{comb}.count.tsne", sep = '\t')
+            table_classified = pd.read_csv(f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Classify_ONT_reads/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{ratio}.{comb}.count.tsne", sep = '\t')
             
             for cluster in table_classified["Cluster"].unique():
                 if cluster == -1:
                     continue
                 
-                path_save_readids = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Clustered_ONT_Reads/KoGoral.Merged.ONT_reads.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.unaligned_reads.ratio_{ratio}.{comb}.cluster_{cluster}.readid.txt"
+                path_save_readids = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Clustered_ONT_Reads/sample.Merged.ONT_reads.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.unaligned_reads.ratio_{ratio}.{comb}.cluster_{cluster}.readid.txt"
                 
                 with open(path_save_readids, 'w') as fw:
                     for readid in table_classified[table_classified["Cluster"] == cluster]["readid"]:
                         fw.write(f"{readid}\n")
             
-                path_save_fastq = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Clustered_ONT_Reads/KoGoral.Merged.ONT_reads.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.unaligned_reads.ratio_{ratio}.{comb}.cluster_{cluster}.readid.fastq"
+                path_save_fastq = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Clustered_ONT_Reads/sample.Merged.ONT_reads.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.unaligned_reads.ratio_{ratio}.{comb}.cluster_{cluster}.readid.fastq"
                 
                 run(
                     path_reads_format.format(ratio = ratio), 

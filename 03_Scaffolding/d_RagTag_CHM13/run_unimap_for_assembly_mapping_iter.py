@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_UNIMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/unimap/unimap/unimap"
+PATH_UNIMAP = "/path/to/KOREF/Resources/Tools/unimap/unimap/unimap"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -110,12 +110,12 @@ def run_between_two_directories(dir_ref, dir_qry, path_output_prefix, dir_tmp, d
 if __name__ == "__main__":
     hap = 1
 
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
-    dir_ref_seqs = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Raw_Fasta/Reference"
-    dir_qry_seqs = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Raw_Fasta/Scaffolds"
+    dir_ref_seqs = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Raw_Fasta/Reference"
+    dir_qry_seqs = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Raw_Fasta/Scaffolds"
     
-    path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Alignment.Unimap/Align.Between_Unmatched.ASM5"
+    path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Alignment.Unimap/Align.Between_Unmatched.ASM5"
 
     curr_time = int(time.time())
 

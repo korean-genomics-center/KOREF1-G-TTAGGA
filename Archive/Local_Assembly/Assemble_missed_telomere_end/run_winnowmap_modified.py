@@ -2,8 +2,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_WINNNOWMAP = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/winnowmap2/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
-PATH_SAMTOOLS = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
+PATH_WINNNOWMAP = "/path/to/other_project/Resources/Tools/winnowmap2/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
+PATH_SAMTOOLS = "/path/to/other_project/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,19 +66,19 @@ def run(path_fasta_qry, path_fasta_ref, path_ref_merylcount, qry_type, path_save
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
 
     modified_option = {
     }
     
-    path_fasta_ref = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/contigs_find_elongation.fasta"
-    path_ref_merylcount = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/MerylDB/contigs_find_elongation.kmer15.repetitive_k15.txt"
+    path_fasta_ref = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/contigs_find_elongation.fasta"
+    path_ref_merylcount = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/MerylDB/contigs_find_elongation.kmer15.repetitive_k15.txt"
     
     dict_qry = {
-        # "Raw_HiFi":"/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/HiFi/KoGoral/Merged_Fastq/KoGoral.Merged.hifi_reads.Edge_Trim_Front_100_Tail_100.Filter_L1000_QV20.fastq.gz",
-        "Raw_ONT":"/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ONT/KoGoral/Merged_Fastq/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fastq.gz"
+        # "Raw_HiFi":"/path/to/other_project/Results/Input_Data_Filtering/HiFi/sample/Merged_Fastq/sample.Merged.hifi_reads.Edge_Trim_Front_100_Tail_100.Filter_L1000_QV20.fastq.gz",
+        "Raw_ONT":"/path/to/other_project/Results/Input_Data_Filtering/ONT/sample/Merged_Fastq/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fastq.gz"
     }
     
     refname = "Contigs_for_Elongate"
@@ -88,7 +88,7 @@ if __name__ == "__main__":
         
         jobname = f"Align.Telomere_Elongation.{qryname}.Ref_{refname}"
 
-        path_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Initial_Assembly/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_Detection/Fasta_Split_by_Telomere/Winnowmap2_Align/Align_Winnowmap2.Ref_{refname}.QRY_{qryname}.mapont.endaligned1000.paf"
+        path_save = f"/path/to/other_project/Results/Genome_Assembly/Initial_Assembly/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_Detection/Fasta_Split_by_Telomere/Winnowmap2_Align/Align_Winnowmap2.Ref_{refname}.QRY_{qryname}.mapont.endaligned1000.paf"
 
         qry_type = "map-ont"
         

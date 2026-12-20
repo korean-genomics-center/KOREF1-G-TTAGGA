@@ -54,9 +54,9 @@ def parse_info_data_from_vcf(info_data):
 # triobin = 'pm0a'
 # tgs = "HiFi"
 
-# path_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Polished_ASM.From_R1.SV/SNV_Call/SNV_Calling.{tgs}.Hap{hap}.Triobin_{triobin}/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.R1_Sv.hap{hap}.{tgs}.triobin_{triobin}.PASS.NonHomRef.biallelic.GQ30.VAF05.Norm.vcf.gz"
+# path_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Polished_ASM.From_R1.SV/SNV_Call/SNV_Calling.{tgs}.Hap{hap}.Triobin_{triobin}/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.R1_Sv.hap{hap}.{tgs}.triobin_{triobin}.PASS.NonHomRef.biallelic.GQ30.VAF05.Norm.vcf.gz"
 
-path_vcf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round1_SNV_Call/Polishing_Target/Merfin_Filtered/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R1.SV.hap2.HiFi.triobin_pm0a.ONT_triobin_specific_HomAlt.PASS.NonHomRef.ForPolishing.Merged_AllTarget.sorted.polish.vcf.gz"
+path_vcf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round1_SNV_Call/Polishing_Target/Merfin_Filtered/SNV_Call.PepperDeepvariant.KOREF_PolishedASM.Polish_R1.SV.hap2.HiFi.triobin_pm0a.ONT_triobin_specific_HomAlt.PASS.NonHomRef.ForPolishing.Merged_AllTarget.sorted.polish.vcf.gz"
 #%%
 table_vcf = read_vcf_as_table(path_vcf)
 

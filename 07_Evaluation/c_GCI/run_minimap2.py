@@ -2,10 +2,10 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
-# PATH_K8 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
-# PATH_PAFTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+# PATH_K8 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
+# PATH_PAFTOOLS = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -73,12 +73,12 @@ if __name__ == "__main2__":
         2:'m'
     }
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    path_pacbio_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
-    path_ont_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_pacbio_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_ont_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
         
-    dir_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2"
+    dir_save = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2"
 
     list_qry_fasta = [
         ("map-ont", path_ont_file_format, "ONT_UL.Filter_L10kb_QV15"),
@@ -89,7 +89,7 @@ if __name__ == "__main2__":
         for hap in [1, 2]:
             for parental in [dict_hap_to_parental[hap], '0', 'a']:
                 
-                path_fasta_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.fasta"
+                path_fasta_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.fasta"
 
                 path_fasta_qry = path_qry_format.format(parental = parental)
 
@@ -120,12 +120,12 @@ if __name__ == "__main__":
         2:'m'
     }
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    path_pacbio_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
-    path_ont_file_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_pacbio_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
+    path_ont_file_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Parental_Split_Data/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
         
-    dir_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2"
+    dir_save = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2"
 
     list_qry_fasta = [
         ("map-ont", path_ont_file_format, "ONT_UL.Filter_L10kb_QV15"),
@@ -136,7 +136,7 @@ if __name__ == "__main__":
         for hap in ["Combined"]:
             for parental in ['p', 'm', '0', 'a']:
                 
-                path_fasta_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.{hap}.Reordered.fasta"
+                path_fasta_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.{hap}.Reordered.fasta"
 
                 path_fasta_qry = path_qry_format.format(parental = parental)
 

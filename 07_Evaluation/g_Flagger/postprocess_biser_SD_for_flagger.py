@@ -38,7 +38,7 @@ if __name__ == "__main__":
     error_thresh = 10
 
     for hap in [1, 2]:
-        path_sd = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.masked.SD"
-        path_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/SD.hap{hap}.err_l{error_thresh}.bed"
+        path_sd = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.masked.SD"
+        path_out = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/SD.hap{hap}.err_l{error_thresh}.bed"
 
         run(path_sd, path_out, error_thresh)

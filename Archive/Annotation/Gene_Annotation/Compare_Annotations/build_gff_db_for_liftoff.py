@@ -2,7 +2,7 @@
 import gffutils
 # import sys
 
-gff_file = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13v2.0_RefSeq_Liftoff_v5.2.gff3"
+gff_file = "/path/to/KOREF/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13v2.0_RefSeq_Liftoff_v5.2.gff3"
 
 #%%
 disable_transcripts = True

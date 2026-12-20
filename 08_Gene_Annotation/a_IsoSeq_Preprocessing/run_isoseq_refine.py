@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_ISOSEQ = "/BiO/Access/yoonsung/anaconda3/envs/pacbio/bin/isoseq"
+PATH_ISOSEQ = "/path/to/conda/envs/pacbio/bin/isoseq"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -63,14 +63,14 @@ def run_job(path_bam, path_primer, path_save, path_log, jobsuffix, dir_tmp, dir_
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/CAT_Annotation/Isoseq_refine"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/CAT_Annotation/Isoseq_refine"
     
-    path_primerset = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Primers/Old_Isoseq_Primer.fasta"
+    path_primerset = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Primers/Old_Isoseq_Primer.fasta"
     
     
-    # path_bam = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.Clontech_5p--NEB_Clontech_3p.bam"
-    # path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.bam"
-    # path_log = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.log"
+    # path_bam = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.Clontech_5p--NEB_Clontech_3p.bam"
+    # path_save = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.bam"
+    # path_log = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.log"
     
     
     # for fc in range(5):
@@ -87,9 +87,9 @@ if __name__ == "__main__":
     #         n_jobs = 8
     #     )
     
-    # path_bam = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.Clontech_5p--NEB_Clontech_3p.bam"
-    # path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.bam"
-    # path_log = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.log"
+    # path_bam = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.Clontech_5p--NEB_Clontech_3p.bam"
+    # path_save = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.bam"
+    # path_log = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_CellLine_WTS_Sequel_20181122_FC0{fc}.ccs.fl.refine_nc.log"
     
     
     # for fc in range(5):
@@ -106,9 +106,9 @@ if __name__ == "__main__":
     #         n_jobs = 8
     #     )
     
-    path_bam = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.NEB_5p--NEB_Clontech_3p.bam"
-    path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.refine_nc.bam"
-    path_log = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.refine_nc.log"
+    path_bam = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Lima_isoseq/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.NEB_5p--NEB_Clontech_3p.bam"
+    path_save = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.refine_nc.bam"
+    path_log = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_refine/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.fl.refine_nc.log"
     
     assert os.path.exists(path_bam)
     run_job(

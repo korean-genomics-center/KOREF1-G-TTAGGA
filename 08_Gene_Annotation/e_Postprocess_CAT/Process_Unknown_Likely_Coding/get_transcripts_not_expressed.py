@@ -56,9 +56,9 @@ if __name__ == "__main__":
     for hap in [1, 2]:
         for tpm_cutoff in [0.5, 1]:
             list_path_salmon_qf = [
-                f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_Blood_NovaSeq_20190403/quant.sf",
-                f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_CellLine_HiSeq_20180417/quant.sf"
+                f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_Blood_NovaSeq_20190403/quant.sf",
+                f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_CellLine_HiSeq_20180417/quant.sf"
             ]
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_by_TPM/Transcript_Filtering.Hap{hap}"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_by_TPM/Transcript_Filtering.Hap{hap}"
 
             run(list_path_salmon_qf, tpm_cutoff, path_output_prefix, draw_hist=tpm_cutoff==1)

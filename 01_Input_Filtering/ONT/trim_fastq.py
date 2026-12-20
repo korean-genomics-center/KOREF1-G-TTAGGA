@@ -171,8 +171,8 @@ if __name__ == "__main__":
     with Parallel(n_jobs = len(list_seq_name)) as parallel:
         parallel(
             delayed(run)(
-                f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq",
-                f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/{seqname}.Adapt_Filt.Edge_Trim_Front_{trim_front}_Tail_{trim_tail}.fastq",
+                f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq",
+                f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/{seqname}.Adapt_Filt.Edge_Trim_Front_{trim_front}_Tail_{trim_tail}.fastq",
                 False,
                 trim_front,
                 trim_tail,

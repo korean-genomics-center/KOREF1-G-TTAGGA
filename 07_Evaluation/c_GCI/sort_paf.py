@@ -62,7 +62,7 @@ def run(path_input_paf, path_output_paf, dir_tmp, dir_shell, dir_log, jobname, n
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_hap_to_parental = {
         1:"p",
@@ -85,10 +85,10 @@ if __name__ == "__main__":
         for tgs_type, tgs_name in dict_tgs_to_name.items():
             triobins = f"{dict_hap_to_parental[hap]}0a"
 
-            path_input_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.bam2paf.paf"
+            path_input_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.bam2paf.paf"
 
-            path_output_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.bam2paf.sorted.paf"
-            # path_output_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Sorted_Bam/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.sorted.bam"
+            path_output_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.Minimap2/Minimap2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.bam2paf.sorted.paf"
+            # path_output_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Sorted_Bam/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobins}.sorted.bam"
 
             assert os.path.exists(path_input_paf)
             run(

@@ -50,19 +50,19 @@ dict_chr_order = dict(zip(
     list(range(24))
 ))
 
-path_qv_per_chr_pat = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.k21.perseq.qv"
-path_qv_per_chr_mat = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.k21.perseq.qv"
+path_qv_per_chr_pat = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.k21.perseq.qv"
+path_qv_per_chr_mat = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.k21.perseq.qv"
 
 dict_path_fasta = {
-    "KOREF1-G-TTAGGA (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
-    "KOREF1-G-TTAGGA (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta",
-    "CHM13": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-    "CN1 (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
-    "CN1 (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
-    "T2T-YAO (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
-    "T2T-YAO (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
-    "I002C (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
-    "I002C (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta"
+    "KOREF1-G-TTAGGA (Pat)": "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
+    "KOREF1-G-TTAGGA (Mat)": "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta",
+    "CHM13": "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+    "CN1 (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
+    "CN1 (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
+    "T2T-YAO (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
+    "T2T-YAO (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
+    "I002C (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
+    "I002C (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta"
 }
 
 #%%

@@ -40,7 +40,7 @@ def write_shell_script_and_run(path_shell, shell_context):
 
 def run(path_fastq_in, path_fastq_out, path_paf, align_ratio, identity_ratio, aligned_region, dir_tmp, dir_shell, dir_log, jobname, n_jobs, hostname = list(), jobs_wait = list()):    
 
-    cmd = f"""python /BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Gap_Filling/filter_ont_reads_for_gapclosing.py --fastq_in {path_fastq_in} --fastq_out {path_fastq_out} --paf {path_paf} --align_ratio {align_ratio} --identity_ratio {identity_ratio} --aligned_region {aligned_region}"""
+    cmd = f"""python /path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Gap_Filling/filter_ont_reads_for_gapclosing.py --fastq_in {path_fastq_in} --fastq_out {path_fastq_out} --paf {path_paf} --align_ratio {align_ratio} --identity_ratio {identity_ratio} --aligned_region {aligned_region}"""
         
     os.makedirs(os.path.dirname(path_fastq_out), exist_ok=True)
     os.makedirs(dir_tmp, exist_ok=True)
@@ -61,7 +61,7 @@ def run(path_fastq_in, path_fastq_out, path_paf, align_ratio, identity_ratio, al
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
       
     dict_hap_to_triobin = {
         1 : 'p',
@@ -70,11 +70,11 @@ if __name__ == "__main__":
     
     for hap, triobin in dict_hap_to_triobin.items():
         
-        path_fastq_in = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.fq.gz"
+        path_fastq_in = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.fq.gz"
 
-        path_fastq_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5X_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat5/Candidate_Sequence.ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.filterout_align_0.95_ident_0.8_region_1Mb.fq.gz"
+        path_fastq_out = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5X_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat5/Candidate_Sequence.ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{triobin}.filterout_align_0.95_ident_0.8_region_1Mb.fq.gz"
         
-        path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5X_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat5/Minimap2_Align.Ref_CuratedDraftASM.Trio_Specific.hap{hap}.n_pseudo_telorepeat5.GapFilling.Unplaced_Scf.SeqSplit.Qry_ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_{triobin}.mapont.paf"
+        path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/Round2.Unplaced_Scf_asm5X_idy5_match1000.ONT_UL_L50kb_QV20_Q30Perc80_parental/Pre_Alignment.Filter_Seen_Sequence/Hap{hap}/n_pseudo_telorepeat5/Minimap2_Align.Ref_CuratedDraftASM.Trio_Specific.hap{hap}.n_pseudo_telorepeat5.GapFilling.Unplaced_Scf.SeqSplit.Qry_ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_{triobin}.mapont.paf"
 
         align_ratio = 0.95
         identity_ratio = 0.8

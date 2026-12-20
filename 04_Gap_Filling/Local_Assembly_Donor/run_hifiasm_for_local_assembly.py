@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_HIFIASM = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/hifiasm_v0.25.0-r726/hifiasm/hifiasm"
+PATH_HIFIASM = "/path/to/KOREF/Resources/Tools/hifiasm_v0.25.0-r726/hifiasm/hifiasm"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -73,7 +73,7 @@ def run(path_hifi_read, path_save, dir_tmp, dir_shell, dir_log, jobname, n_jobs,
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_region = {
         1:[
@@ -103,15 +103,15 @@ if __name__ == "__main__":
 
                 region_name = region.replace(':', '_').replace('-', '_')
                 
-                path_hifi_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap{dict_hap_rev[hap]}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{{triobin}}.{region_name}.fastq"
-                # path_ont_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap{dict_hap_rev[hap]}.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_{{triobin}}.{region_name}.fastq"
+                path_hifi_format = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap{dict_hap_rev[hap]}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{{triobin}}.{region_name}.fastq"
+                # path_ont_format = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Align.Winnowmap2/Region_filtered/Fastq_Filtered/Extract_FastQ.Ref.KOREF_DraftASM.hap{dict_hap_rev[hap]}.QRY.ONT_UL.Filter_L50kb_QV20_Q30Perc80.triobin_split.triobin_{{triobin}}.{region_name}.fastq"
 
                 path_hifi = path_hifi_format.format(triobin = dict_hap_to_parental[hap])
                 # path_ont = path_ont_format.format(triobin = dict_hap_to_parental[hap])
                 list_additional_hifi = list(map(lambda triobin: path_hifi_format.format(triobin = triobin), additional_bin))
                 # list_additional_ont = list(map(lambda triobin: path_ont_format.format(triobin = triobin), additional_bin))
 
-                path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi/Hap{hap}/{region_name}.Mapped_KOREF_DraftASM_hap{dict_hap_rev[hap]}.with_{additional_name}.l0/KOREF_S1.Local_Assembly.{region_name}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_name}.haploid.l0.asm"
+                path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi/Hap{hap}/{region_name}.Mapped_KOREF_DraftASM_hap{dict_hap_rev[hap]}.with_{additional_name}.l0/KOREF_S1.Local_Assembly.{region_name}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_name}.haploid.l0.asm"
 
                 assert os.path.exists(path_hifi), path_hifi
                 # assert os.path.exists(path_ont), path_ont

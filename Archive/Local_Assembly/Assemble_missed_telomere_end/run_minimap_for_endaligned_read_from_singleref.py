@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
-# PATH_MINIMAP2 = "/BiO/Access/yoonsung/anaconda3/envs/RagTag/bin/minimap2"
+PATH_MINIMAP2 = "/path/to/other_project/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
+# PATH_MINIMAP2 = "/path/to/conda/envs/RagTag/bin/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -81,7 +81,7 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
     )
     
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
 
@@ -94,11 +94,11 @@ if __name__ == "__main__":
         # "h1tg000026l"
     ]
     
-    path_ref_format = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Reads_for_Elongate/from_contig/{contig}_elongate_1.fa"
+    path_ref_format = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Reads_for_Elongate/from_contig/{contig}_elongate_1.fa"
     
     dict_qry = {
-        # "Raw_HiFi":"/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/HiFi/KoGoral/Merged_Fastq/KoGoral.Merged.hifi_reads.Edge_Trim_Front_100_Tail_100.Filter_L1000_QV20.fastq.gz",
-        "Raw_ONT":"/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ONT/KoGoral/Merged_Fastq/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fastq.gz"
+        # "Raw_HiFi":"/path/to/other_project/Results/Input_Data_Filtering/HiFi/sample/Merged_Fastq/sample.Merged.hifi_reads.Edge_Trim_Front_100_Tail_100.Filter_L1000_QV20.fastq.gz",
+        "Raw_ONT":"/path/to/other_project/Results/Input_Data_Filtering/ONT/sample/Merged_Fastq/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.fastq.gz"
     }
 
     for refname in list_contignames:
@@ -110,7 +110,7 @@ if __name__ == "__main__":
             
             jobname = f"Align.Telomere_Elongation.{qryname}.Ref_{refname}.R1.mapontN20cw5U101000000e0m100r2k"
 
-            path_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_round1/Minimap2_Align/Align_Minimap2.Ref_{refname}.R1.QRY_{qryname}.mapontN20cw5U101000000e0m100r2k.endaligned1000.paf"
+            path_save = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_round1/Minimap2_Align/Align_Minimap2.Ref_{refname}.R1.QRY_{qryname}.mapontN20cw5U101000000e0m100r2k.endaligned1000.paf"
 
             run(
                 path_qry, 

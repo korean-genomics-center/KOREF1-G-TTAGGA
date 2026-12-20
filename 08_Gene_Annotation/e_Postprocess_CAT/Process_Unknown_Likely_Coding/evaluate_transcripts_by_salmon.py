@@ -105,14 +105,14 @@ if __name__ == "__main__":
     tpm_cutoff = 1
 
     for hap in [1, 2]:
-        path_lowexpressed_transcripts = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_by_TPM/Transcript_Filtering.Hap{hap}.TPM_cutoff_{tpm_cutoff}.transcripts_notexpressed.txt"
+        path_lowexpressed_transcripts = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_by_TPM/Transcript_Filtering.Hap{hap}.TPM_cutoff_{tpm_cutoff}.transcripts_notexpressed.txt"
 
-        path_unknown_only_gff = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_full.gff3"
+        path_unknown_only_gff = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.unknown_full.gff3"
 
-        dir_salmon_index = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.whole_gff.salmon_index"
+        dir_salmon_index = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.whole_gff.salmon_index"
 
-        path_save_similar_to_known = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.similar_to_known.txt"
-        path_save_lowexpressed_unknown = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.TPM_cutoff_{tpm_cutoff}.lowexpression.txt"
+        path_save_similar_to_known = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.similar_to_known.txt"
+        path_save_lowexpressed_unknown = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/Filter_Unknown/Transcript_Filtering.unknown_transcripts.Hap{hap}.TPM_cutoff_{tpm_cutoff}.lowexpression.txt"
 
         run(
             path_lowexpressed_transcripts,

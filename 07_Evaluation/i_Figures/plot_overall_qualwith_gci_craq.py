@@ -58,29 +58,29 @@ dict_chr_order = dict(zip(
     list(range(24))
 ))
 
-path_qv_per_chr_pat = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.k21.perseq.qv"
-path_qv_per_chr_mat = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.k21.perseq.qv"
+path_qv_per_chr_pat = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap1.k21.perseq.qv"
+path_qv_per_chr_mat = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap2.k21.perseq.qv"
 
 dict_path_fasta = {
-    "KOREF1 (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
-    "KOREF1 (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta",
-    "CHM13": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-    "HG002 (Pat)": "/home/jihun/KOREF_TTAGGA/Resources/ReferenceGenome/HG002/GCA_018852605.3_hg002v1.1.pat_genomic.fna",
-    "HG002 (Mat)": "/home/jihun/KOREF_TTAGGA/Resources/ReferenceGenome/HG002/GCA_018852615.3_hg002v1.1.mat_genomic.fna",
-    "CN1 (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
-    "CN1 (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
-    "T2T-YAO (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
-    "T2T-YAO (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
-    "I002C (Pat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
-    "I002C (Mat)": "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta"
+    "KOREF1 (Pat)": "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
+    "KOREF1 (Mat)": "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta",
+    "CHM13": "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+    "HG002 (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/HG002/GCA_018852605.3_hg002v1.1.pat_genomic.fna",
+    "HG002 (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/HG002/GCA_018852615.3_hg002v1.1.mat_genomic.fna",
+    "CN1 (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_pat.v1.0.1.fasta",
+    "CN1 (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/CN1/CN1_mat.v1.0.1.fasta",
+    "T2T-YAO (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_pat_v1.1.fasta",
+    "T2T-YAO (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/T2T_YAO/T2T_Yao_mat_v1.1.fasta",
+    "I002C (Pat)": "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Paternal_v0.7.fasta",
+    "I002C (Mat)": "/path/to/KOREF/Resources/ReferenceGenome/I002C/I002C_Maternal_v0.7.fasta"
 }
 
-path_gci_depth_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a_two_type.depth.mean_50000.txt"
-path_gci_issue_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a_two_type.0.depth.bed"
-path_craq_cre_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/locER_out/out_final.CRE.bed"
-path_craq_cse_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/strER_out/out_final.CSE.bed"
-path_qv_issue_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.QV_per_window.k21.chunked.10000.qv"
-path_fasta_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+path_gci_depth_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a_two_type.depth.mean_50000.txt"
+path_gci_issue_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a_two_type.0.depth.bed"
+path_craq_cre_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/locER_out/out_final.CRE.bed"
+path_craq_cse_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/strER_out/out_final.CSE.bed"
+path_qv_issue_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV_per_window/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.QV_per_window.k21.chunked.10000.qv"
+path_fasta_format = "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
 #%%
 dict_asmname_to_fasta = dict()
 
@@ -419,6 +419,6 @@ ax_qv2.set_title("Maternal Assembly", fontweight = "bold")
 ax_qv2.text(label_x * ((gs_totlen.colspan.stop-gs_totlen.colspan.start) / (gs_qv2.colspan.stop-gs_qv2.colspan.start)), 1+label_y*((gs_totlen.rowspan.stop-gs_totlen.rowspan.start) / (gs_qv2.rowspan.stop-gs_qv2.rowspan.start)), 'E', fontdict={"size":fontsize_label, "weight":"bold"}, ha = "right", va = "bottom")
 ax_qv2.tick_params(axis = "y", labelsize = plt.rcParams["font.size"]-2)
 
-plt.savefig("/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Visualization/fig1.png", dpi = 350, bbox_inches = "tight")
+plt.savefig("/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Visualization/fig1.png", dpi = 350, bbox_inches = "tight")
 plt.show()
 # %%

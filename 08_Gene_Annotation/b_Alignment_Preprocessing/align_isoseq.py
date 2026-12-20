@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -64,16 +64,16 @@ def run_job(path_reference, path_isoseq, path_save, jobsuffix, dir_tmp, dir_shel
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/CAT_Annotation/Isoseq_Alignment"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/CAT_Annotation/Isoseq_Alignment"
     
     
     for hap in [1, 2]:
         for isoseqtype in ["all", "blood"]:
-            path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+            path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
             
-            path_isoseq = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_cluster/KOREF-S1.{isoseqtype}_IsoSeq.ccs.fl.refine_nc.clustered.fastq"
+            path_isoseq = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_cluster/KOREF-S1.{isoseqtype}_IsoSeq.ccs.fl.refine_nc.clustered.fastq"
             
-            path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_{isoseqtype}.splicehqMDeqxNosec.bam"
+            path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_{isoseqtype}.splicehqMDeqxNosec.bam"
             
             run_job(
                 path_reference, path_isoseq, path_save,

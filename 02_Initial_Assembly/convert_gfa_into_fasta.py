@@ -64,7 +64,7 @@ def run(path_gfa, path_save, dir_tmp, dir_shell, dir_log, jobname, n_jobs, hostn
 
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -89,8 +89,8 @@ if __name__ == "__main2__":
             for region in dict_hap_to_list_region[hap]:
                 region_name = region.replace(':', '_').replace('-', '_')
 
-                path_gfa = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi_ONT/Hap{hap}/{region_name}.with_{additional_bin}/KOREF_S1.Local_Assembly.{region_name}.ul_L50kb_QV20_Q30Perc80.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.haploid.asm.bp.p_ctg.gfa"
-                path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi_ONT/Hap{hap}/{region_name}.with_{additional_bin}/KOREF_S1.Local_Assembly.{region_name}.ul_L50kb_QV20_Q30Perc80.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.haploid.asm.bp.p_ctg.fasta"
+                path_gfa = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi_ONT/Hap{hap}/{region_name}.with_{additional_bin}/KOREF_S1.Local_Assembly.{region_name}.ul_L50kb_QV20_Q30Perc80.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.haploid.asm.bp.p_ctg.gfa"
+                path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/Local_Assembly/HiFi_ONT/Hap{hap}/{region_name}.with_{additional_bin}/KOREF_S1.Local_Assembly.{region_name}.ul_L50kb_QV20_Q30Perc80.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_{additional_bin}.haploid.asm.bp.p_ctg.fasta"
                 assert os.path.exists(path_gfa)
                 curr_time = int(time.time())
                 run(
@@ -106,7 +106,7 @@ if __name__ == "__main2__":
                 )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:'p',
@@ -116,8 +116,8 @@ if __name__ == "__main__":
     curr_time = int(time.time())
     for hap in [1, 2]:
     
-        path_gfa = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap{hap}/KOREF_S1.Binned_Assembly.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_0.haploid.l0.asm.bp.a_ctg.gfa"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap{hap}/KOREF_S1.Binned_Assembly.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_0.haploid.l0.asm.bp.a_ctg.fasta"
+        path_gfa = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap{hap}/KOREF_S1.Binned_Assembly.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_0.haploid.l0.asm.bp.a_ctg.gfa"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap{hap}/KOREF_S1.Binned_Assembly.hifi_L1000_QV20.triobin_{dict_hap_to_parental[hap]}_0.haploid.l0.asm.bp.a_ctg.fasta"
         
         curr_time = int(time.time())
         run(

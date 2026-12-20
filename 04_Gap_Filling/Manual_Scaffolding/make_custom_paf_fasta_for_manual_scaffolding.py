@@ -38,11 +38,11 @@ def run(
 
 #%%
 if __name__ == "__main__":
-    path_paf_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Align.Original_Contig/Align.REF_KOREFDraftASM_Hap1_Split.QRY_{name}.maphifiPw5s100c.filt_match100_idy0.2.paf"
+    path_paf_format = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/Prealignment/Align.Original_Contig/Align.REF_KOREFDraftASM_Hap1_Split.QRY_{name}.maphifiPw5s100c.filt_match100_idy0.2.paf"
     
     dict_name_to_contigpath = {
-        "Flye_Binned_ONT":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80/Hap1/assembly.fasta",
-        "Flye_Binned_HiFi_with0" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap1/assembly.fasta"
+        "Flye_Binned_ONT":"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/ONT_UL.Filter_L50kb_QV20_Q30Perc80/Hap1/assembly.fasta",
+        "Flye_Binned_HiFi_with0" : "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/KOREF_S1.Binned_Input/HiFi.Filter_L1000_QV20.with_0/Hap1/assembly.fasta"
     }
     
     dict_name_to_contignames = {
@@ -55,7 +55,7 @@ if __name__ == "__main__":
         ]
     }
     
-    path_save_prefix = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/custom_data_for_gapclosing.maphifiPw5s100c"
+    path_save_prefix = "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon_wo_RawONT/Round8.Manual_Scaff/Hap1/TGSGapcloser_with_custom_paf/custom_data_for_gapclosing.maphifiPw5s100c"
     
     run(
         dict_name_to_contignames,

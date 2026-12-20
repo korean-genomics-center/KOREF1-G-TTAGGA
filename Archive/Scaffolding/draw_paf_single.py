@@ -4,7 +4,7 @@ import os
 import numpy as np
 from collections import Counter
 
-path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/Hap2/chr15_98753195/Align/Align.REF_CHM13.QRY_assembly.paf"
+path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Local_Assembly/Hap2/chr15_98753195/Align/Align.REF_CHM13.QRY_assembly.paf"
 
 match_decision_ratio = 0.7
 strand_decision_Ratio = 0.9

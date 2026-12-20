@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_LONGSTITCH = "/BiO/Access/yoonsung/anaconda3/envs/LongStitch/bin/longstitch"
+PATH_LONGSTITCH = "/path/to/conda/envs/LongStitch/bin/longstitch"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -86,7 +86,7 @@ def run(path_draft, path_reads, path_output_prefix, genomesize, k_ntlink, window
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     
     curr_time = int(time.time())
@@ -97,9 +97,9 @@ if __name__ == "__main__":
     }
 
     for hap in ["1", "2"]:
-        path_draft = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.fasta"
-        path_reads = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{dict_hap_to_side[hap]}.fq.gz"
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.Trio_Specific.hap{hap}.LongStitch.ONT_triobin_{dict_hap_to_side[hap]}.L50kb_QV20_Q30Perc80.round5_gapfilling"
+        path_draft = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap{hap}.p_ctg.fasta"
+        path_reads = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L50kb_QV20_Q30Perc80.merged.triobin_split.triobin_{dict_hap_to_side[hap]}.fq.gz"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/LongStitch.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.Trio_Specific.hap{hap}.LongStitch.ONT_triobin_{dict_hap_to_side[hap]}.L50kb_QV20_Q30Perc80.round5_gapfilling"
         genomesize = 3000000000
         k_ntlink = 32
         window_ntlink = 100

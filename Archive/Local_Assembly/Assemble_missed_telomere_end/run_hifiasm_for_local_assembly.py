@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_HIFIASM = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/hifiasm/hifiasm_v0.25.0_r726/hifiasm/hifiasm"
+PATH_HIFIASM = "/path/to/other_project/Resources/Tools/hifiasm/hifiasm_v0.25.0_r726/hifiasm/hifiasm"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -73,7 +73,7 @@ def run(path_hifi_read, path_save, dir_tmp, dir_shell, dir_log, jobname, n_jobs,
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     list_contignames = [
         "h1tg000011l",
@@ -83,9 +83,9 @@ if __name__ == "__main__":
     
     for contig in list_contignames:
         
-        path_hifi = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/RawReads_Aligned_HiFi/from_round1/{contig}_elongate_1_end.R1.concise.hifi_readid.fastq"
+        path_hifi = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/RawReads_Aligned_HiFi/from_round1/{contig}_elongate_1_end.R1.concise.hifi_readid.fastq"
 
-        path_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Assembly_Elongation/from_round1/{contig}_elongate_1_end.Hifiasm.HiFi/{contig}_elongate_1_end.hifi.haploid.l0.asm"
+        path_save = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Assembly_Elongation/from_round1/{contig}_elongate_1_end.Hifiasm.HiFi/{contig}_elongate_1_end.hifi.haploid.l0.asm"
 
         assert os.path.exists(path_hifi), path_hifi
 

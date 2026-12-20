@@ -1,10 +1,10 @@
 import os, time
 import subprocess
 
-PATH_VERKKO = "/BiO/Access/yoonsung/anaconda3/envs/verkko/bin/verkko"
-PATH_GRAPHALIGNER = "/BiO/Access/yoonsung/anaconda3/envs/verkko_dependencies_new/bin/GraphAligner"
-PATH_MASHMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Mashmap/Mashmap_v3.1.3/MashMap/build/bin/mashmap"
-PATH_WINNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/winnowmap"
+PATH_VERKKO = "/path/to/conda/envs/verkko/bin/verkko"
+PATH_GRAPHALIGNER = "/path/to/conda/envs/verkko_dependencies_new/bin/GraphAligner"
+PATH_MASHMAP = "/path/to/KOREF/Resources/Tools/Mashmap/Mashmap_v3.1.3/MashMap/build/bin/mashmap"
+PATH_WINNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/winnowmap"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -72,16 +72,16 @@ def run(path_hifi_read, path_ul_read, paternal_count, maternal_count, dir_output
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Verkko_Assembly"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Verkko_Assembly"
     
     
     curr_time = int(time.time())
     
-    path_hifi_read = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
-    path_ul_read = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L100kb_QV15.merged.fastq"
-    paternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k30.compress/PATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k30.compress.hapmer.meryl"
-    maternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k30.compress/MATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k30.compress.hapmer.meryl"
-    dir_output = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Verkko/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.default_option"
+    path_hifi_read = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"
+    path_ul_read = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L100kb_QV15.merged.fastq"
+    paternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k30.compress/PATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k30.compress.hapmer.meryl"
+    maternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k30.compress/MATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k30.compress.hapmer.meryl"
+    dir_output = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Verkko/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.default_option"
 
     n_jobs = 128
     memory = 1000

@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL_FOR_WINNNOWMAP = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/winnowmap2/winnowmap.v2.03_fork/Winnowmap/bin/meryl"
+PATH_MERYL_FOR_WINNNOWMAP = "/path/to/other_project/Resources/Tools/winnowmap2/winnowmap.v2.03_fork/Winnowmap/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,12 +66,12 @@ def run(kmer_size, path_fasta, path_save_prefix, dir_tmp, dir_shell, dir_log, jo
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     kmer_size = 15
     
-    path_fasta = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/contigs_find_elongation.fasta"
-    path_save_prefix = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/MerylDB/contigs_find_elongation.kmer{kmer_size}"
+    path_fasta = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/contigs_find_elongation.fasta"
+    path_save_prefix = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Contigs_for_Elongate/MerylDB/contigs_find_elongation.kmer{kmer_size}"
         
     curr_time = int(time.time())
     run(

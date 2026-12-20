@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-DIR_MERQURY = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/merqury"
-DIR_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin"
+DIR_MERQURY = "/path/to/KOREF/Resources/Tools/merqury"
+DIR_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -67,15 +67,15 @@ def run(path_paternal_meryl, path_maternal_meryl, path_child_meryl, path_dir_sav
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     kmer_size = 21
     
-    path_paternal_meryl = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.meryl"
-    path_maternal_meryl =  f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.meryl"
-    path_child_meryl = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.meryl"
+    path_paternal_meryl = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.meryl"
+    path_maternal_meryl =  f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.meryl"
+    path_child_meryl = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.meryl"
     
-    path_dir_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{kmer_size}"
+    path_dir_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{kmer_size}"
     
     curr_time = int(time.time())
     run(

@@ -2,8 +2,8 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
-PATH_RACON = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/Racon/Racon_v1.4.3/racon/build/bin/racon"
+PATH_MINIMAP2 = "/path/to/other_project/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
+PATH_RACON = "/path/to/other_project/Resources/Tools/Racon/Racon_v1.4.3/racon/build/bin/racon"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -79,19 +79,19 @@ def run(other_fastq, longest_fasta, path_save_prefix, dir_tmp, dir_shell, dir_lo
 
 #%%  
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
 
     for ind in range(7):
         
-        longest_fasta = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Cluster_Unaligned_ONT_Reads_by_Alignment/ONT_Reads.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.mapontPcw5U11000000e0.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}.longest.fa"
+        longest_fasta = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Cluster_Unaligned_ONT_Reads_by_Alignment/ONT_Reads.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.mapontPcw5U11000000e0.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}.longest.fa"
         
-        other_fastq = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Cluster_Unaligned_ONT_Reads_by_Alignment/ONT_Reads.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.mapontPcw5U11000000e0.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}.others.fastq"
+        other_fastq = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Cluster_Unaligned_ONT_Reads_by_Alignment/ONT_Reads.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.mapontPcw5U11000000e0.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}.others.fastq"
         
         jobname = f"ont_reads.cluster_{ind}"
 
-        path_save_prefix = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Racon_Consensus.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}"
+        path_save_prefix = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Consensus_read/Racon_Consensus.Telomeric_Read_Self_bothhap_a2h80idy95_ratio_60.idy95align1000hang100000a2h90.lenover_100000.alignment_ratio_90.readset_{ind}"
 
         assert os.path.exists(longest_fasta)
         assert os.path.exists(other_fastq)

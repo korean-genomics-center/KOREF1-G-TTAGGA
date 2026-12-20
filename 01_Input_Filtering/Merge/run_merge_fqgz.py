@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_SCRIPT = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/Read_Filtering/merge_fqgz_files.py"
+PATH_SCRIPT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/Read_Filtering/merge_fqgz_files.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,7 +65,7 @@ def run_merge(list_files, path_save, dir_tmp, dir_shell, dir_log, jobname, n_job
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Merge_FQ"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Merge_FQ"
     
     
     curr_time = int(time.time())
@@ -73,9 +73,9 @@ if __name__ == "__main__":
     list_runs = ["201904", "20210426"]
     
     for readpair in [1, 2]:
-        list_fasta_read = list(map(lambda run: f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/RemoveAdapter/KOREF1_WGS_NovaSeq_{run}_R{readpair}.trimPolyG.Trim_F15_T5.fq.gz", list_runs))
+        list_fasta_read = list(map(lambda run: f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/RemoveAdapter/KOREF1_WGS_NovaSeq_{run}_R{readpair}.trimPolyG.Trim_F15_T5.fq.gz", list_runs))
     
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R{readpair}.trimPolyG.Trim_F15_T5.fq.gz"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/IlluminaWGS/Merged_Read/KOREF1_WGS_NovaSeq_ReadMerged_R{readpair}.trimPolyG.Trim_F15_T5.fq.gz"
         
         curr_time = int(time.time())
         run_merge(

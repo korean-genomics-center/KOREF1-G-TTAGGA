@@ -2,8 +2,8 @@ import os, time, math
 import subprocess
 from copy import deepcopy
 
-PATH_BISER = "/BiO/Access/yoonsung/anaconda3/envs/biser/bin/biser"
-DIR_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
+PATH_BISER = "/path/to/conda/envs/biser/bin/biser"
+DIR_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -77,7 +77,7 @@ def run(path_asm, path_output, dir_tmp, dir_shell, dir_log, jobname, n_jobs, hos
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -85,8 +85,8 @@ if __name__ == "__main__":
     }
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.masked"
-        path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.masked.SD"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/RepeatMasker/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.masked"
+        path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.masked.SD"
         
         jobname = f"KOREF_ASM_Hap{hap}"
         

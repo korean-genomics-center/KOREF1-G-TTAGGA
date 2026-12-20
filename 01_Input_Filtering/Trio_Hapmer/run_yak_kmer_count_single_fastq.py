@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_YAK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/yak/yak/yak"
+PATH_YAK = "/path/to/KOREF/Resources/Tools/yak/yak/yak"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,15 +67,15 @@ def run_fastp_report(path_read, path_save_bin, dir_tmp, dir_shell, dir_log, jobn
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Trio_Binning"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Trio_Binning"
     
     
     curr_time = int(time.time())
     for sampleid in ["MATERNAL", "PATERNAL"]:
     
-        path_fasta_read = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/{sampleid}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.fq.gz"
+        path_fasta_read = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/{sampleid}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.fq.gz"
         
-        path_save_yak = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/{sampleid}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
+        path_save_yak = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/Yak_Binning/{sampleid}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.b0_k31.yak"
         
         curr_time = int(time.time())
         run_fastp_report(

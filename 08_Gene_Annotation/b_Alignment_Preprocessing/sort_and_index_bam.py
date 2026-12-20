@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,15 +65,15 @@ def run(path_input_bam, path_output_bam, dir_tmp, dir_shell, dir_log, jobname, n
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     curr_time = int(time.time())
 
     dict_path_bam_format = {
-        "Isoseq_Blood" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_blood.splicehqMDeqxNosec.bam",
-        "Isoseq_All" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_all.splicehqMDeqxNosec.bam",
-        "Shortread_Blood":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_Blood_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.bam",
-        "Shortread_Cellline":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_CellLine_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.bam"
+        "Isoseq_Blood" : "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_blood.splicehqMDeqxNosec.bam",
+        "Isoseq_All" : "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_all.splicehqMDeqxNosec.bam",
+        "Shortread_Blood":"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_Blood_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.bam",
+        "Shortread_Cellline":"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_CellLine_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.bam"
     }
 
     for bam_name, path_input_format in dict_path_bam_format.items():

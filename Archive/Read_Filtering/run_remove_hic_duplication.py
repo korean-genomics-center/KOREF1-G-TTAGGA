@@ -3,7 +3,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_SCRIPT = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Resources/Scripts/remove_duplicated_fastq_reads.py"
+PATH_SCRIPT = "/path/to/KOREF/Workspace/KOREF_Assembly/Resources/Scripts/remove_duplicated_fastq_reads.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,17 +67,17 @@ def run_dedup(path_fastq, path_save, dir_tmp, dir_shell, dir_log, jobname, n_job
 
 if __name__ == "__main__":
     list_hic_paths = [
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R1.fq.gz",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R2.fq.gz",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/MboI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R1.fq.gz",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/MboI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R2.fq.gz",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/NovaSeq/20190425/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.fq.gz",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/NovaSeq/20190425/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.fq.gz"
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R1.fq.gz",
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_DpnII-HinfI_L01_R2.fq.gz",
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/MboI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R1.fq.gz",
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/HiSeqXten/20150518/MboI/KOREF-S1_PBMC_Hi-C_HiSeqXten_20150518_MboI_L01_R2.fq.gz",
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/NovaSeq/20190425/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R1.fq.gz",
+        "/path/to/KOREF/Resources/RawData_Hi-C/KOREF-S1/PBMC/Hi-C/NovaSeq/20190425/DpnII-HinfI/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01_R2.fq.gz"
     ]
 
-    dir_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Scaffolding/YaHS/HiC_Fastq_Filtering/Deduplication"
+    dir_save = "/path/to/KOREF/Results/KOREF_Assembly/Scaffolding/YaHS/HiC_Fastq_Filtering/Deduplication"
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Dedup_FQ"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Dedup_FQ"
     
     for path_input in list_hic_paths:
         filename = os.path.basename(path_input)

@@ -2,8 +2,8 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_WINNNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_WINNNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03_fork/Winnowmap/bin/winnowmap"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -78,15 +78,15 @@ docker run --ipc=host \\
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    dir_annotations = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Final_Annotations"
+    dir_annotations = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Final_Annotations"
     filename_annotjson = "annotations_path.json"
     filename_biasedname = "biased_annotation_names.txt"
 
     for datatype in ["ONT_10kb_QV15", "HiFi_1kb_QV20"]:
-        path_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Winnowmap_Align/Winnowmap_Align.Ref_KOREF_FinalASM_Diploid.Qry_{datatype}.sorted.bam"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Bam2Cov/{datatype}/KOREF_FinalASM.Diploid.{datatype}.cov.gz"
+        path_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Winnowmap_Align/Winnowmap_Align.Ref_KOREF_FinalASM_Diploid.Qry_{datatype}.sorted.bam"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Bam2Cov/{datatype}/KOREF_FinalASM.Diploid.{datatype}.cov.gz"
 
         curr_time = int(time.time())
         run(

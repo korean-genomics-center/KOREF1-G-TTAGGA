@@ -3,7 +3,7 @@ import sys,os,json,re
 from pathlib import Path
 from copy import deepcopy
 
-sys.path.append("/BiO/Research/Project2/Endangered_Goral/Resources/Scripts/KOGIC_KOREF_AGGA")
+sys.path.append("/path/to/other_project/Resources/Scripts/KOGIC_KOREF_AGGA")
 from fasta_parser import read_fasta_as_dict, save_dict_fasta_into_file
 
 
@@ -90,8 +90,8 @@ def get_reverse_complement_sequence(sequence):
 if __name__ == "__main__":
     hap = 2
 
-    path_config = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Manual_Scaffold/scaffolding_config.json"
-    path_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Manual_Scaffold/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.manual_scaffold.fasta"
+    path_config = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Manual_Scaffold/scaffolding_config.json"
+    path_save = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Manual_Scaffold/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.manual_scaffold.fasta"
 
     run(path_config, path_save)
 # %%

@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin/meryl"
+PATH_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -74,34 +74,34 @@ def run(kmer_size, list_reads, path_save_bin, dir_tmp, dir_shell, dir_log, jobna
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     kmer_size = 30
     list_meryl_count_target = [
         (
-            "U10K_00016",
-            ["/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R*.fq.gz"],
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k{kmer_size}.compress.meryl"
+            "KOREF-S1M",
+            ["/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R*.fq.gz"],
+            f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k{kmer_size}.compress.meryl"
         ),
         (
-            "U10K_00020",
-            ["/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R*.fq.gz"],
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k{kmer_size}.compress.meryl"
+            "KOREF-S1P",
+            ["/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R*.fq.gz"],
+            f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.R12.k{kmer_size}.compress.meryl"
         ),
         # (
-        #     "U10K_00016",
-        #     ["/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R1.fq.gz", "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"],
-        #     f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.compress.meryl"
+        #     "KOREF-S1M",
+        #     ["/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R1.fq.gz", "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Trim_FQ/Merge/MATERNAL_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"],
+        #     f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Meryl_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.compress.meryl"
         # ),
         # (
-        #     "U10K_00020",
-        #     ["/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R1.fq.gz", "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"],
-        #     f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.compress.meryl"
+        #     "KOREF-S1P",
+        #     ["/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R1.fq.gz", "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Trim_FQ/Merge/PATERNAL_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"],
+        #     f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Meryl_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{kmer_size}.compress.meryl"
         # ),
         # (
         #     "KOREF_HiFi",
-        #     ["/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"],
-        #     f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.compress.meryl"
+        #     ["/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Merged/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.fastq.gz"],
+        #     f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Meryl_Binning/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.k{kmer_size}.compress.meryl"
         # )
     ]
     

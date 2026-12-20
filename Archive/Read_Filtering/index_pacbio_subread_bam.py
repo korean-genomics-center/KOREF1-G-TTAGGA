@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_PBINDEX = "/BiO/Access/yoonsung/anaconda3/envs/ccs/bin/pbindex"
+PATH_PBINDEX = "/path/to/conda/envs/ccs/bin/pbindex"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -62,10 +62,10 @@ def run_job(path_bam, jobsuffix, dir_tmp, dir_shell, dir_log):
 
 
 # if __name__ == "__main__":
-#     workspace = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Analysis/Subread_to_CCS"
+#     workspace = "/path/to/Test_m6A_Methylation/Analysis/Subread_to_CCS"
     
-#     path_bam = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Resources/RawData/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.subreads.bam"
-#     path_save = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Results/Subread_to_CCS/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.bam"
+#     path_bam = "/path/to/Test_m6A_Methylation/Resources/RawData/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.subreads.bam"
+#     path_save = "/path/to/Test_m6A_Methylation/Results/Subread_to_CCS/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.bam"
     
     
 #     run_job(
@@ -80,15 +80,15 @@ def run_job(path_bam, jobsuffix, dir_tmp, dir_shell, dir_log):
 
 if __name__ == "__main__":
     list_subread_bam = [
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20190614/KOREF-S1_Blood_WGS_Sequel-II_20190614_FC00.subreads.bam",
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20190709/KOREF-S1_Blood_WGS_Sequel-II_20190709_FC00.subreads.bam",
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20190822/KOREF-S1_Blood_WGS_Sequel-II_20190822_FC00.subreads.bam",
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20190918/KOREF-S1_Blood_WGS_Sequel-II_20190918_FC00.subreads.bam",
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20190923/KOREF-S1_Blood_WGS_Sequel-II_20190923_FC00.subreads.bam",
-        "/BiO/Store/KOREF/KOREF-S1/Blood/WGS/Sequel-II/20191210/KOREF-S1_Blood_WGS_Sequel-II_20191210_FC00.subreads.bam"
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20190614/KOREF-S1_Blood_WGS_Sequel-II_20190614_FC00.subreads.bam",
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20190709/KOREF-S1_Blood_WGS_Sequel-II_20190709_FC00.subreads.bam",
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20190822/KOREF-S1_Blood_WGS_Sequel-II_20190822_FC00.subreads.bam",
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20190918/KOREF-S1_Blood_WGS_Sequel-II_20190918_FC00.subreads.bam",
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20190923/KOREF-S1_Blood_WGS_Sequel-II_20190923_FC00.subreads.bam",
+        "/path/to/other_project/KOREF-S1/Blood/WGS/Sequel-II/20191210/KOREF-S1_Blood_WGS_Sequel-II_20191210_FC00.subreads.bam"
     ]
     
-    workspace = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Analysis/Subread_to_CCS_WGS"
+    workspace = "/path/to/Test_m6A_Methylation/Analysis/Subread_to_CCS_WGS"
     
     for path_bam in list_subread_bam:
         name = os.path.basename(path_bam).split('.')[0]

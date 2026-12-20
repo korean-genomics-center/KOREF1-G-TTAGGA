@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_NUCMER = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/mummer/mummer_v4.0.1/mummer-4.0.1/bin/bin/nucmer"
-PATH_MUMMER_SHOWCOORDS = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/mummer/mummer_v4.0.1/mummer-4.0.1/bin/bin/show-coords"
+PATH_NUCMER = "/path/to/other_project/Resources/Tools/mummer/mummer_v4.0.1/mummer-4.0.1/bin/bin/nucmer"
+PATH_MUMMER_SHOWCOORDS = "/path/to/other_project/Resources/Tools/mummer/mummer_v4.0.1/mummer-4.0.1/bin/bin/show-coords"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -78,7 +78,7 @@ awk '(($6/$9)>0.9 && $7>90) {{print $0}}' {path_output_prefix}.tsv > {path_outpu
     )
     
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Jindo_Dog/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
     
@@ -86,18 +86,18 @@ if __name__ == "__main__":
     for hap in [1, 2]:
         # for k in [101, 151]:
         #     for ci in [10, 20]:
-        path_ref = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Genome_Assembly/Final_Assembly/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
-        # path_qry = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k151.ci10.srf_output.min_length_100.fa"
-        path_qry = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Mixed/Satellite_repeat_detection.J495799_Child.Hap1nHap2.k101n151.ci10n20.srf_output.min_length_100.fa"
+        path_ref = f"/path/to/other_project/Results/Genome_Assembly/Final_Assembly/FinalASM.J495799_Child.Trio_Specific.hap{hap}.fasta"
+        # path_qry = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Satellite_repeat_detection.J495799_Child.Hap{hap}.k151.ci10.srf_output.min_length_100.fa"
+        path_qry = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Mixed/Satellite_repeat_detection.J495799_Child.Hap1nHap2.k101n151.ci10n20.srf_output.min_length_100.fa"
         
         
         jobname = f"Align_Nucmer.Ref.J495799_Child_Assembly_Hap{hap}.QRY_SRF_result.Hap1nHap2.k101n151.ci10n20.min100bp"
 
-        path_output_prefix = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align_Nucmer.Ref_J495799_Child.Hap{hap}.QRY_SRF_result.Hap1nHap2.k101n151.ci10n20.min100bp"
+        path_output_prefix = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align_Nucmer.Ref_J495799_Child.Hap{hap}.QRY_SRF_result.Hap1nHap2.k101n151.ci10n20.min100bp"
         
         # jobname = f"Align.Ref.J495799_Child_Assembly_Hap{hap}.QRY_known_satellite.srcN1000000"
 
-        # path_output_prefix = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_known_satellite.srcN1000000.Pcf1000r100100.paf"
+        # path_output_prefix = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap{hap}/Repeat_Count/Align.Ref_J495799_Child.Hap{hap}.QRY_known_satellite.srcN1000000.Pcf1000r100100.paf"
 
         assert os.path.exists(path_qry), path_qry
         assert os.path.exists(path_ref), path_ref

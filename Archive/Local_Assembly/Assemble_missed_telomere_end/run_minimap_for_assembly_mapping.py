@@ -2,8 +2,8 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
-# PATH_MINIMAP2 = "/BiO/Access/yoonsung/anaconda3/envs/RagTag/bin/minimap2"
+PATH_MINIMAP2 = "/path/to/other_project/Resources/Tools/minimap2/minimap2_v2.30_r1287/minimap2/minimap2"
+# PATH_MINIMAP2 = "/path/to/conda/envs/RagTag/bin/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -83,7 +83,7 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
 
 #%%  
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
 
     curr_time = int(time.time())
 
@@ -95,14 +95,14 @@ if __name__ == "__main__":
         
     for contig in list_contignames:
         
-        path_ref = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_HiFi/Contigs_for_Elongate/contigs_find_elongation.fasta"
+        path_ref = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_HiFi/Contigs_for_Elongate/contigs_find_elongation.fasta"
         
-        path_qry = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/{contig}_end.Flye.ONT.try2/assembly.fasta"
+        path_qry = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/{contig}_end.Flye.ONT.try2/assembly.fasta"
         
         
-        jobname = f"Align.Ref_KoGoral.elongation_contig.from_{contig}.try2"
+        jobname = f"Align.Ref_sample.elongation_contig.from_{contig}.try2"
 
-        path_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/Minimap2_Align/Align_Minimap2.QRY_LocalASM_from_{contig}.try2.maphifiPcw5s100.paf"
+        path_save = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/Minimap2_Align/Align_Minimap2.QRY_LocalASM_from_{contig}.try2.maphifiPcw5s100.paf"
 
         assert os.path.exists(path_ref)
         if not os.path.exists(path_qry):

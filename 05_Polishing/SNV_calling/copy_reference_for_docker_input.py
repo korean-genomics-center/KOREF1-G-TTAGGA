@@ -3,9 +3,9 @@ import os, subprocess
 
 list_hap = [1,2]
 #%%
-path_reference_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.fasta"
+path_reference_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.fasta"
 
-dir_output_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Docker_Input/{tgs}.Hap{hap}.triobin_{triobins}"
+dir_output_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Docker_Input/{tgs}.Hap{hap}.triobin_{triobins}"
 
 dict_hap_to_parental = {
     1:"p",
@@ -31,8 +31,8 @@ for tgs in ["ONT", "HiFi"]:
             )
 # %%
 if __name__ == "__tmp__":
-    path_bam_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R1.SV/Primary_Alignment/Winnowmap_Align.Ref.KOREF_PolishedASM.Polish_R1.SV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam"
-    path_bai_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R1.SV/Primary_Alignment/Winnowmap_Align.Ref.KOREF_PolishedASM.Polish_R1.SV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam.bai"
+    path_bam_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R1.SV/Primary_Alignment/Winnowmap_Align.Ref.KOREF_PolishedASM.Polish_R1.SV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam"
+    path_bai_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R1.SV/Primary_Alignment/Winnowmap_Align.Ref.KOREF_PolishedASM.Polish_R1.SV.hap{hap}.QRY.PacBio_HiFi_ccs_converted.Filter_L1000_QV20.triobin_split.triobin_{triobins}.sorted.bam.bai"
 
     for hap in list_hap:
         for triobins in ["pm0a", f"{dict_hap_to_parental[hap]}0a",  dict_hap_to_parental[hap], dict_hap_exchange[dict_hap_to_parental[hap]]]:

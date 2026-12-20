@@ -48,7 +48,7 @@ if __name__ == "__main__":
 
     for hap in [1, 2]:
         for gff_type in ["whole", "known", "unknown"]:
-            path_cds_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.{gff_type}_gff.transcript_CDS.fa"
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/CDS_Length/GFF_{gff_type}/Transcript_Filtering.Hap{hap}.GFF_{gff_type}"
+            path_cds_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/KOREF1_ASM_Hap{hap}.{gff_type}_gff.transcript_CDS.fa"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/CDS_Length/GFF_{gff_type}/Transcript_Filtering.Hap{hap}.GFF_{gff_type}"
 
             run(path_cds_fasta, length_cutoff, path_output_prefix, draw_hist = True)

@@ -2,8 +2,8 @@ import os, time
 import subprocess
 import pandas as pd
 
-PATH_PLOTSR = "/BiO/Access/yoonsung/anaconda3/envs/syri/bin/plotsr"
-# PATH_MINIMAP2 = "/BiO/Access/yoonsung/anaconda3/envs/RagTag/bin/minimap2"
+PATH_PLOTSR = "/path/to/conda/envs/syri/bin/plotsr"
+# PATH_MINIMAP2 = "/path/to/conda/envs/RagTag/bin/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -97,7 +97,7 @@ def run(list_syri_out, list_asmnames, list_asmpaths, list_chr_order, path_output
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -105,8 +105,8 @@ if __name__ == "__main__":
     }
     
     list_syri_out = [
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/KOREF_Hap1.CHM13/syri.out",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/CHM13.KOREF_Hap2/syri.ref_CHM13.qry_KOREF_Hap2syri.out"
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/KOREF_Hap1.CHM13/syri.out",
+        "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/SyRI/CHM13.KOREF_Hap2/syri.ref_CHM13.qry_KOREF_Hap2syri.out"
     ]
     
     list_asmnames = [
@@ -114,14 +114,14 @@ if __name__ == "__main__":
     ]
     
     list_asmpaths = [
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
-        "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
+        "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap1.Reordered.fasta",
+        "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa",
+        "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.fasta"
     ]
     
     list_chr_order = list(map(lambda val: f"chr{val}", range(1, 23))) # + ["chrX", "chrY"]
     
-    path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/PlotSR/{'_'.join(list_asmnames)}/plotsr.{'_'.join(list_asmnames)}"
+    path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Alignment_Evaluation/PlotSR/{'_'.join(list_asmnames)}/plotsr.{'_'.join(list_asmnames)}"
     
     jobname = f"Syri_{'_'.join(list_asmnames)}"
     

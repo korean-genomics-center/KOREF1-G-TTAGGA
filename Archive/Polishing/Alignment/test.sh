@@ -1,4 +1,4 @@
-/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools view -F 260 /BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap2.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_m.sorted.bam | \
+/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools view -F 260 /path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_Gapclosed_ASM/Primary_Alignment/Winnowmap_Align.Primary.Ref.KOREF_ASM.hap2.QRY.ONT_UL.Filter_L10kb_QV15.triobin_split.triobin_m.sorted.bam | \
 awk 'BEGIN {total_identity=0; count=0} {
     for (i=12; i<=NF; ++i) {
         if ($i ~ /^NM:i:/) {

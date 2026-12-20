@@ -5,11 +5,11 @@ import pandas as pd
 
 #%%
 dict_metrics_format = {
-    "Length" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.fai",
-    "QV" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k21.perseq.qv",
-    "GCI" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a.gci",
-    "CRAQ" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/out_final.Report",
-    "Flagger" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Flagger/ONT_10kb_QV15/final_flagger_prediction.Hap{hap}.bed"
+    "Length" : "/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.fai",
+    "QV" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Merqury_Evaluation/Merqury_QV/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV_SNV.hap{hap}.k21.perseq.qv",
+    "GCI" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/GCI_Result/Hap{hap}/GCI_Result.hap{hap}.HiFi_ONT.Winnowmap2_Minimap2.triobin_{triobin}0a.gci",
+    "CRAQ" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}/runAQI_out/out_final.Report",
+    "Flagger" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Flagger/ONT_10kb_QV15/final_flagger_prediction.Hap{hap}.bed"
 }
 # %%
 def read_length_from_fai(path_fai):
@@ -173,5 +173,5 @@ table_vote["Combined"] = table_vote.apply(lambda row: vote_bestone(row.to_dict()
 # %%
 table_metric_total_with_vote = pd.concat([table_metric_total, table_vote], axis = 1)
 # %%
-table_metric_total_with_vote.to_csv("/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/Vote_Chromosomes_for_Combined.tsv", sep = '\t')
+table_metric_total_with_vote.to_csv("/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/Vote_Chromosomes_for_Combined.tsv", sep = '\t')
 # %%

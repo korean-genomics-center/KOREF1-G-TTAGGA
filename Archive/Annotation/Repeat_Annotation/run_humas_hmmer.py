@@ -2,9 +2,9 @@ import os, time, math
 import subprocess
 from copy import deepcopy
 
-DIR_HMMER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HumASHMMER/Prerequisite/hmmer-3.4/bin/bin"
-DIR_BEDOPS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HumASHMMER/Prerequisite/bedops_v2.4.42"
-DIR_HUMAS_HMMER = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HumASHMMER/HumASHMMER_commitf7e1e13/HumAS-HMMER_for_AnVIL"
+DIR_HMMER = "/path/to/KOREF/Resources/Tools/HumASHMMER/Prerequisite/hmmer-3.4/bin/bin"
+DIR_BEDOPS = "/path/to/KOREF/Resources/Tools/HumASHMMER/Prerequisite/bedops_v2.4.42"
+DIR_HUMAS_HMMER = "/path/to/KOREF/Resources/Tools/HumASHMMER/HumASHMMER_commitf7e1e13/HumAS-HMMER_for_AnVIL"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -106,14 +106,14 @@ cd {dir_out};
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/HumAS_HMMER/Hap{hap}"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/HumAS_HMMER/Hap{hap}"
         
         jobname = f"KOREF_ASM_Hap{hap}"
         

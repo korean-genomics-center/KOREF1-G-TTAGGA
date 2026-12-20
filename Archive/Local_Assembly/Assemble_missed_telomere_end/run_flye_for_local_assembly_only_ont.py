@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_FLYE = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/flye/flye_v2.9.6/Flye/bin/flye"
+PATH_FLYE = "/path/to/other_project/Resources/Tools/flye/flye_v2.9.6/Flye/bin/flye"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -64,7 +64,7 @@ def run(path_ont_hq, dir_out, dir_tmp, dir_shell, dir_log, jobname, n_jobs, host
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     list_contignames = [
         "h1tg000011l",
@@ -74,9 +74,9 @@ if __name__ == "__main__":
     
     for contig in list_contignames:
         
-        path_ont = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_contig/{contig}_end.concise2.ont_readid.fastq"
+        path_ont = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_contig/{contig}_end.concise2.ont_readid.fastq"
 
-        dir_out = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/{contig}_end.Flye.ONT.try2"
+        dir_out = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/Assembly_Elongation/from_contig/{contig}_end.Flye.ONT.try2"
 
         assert os.path.exists(path_ont), path_ont
 

@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_SEQTK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/SeqTK/seqtk/seqtk"
+PATH_SEQTK = "/path/to/KOREF/Resources/Tools/SeqTK/seqtk/seqtk"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -58,11 +58,11 @@ def run_job(path_fastq, path_save, jobname, dir_tmp, dir_shell, dir_log, n_jobs 
 
 
 if __name__ == "__main__":
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     for parental in ['a', '0', 'm', 'p']:
-        path_fastq = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fasta"
+        path_fastq = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fq.gz"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.triobin_split.triobin_{parental}.fasta"
         
         run_job(
             path_fastq,
@@ -75,8 +75,8 @@ if __name__ == "__main__":
         )
     
     # for parental in ['a', '0']:
-    #     path_fastq = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Parental_Split/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
-    #     path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Parental_Split/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fasta"
+    #     path_fastq = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Parental_Split/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fq.gz"
+    #     path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Parental_Split/PacBio_HiFi_ccs_converted.filt.Filter_L1000_QV20.merged.triobin_split.triobin_{parental}.fasta"
         
     #     run_job(
     #         path_fastq,

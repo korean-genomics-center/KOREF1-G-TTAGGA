@@ -1,10 +1,10 @@
 #%%
 import subprocess, os, time
 
-DIR_MERQURY = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/merqury"
-DIR_MERYL = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/meryl-1.4.1/bin"
-DIR_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
-DIR_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools"
+DIR_MERQURY = "/path/to/KOREF/Resources/Tools/merqury"
+DIR_MERYL = "/path/to/KOREF/Resources/Tools/meryl-1.4.1/bin"
+DIR_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
+DIR_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -80,7 +80,7 @@ def run(path_asm1, path_asm2, path_asm1_sortbed, path_asm2_sortbed, num_switch, 
 
 #%%
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     path_asm1 = "KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap1.p_ctg.fasta"
     path_asm2 = "KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap2.p_ctg.fasta"
@@ -91,7 +91,7 @@ if __name__ == "__main__":
     num_switch = 10
     short_range = 20000
     
-    path_output_prefix = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/Merqury/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.default_option.merqury.k31"
+    path_output_prefix = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/Merqury/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.default_option.merqury.k31"
     
     curr_time = int(time.time())
     run(

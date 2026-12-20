@@ -1,10 +1,10 @@
 import os, time
 import subprocess
 
-PATH_YAHS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/YaHS/yahs_v1.2.2/yahs"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
-PATH_BWAMEM = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/bwa/bwa-0.7.19/bwa/bwa"
-PATH_PICARD = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/picard/picard-3.4.0/picard.jar"
+PATH_YAHS = "/path/to/KOREF/Resources/Tools/YaHS/yahs_v1.2.2/yahs"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
+PATH_BWAMEM = "/path/to/KOREF/Resources/Tools/bwa/bwa-0.7.19/bwa/bwa"
+PATH_PICARD = "/path/to/KOREF/Resources/Tools/picard/picard-3.4.0/picard.jar"
 PATH_JAVA = "/usr/bin/java"
 
 
@@ -99,7 +99,7 @@ def run(path_draft, path_hic_read1, path_hic_read2, path_output_prefix, dir_tmp,
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     
     curr_time = int(time.time())
@@ -110,10 +110,10 @@ if __name__ == "__main__":
     }
 
     for hap in ["1", "2"]:
-        path_draft = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fasta"
-        path_hic_read1 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged/KOREF-S1_PBMC_Hi-C.dedup.trim_F15_T0.merged.2015_DpnII-HinfI_MboI.2019_DpnII-HinfI.R1.fq.gz"
-        path_hic_read2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged/KOREF-S1_PBMC_Hi-C.dedup.trim_F15_T0.merged.2015_DpnII-HinfI_MboI.2019_DpnII-HinfI.R2.fq.gz"
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/YaHS.HiC_merged/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.YaHS.HiC_merged"
+        path_draft = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.p_ctg.fasta"
+        path_hic_read1 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged/KOREF-S1_PBMC_Hi-C.dedup.trim_F15_T0.merged.2015_DpnII-HinfI_MboI.2019_DpnII-HinfI.R1.fq.gz"
+        path_hic_read2 = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged/KOREF-S1_PBMC_Hi-C.dedup.trim_F15_T0.merged.2015_DpnII-HinfI_MboI.2019_DpnII-HinfI.R2.fq.gz"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/YaHS.HiC_merged/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap{hap}.YaHS.HiC_merged"
         
 
         modified_option = {

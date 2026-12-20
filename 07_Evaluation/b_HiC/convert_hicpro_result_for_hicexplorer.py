@@ -4,7 +4,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_HICCONVERTFORMAT = "/BiO/Access/yoonsung/anaconda3/envs/hicexplorer/bin/hicConvertFormat"
+PATH_HICCONVERTFORMAT = "/path/to/conda/envs/hicexplorer/bin/hicConvertFormat"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,14 +67,14 @@ def run(path_matrice, path_output, path_hicpro_bed, dir_tmp, dir_shell, dir_log,
 
 
 if __name__ == "__main__":    
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     for window in [20000, 40000, 150000, 500000, 1000000]:
         for hap in [1, 2]:
-            path_matrice = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/results/hic_results/matrix/sample/raw/{window}/sample_{window}.matrix"
-            path_hicpro_bed = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/results/hic_results/matrix/sample/raw/{window}/sample_{window}_abs.bed"
+            path_matrice = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/results/hic_results/matrix/sample/raw/{window}/sample_{window}.matrix"
+            path_hicpro_bed = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/results/hic_results/matrix/sample/raw/{window}/sample_{window}_abs.bed"
 
-            path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix/sample_{window}.HiCExplorer.h5"
+            path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}/HiCPro2HiCExplorer/Matrix/sample_{window}.HiCExplorer.h5"
 
             assert os.path.exists(path_matrice)
             assert os.path.exists(path_hicpro_bed)

@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL_FOR_WINNNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/meryl"
+PATH_MERYL_FOR_WINNNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,13 +66,13 @@ def run(kmer_size, path_fasta, path_save_prefix, dir_tmp, dir_shell, dir_log, jo
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     kmer_size = 15
     
     for hap in [1, 2]:
-        path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.with_teloboth.hap{hap}.RagTag_with_Telomere_Assign.minimap2_latest.CHM13.n_pseudo_telorepeat5.fasta"
-        path_save_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/MerylDB/KOREF_DraftASM.Hap{hap}"
+        path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/CuratedDraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.with_teloboth.hap{hap}.RagTag_with_Telomere_Assign.minimap2_latest.CHM13.n_pseudo_telorepeat5.fasta"
+        path_save_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Flye/Input_Manipulation/Reference_fasta/KOREF_DraftASM/MerylDB/KOREF_DraftASM.Hap{hap}"
             
         curr_time = int(time.time())
         run(

@@ -7,7 +7,7 @@ from Merqury_modified.run_hapmer_count import run as run_hamming_calc
 
 
 
-dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
 curr_time = int(time.time())
 
@@ -16,14 +16,14 @@ k = 31
 n_round = 5
 afterround = 2
 
-path_hapmer_paternal = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{k}/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{k}.hapmer.meryl"
-path_hapmer_maternal = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{k}/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{k}.hapmer.meryl"
+path_hapmer_paternal = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{k}/PATERNAL_Trimmed_F15_T5.noNbase.merged.k{k}.hapmer.meryl"
+path_hapmer_maternal = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/PacBio/Hapmer_Diff/Hapmer_diff_k{k}/MATERNAL_Trimmed_F15_T5.noNbase.merged.k{k}.hapmer.meryl"
 
 list_ref_assemblies = ['Hifiasm_Binned_HiFi', 'Hifiasm_Binned_ALT_HiFi', 'Hifiasm_Binned_HiFi_with0', 'Hifiasm_Binned_ALT_HiFi_with0', 'Flye_Binned_ONT', 'Flye_Binned_ONT.with0', 'Flye_Binned_HiFi_with0', 'Flye_Binned_HiFi']
 
 for hap in [1, 2]:
     for asm_from in list_ref_assemblies:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Anchored_Sequence.{asm_from}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.fasta"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Anchored_Sequence.{asm_from}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.fasta"
         # path_asm = path_asm_format
 
         assert os.path.exists(path_asm), path_asm

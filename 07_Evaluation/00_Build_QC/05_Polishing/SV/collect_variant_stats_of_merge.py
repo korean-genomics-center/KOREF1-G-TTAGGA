@@ -43,9 +43,9 @@ def parse_info_data_from_vcf(info_data):
 
 hap = 1
 
-table_vcf = read_vcf_as_table(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round1_SV_call/SV_Calling/Merged_SV/SV_Call.KOREF_GapclosedASM_Round1_SV.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.homoalt_include.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.vcf")
+table_vcf = read_vcf_as_table(f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round1_SV_call/SV_Calling/Merged_SV/SV_Call.KOREF_GapclosedASM_Round1_SV.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.homoalt_include.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.vcf")
 
-# table_vcf = read_vcf_as_table(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call.Inc_Amb/SV_Calling/Merged_SV/SV_Call.KOREF_GapclosedASM_SV_Polishing.Inc_Amb.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.vcf")
+# table_vcf = read_vcf_as_table(f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call.Inc_Amb/SV_Calling/Merged_SV/SV_Call.KOREF_GapclosedASM_SV_Polishing.Inc_Amb.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.vcf")
 
 series_info_flags = table_vcf["INFO"].apply(lambda val: parse_info_data_from_vcf(val)[0])
 series_info_dict = table_vcf["INFO"].apply(lambda val: parse_info_data_from_vcf(val)[1])
@@ -103,7 +103,7 @@ print(Counter(table_vcf["SUPP_VEC"]))
 print(Counter(list(zip(table_vcf["Genotype_0"], table_vcf["Genotype_1"]))))
 # %%
 #########################################
-table_vcf_merfin = read_vcf_as_table(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call.Inc_Amb/Merfin_Filtered/SV_Call.KOREF_GapclosedASM_SV_Polishing.Inc_Amb.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.homoalt_include.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.call_merged.iris.polish.vcf")
+table_vcf_merfin = read_vcf_as_table(f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/SV_Call.Inc_Amb/Merfin_Filtered/SV_Call.KOREF_GapclosedASM_SV_Polishing.Inc_Amb.hap{hap}.hifi_ont.sametrio.filtered.iris.merged.split.homoalt_include.hetalt_only.filt_difftrio_homoref.filt_no_asmsv.vaf_0.5.minsupp_5.call_merged.iris.polish.vcf")
 
 list_merfin_svs = table_vcf_merfin.apply(lambda row: f"{row['#CHROM']}:{row['POS']}_{row['REF']}_{row['ALT']}", axis = 1)
 table_vcf["SV_KEY"] = table_vcf.apply(lambda row: f"{row['#CHROM']}:{row['POS']}_{row['REF']}_{row['ALT']}", axis = 1)

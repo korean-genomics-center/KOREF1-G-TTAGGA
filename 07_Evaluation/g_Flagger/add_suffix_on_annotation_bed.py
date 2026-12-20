@@ -1,7 +1,7 @@
 #%%
 import os,sys,math,subprocess
 
-PATH_BEDTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bedtools/bedtools"
+PATH_BEDTOOLS = "/path/to/KOREF/Resources/Tools/Bedtools/bedtools"
 
 
 def run_rename(path_bed, path_save, suffix, list_sexchr = ["chrX", "chrY"]):
@@ -32,12 +32,12 @@ def run_merge_ranges(path_bed, path_save):
 #%%
 if __name__ == "__main__":
     dict_path_annotations_format = {
-        "CenSat" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/AlphaAnnotation/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.rm.cenSat.bed",
-        "SD" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Raw_BED/SD.hap{hap}.err_l10.bed",
-        "WholeGenome" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Raw_BED/whole_genome.hap{hap}.bed"
+        "CenSat" : "/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Centromere_Annotation/AlphaAnnotation/Hap{hap}/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.rm.cenSat.bed",
+        "SD" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Raw_BED/SD.hap{hap}.err_l10.bed",
+        "WholeGenome" : "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Raw_BED/whole_genome.hap{hap}.bed"
     }
 
-    dir_output = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED"
+    dir_output = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Annotations/Suffix_Attatched_BED"
 
 
     for name, path_format in dict_path_annotations_format.items():

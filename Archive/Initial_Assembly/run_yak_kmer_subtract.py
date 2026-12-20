@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_YAK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/yak/yak/yak"
+PATH_YAK = "/path/to/KOREF/Resources/Tools/yak/yak/yak"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,16 +67,16 @@ def run_fastp_report(path_read1, path_read2, path_save_bin, dir_tmp, dir_shell, 
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Trio_Binning"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Trio_Binning"
     
     
     curr_time = int(time.time())
     for sampleid in ["MATERNAL", "PATERNAL"]:
     
-        path_fasta_read1 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/Merge/{sampleid}_Trimmed_F15_T5.noNbase.merged.R1.fq.gz"
-        path_fasta_read2 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/Merge/{sampleid}_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"
+        path_fasta_read1 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/Merge/{sampleid}_Trimmed_F15_T5.noNbase.merged.R1.fq.gz"
+        path_fasta_read2 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/Merge/{sampleid}_Trimmed_F15_T5.noNbase.merged.R2.fq.gz"
         
-        path_save_yak = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Yak_Binning/{sampleid}_Trimmed_F15_T5.noNbase.merged.yak"
+        path_save_yak = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Yak_Binning/{sampleid}_Trimmed_F15_T5.noNbase.merged.yak"
         
         curr_time = int(time.time())
         run_fastp_report(

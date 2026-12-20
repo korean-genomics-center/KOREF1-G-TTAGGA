@@ -28,8 +28,8 @@ if __name__ == "__main__":
 
     with Parallel(n_jobs = 2) as parallel:
         parallel(delayed(convert_merqury_kmer_print_into_fasta)(
-            path_merqury_print = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/{parent}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt",
-            path_save_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/{parent}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.fq.gz"
+            path_merqury_print = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/{parent}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.txt",
+            path_save_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/Binning_Compare/Fasta_from_Meryl_Print/{parent}_Trimmed_F15_T5.noNbase.merged.k31.hapmer.kmer_count.fq.gz"
         ) for parent in ["MATERNAL", "PATERNAL"])
 
 # %%

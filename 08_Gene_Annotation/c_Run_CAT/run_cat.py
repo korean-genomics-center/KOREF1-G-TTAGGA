@@ -2,10 +2,10 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_KENTTOOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/CAT/Dependencies/kent"
-PATH_HALTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/CAT/Dependencies/cactus/cactus-bin-v3.1.0/bin"
+PATH_KENTTOOOLS = "/path/to/KOREF/Resources/Tools/CAT/Dependencies/kent"
+PATH_HALTOOLS = "/path/to/KOREF/Resources/Tools/CAT/Dependencies/cactus/cactus-bin-v3.1.0/bin"
 
-PATH_AUGUSTUS_CONFIG = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/CAT/CAT_v2.2.1/Comparative-Annotation-Toolkit/augustus_cfgs"
+PATH_AUGUSTUS_CONFIG = "/path/to/KOREF/Resources/Tools/CAT/CAT_v2.2.1/Comparative-Annotation-Toolkit/augustus_cfgs"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -90,28 +90,28 @@ luigi --module cat RunCat --hal={path_hal} --ref-genome={refname} --target-genom
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     curr_time = int(time.time())
 
 
     for hap in [1, 2]:
-        path_hal = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/Align.Hap{hap}/grch38_koref1hap{hap}.full.hal"
+        path_hal = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Cactus_Alignment/Align.Hap{hap}/grch38_koref1hap{hap}.full.hal"
 
         list_path_shortread_bam = [
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_Blood_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.sorted.bam",
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_CellLine_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.sorted.bam"
+            f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_Blood_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.sorted.bam",
+            f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_CellLine_Trim_F15_T5.twopassModeAligned.sortedByCoord.out.sorted.bam"
         ]
         list_path_isoseq_bam = [
-            f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_all.splicehqMDeqxNosec.sorted.bam"
+            f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/IsoSeq_Preprocessing/Isoseq_align/Minimap2_align.Ref_KOREF1_Hap{hap}.Qry_Isoseq_all.splicehqMDeqxNosec.sorted.bam"
         ]
 
-        path_ref_gff3 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Input_GFF_Processing/gencode.v49.annotation.NoPARY.NochrM.gff3"
+        path_ref_gff3 = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Input_GFF_Processing/gencode.v49.annotation.NoPARY.NochrM.gff3"
 
         refname = "GRCh38"
         asmname = f"KOREF1_ASM_Hap{hap}"
 
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Run_CAT/Hap{hap}.Blood_Cellline.CGP_PB"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Run_CAT/Hap{hap}.Blood_Cellline.CGP_PB"
 
         run(
             path_hal, list_path_shortread_bam, list_path_isoseq_bam, path_ref_gff3, refname, asmname, dir_out, 

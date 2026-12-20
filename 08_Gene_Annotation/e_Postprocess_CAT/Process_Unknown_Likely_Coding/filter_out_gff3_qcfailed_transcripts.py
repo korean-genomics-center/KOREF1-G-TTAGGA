@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_AGAT_KILL = "/BiO/Access/yoonsung/anaconda3/envs/liftoff/bin/agat_sp_filter_feature_from_kill_list.pl"
+PATH_AGAT_KILL = "/path/to/conda/envs/liftoff/bin/agat_sp_filter_feature_from_kill_list.pl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -67,14 +67,14 @@ def run(path_gff_in, path_kill_list, path_output, dir_tmp, dir_shell, dir_log, j
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     curr_time = int(time.time())
 
     for hap in [1, 2]:
-        path_gff_in = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Run_CAT/Hap{hap}.Blood_Cellline.CGP_PB/consensus_gene_set/KOREF1_ASM_Hap{hap}.gff3"
-        path_kill_list = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/Evaluate.KOREF1_ASM_Hap{hap}.unknown_transcript.TPM_cutoff_1.transcrpts.filtout.txt"
-        path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Filter_QCfailed_Unknown/KOREF1_ASM_Hap{hap}.filter_unknown_transcript.TPM_cutoff_1.gff3"
+        path_gff_in = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Run_CAT/Hap{hap}.Blood_Cellline.CGP_PB/consensus_gene_set/KOREF1_ASM_Hap{hap}.gff3"
+        path_kill_list = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Process_Unknown/Hap{hap}.Blood_Cellline.CGP_PB/Evaluate.KOREF1_ASM_Hap{hap}.unknown_transcript.TPM_cutoff_1.transcrpts.filtout.txt"
+        path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/Filter_QCfailed_Unknown/KOREF1_ASM_Hap{hap}.filter_unknown_transcript.TPM_cutoff_1.gff3"
 
         assert os.path.exists(path_gff_in)
         assert os.path.exists(path_kill_list)

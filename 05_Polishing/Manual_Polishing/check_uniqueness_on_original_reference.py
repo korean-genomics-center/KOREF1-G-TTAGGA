@@ -137,11 +137,11 @@ if __name__ == "__main__":
 
     for hap in [1, 2]:
         for asmname in list_ref_assemblies:
-            path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Anchored_Sequence.{asmname}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.qv_improved.hamming1.fasta"
+            path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Anchored_Sequence.{asmname}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.qv_improved.hamming1.fasta"
 
-            path_align = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Minimap2_Align/Align.REF_PolishedASM_KOREF_S1_Polish_R{n_round-1}.Man.QRY_anchoredseq_from_{asmname}.with_anchor.qv_improved.hamming1.maphifiPw5s100cU101000000.filt_match1000_idy0.2.paf"
+            path_align = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences/Hap{hap}/Minimap2_Align/Align.REF_PolishedASM_KOREF_S1_Polish_R{n_round-1}.Man.QRY_anchoredseq_from_{asmname}.with_anchor.qv_improved.hamming1.maphifiPw5s100cU101000000.filt_match1000_idy0.2.paf"
 
-            path_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences.Unseen_Unique/Anchored_Sequence.{asmname}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.qv_improved.hamming1.unseen_unique.fasta"
+            path_output = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Manual_Polishing/Round{n_round}_afterR{afterround}/Anchored_Sequences/Filtered_Sequences.Unseen_Unique/Anchored_Sequence.{asmname}.KOREF_S1.Trio_Specific.UpperCase.Polish_R{n_round-1}.Man.hap{hap}.sequence.with_anchor.qv_improved.hamming1.unseen_unique.fasta"
             
             assert os.path.exists(path_fasta)
             assert os.path.exists(path_align)

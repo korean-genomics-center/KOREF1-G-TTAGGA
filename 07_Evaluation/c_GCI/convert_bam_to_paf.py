@@ -2,9 +2,9 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
-PATH_K8 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
-PATH_PAFTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/samtools"
+PATH_K8 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
+PATH_PAFTOOLS = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -70,9 +70,9 @@ def run(path_bam, path_output_prefix, dir_tmp, dir_shell, dir_log, jobname, n_jo
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    path_align_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobin}.bam"
+    path_align_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{triobin}.bam"
     
     curr_time = int(time.time())
 
@@ -93,9 +93,9 @@ if __name__ == "__main__":
         for hap in [1, 2]:
             setname = f"{dict_hap_to_triobin[hap]}0a"
 
-            path_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{setname}.bam"
+            path_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{setname}.bam"
 
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{setname}.bam2paf"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/GCI_Evaluation/Align.{aligner}/{aligner}_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.{tgs_name}.triobin_split.triobin_{setname}.bam2paf"
             
             assert os.path.exists(path_bam), path_bam
 

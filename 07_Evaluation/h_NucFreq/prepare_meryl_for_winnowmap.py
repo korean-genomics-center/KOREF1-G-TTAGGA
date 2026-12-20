@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MERYL_FOR_WINNNOWMAP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/meryl"
+PATH_MERYL_FOR_WINNNOWMAP = "/path/to/KOREF/Resources/Tools/winnowmap/winnowmap.v2.03/Winnowmap/bin/meryl"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,13 +66,13 @@ def run(kmer_size, path_fasta, path_save_prefix, dir_tmp, dir_shell, dir_log, jo
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     kmer_size = 15
     
     for hap in [1, 2]:
-        path_fasta = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        path_save_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/NucFreq_Evaluation/Hap{hap}/MerylDB/KOREF_FinalASM.Hap{hap}.kmer{kmer_size}"
+        path_fasta = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_save_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/NucFreq_Evaluation/Hap{hap}/MerylDB/KOREF_FinalASM.Hap{hap}.kmer{kmer_size}"
             
         curr_time = int(time.time())
 

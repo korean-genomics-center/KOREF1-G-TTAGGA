@@ -2,7 +2,7 @@
 import sys
 from copy import deepcopy
 
-sys.path.append("/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Scripts/KOGIC_KOREF_AGGA")
+sys.path.append("/path/to/other_project/Resources/Scripts/KOGIC_KOREF_AGGA")
 from fasta_parser import read_fasta_as_dict, save_dict_fasta_into_file
 
 REVCOMP = {
@@ -68,17 +68,17 @@ if __name__ == "__main2__":
     for k in [101, 151]:
         for ci in [10, 20]:
             filename = f"k{k}_ci{ci}"
-            path_file = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k{k}.ci{ci}.srf_output.min_length_100.fa"
+            path_file = f"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k{k}.ci{ci}.srf_output.min_length_100.fa"
             dict_fasta_paths[filename] = path_file
 
-    path_save = "/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k101n151.ci10n20.srf_output.min_length_100.fa"
+    path_save = "/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k101n151.ci10n20.srf_output.min_length_100.fa"
     run(dict_fasta_paths, path_save)
     
 
 if __name__ == "__main__":
     dict_fasta_paths = {
-        "Hap1":"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap1/Satellite_repeat_detection.J495799_Child.Hap1.k101n151.ci10n20.srf_output.min_length_100.fa",
-        "Hap2":"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k101n151.ci10n20.srf_output.min_length_100.fa"
+        "Hap1":"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap1/Satellite_repeat_detection.J495799_Child.Hap1.k101n151.ci10n20.srf_output.min_length_100.fa",
+        "Hap2":"/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Hap2/Satellite_repeat_detection.J495799_Child.Hap2.k101n151.ci10n20.srf_output.min_length_100.fa"
     }
-    path_save = "/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Mixed/Satellite_repeat_detection.J495799_Child.Hap1nHap2.k101n151.ci10n20.srf_output.min_length_100.fa"
+    path_save = "/path/to/other_project/Results/Repeat_Annotation/Satellite_Repeat/run_srf/Mixed/Satellite_repeat_detection.J495799_Child.Hap1nHap2.k101n151.ci10n20.srf_output.min_length_100.fa"
     run(dict_fasta_paths, path_save)

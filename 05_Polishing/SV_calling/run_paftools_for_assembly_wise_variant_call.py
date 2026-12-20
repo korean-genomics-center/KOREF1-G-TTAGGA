@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_K8 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
-PATH_PAFTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
+PATH_K8 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/k8"
+PATH_PAFTOOLS = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/paftools.js"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -74,7 +74,7 @@ def run(path_paf, path_ref, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     dict_hap_to_parental = {
         1:"p",
@@ -93,9 +93,9 @@ if __name__ == "__main__":
 
     for hap in [1, 2]:
 
-        path_paf = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Align_Minimap2.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.sorted.paf"
-        path_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Paftools_Call/Variant_Call.Paftools.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.variant.txt"
+        path_paf = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Align_Minimap2.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.sorted.paf"
+        path_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap{hap}.fasta"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}/Paftools_Call/Variant_Call.Paftools.Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}.variant.txt"
 
         jobname_suffix = f"Ref_hap{hap}.Qry_hap{dict_hap_exchange[hap]}"
 

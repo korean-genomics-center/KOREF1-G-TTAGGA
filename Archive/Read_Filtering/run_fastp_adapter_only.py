@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_FASTP = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Fastp/fastp_v1.0.1/fastp"
+PATH_FASTP = "/path/to/KOREF/Resources/Tools/Fastp/fastp_v1.0.1/fastp"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,20 +65,20 @@ def run_fastp_report(path_read1, path_read2, path_save_read1, path_save_read2, p
         )
     )
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     curr_time = int(time.time())
 
     
     for date in ["201904", "20210426"]:
     
-        path_fasta_read1 = os.path.join(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R1.notrim.trimPolyG.fq.gz")
-        path_fasta_read2 = os.path.join(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R2.notrim.trimPolyG.fq.gz")
+        path_fasta_read1 = os.path.join(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R1.notrim.trimPolyG.fq.gz")
+        path_fasta_read2 = os.path.join(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R2.notrim.trimPolyG.fq.gz")
         
-        path_save_read1 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R1.trimPolyG.Trim_F15_T5.fq.gz"
-        path_save_read2 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R2.trimPolyG.Trim_F15_T5.fq.gz"
+        path_save_read1 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R1.trimPolyG.Trim_F15_T5.fq.gz"
+        path_save_read2 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}_R2.trimPolyG.Trim_F15_T5.fq.gz"
         
-        path_save_json = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}.trimPolyG.Trim_F15_T5.report.json"
-        path_save_html = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}.trimPolyG.Trim_F15_T5.report.html"
+        path_save_json = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}.trimPolyG.Trim_F15_T5.report.json"
+        path_save_html = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/KOREF1_WGS_NovaSeq_{date}.trimPolyG.Trim_F15_T5.report.html"
         
         trim_front = 15
         trim_tail = 5
@@ -104,12 +104,12 @@ if __name__ == "__main2__":
         )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     curr_time = int(time.time())
     
     dict_dataprefix_format = {
-        "Blood":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/KOREF1_RNASeq/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01",
-        "CellLine":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/KOREF1_RNASeq/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01"
+        "Blood":"/path/to/KOREF/Resources/KOREF1_RNASeq/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01",
+        "CellLine":"/path/to/KOREF/Resources/KOREF1_RNASeq/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01"
     }
     
     
@@ -120,11 +120,11 @@ if __name__ == "__main__":
 
         filename_format = os.path.basename(path_read_format)
 
-        path_save_read1 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}_R1.trimPolyG.fq.gz"
-        path_save_read2 = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}_R2.trimPolyG.fq.gz"
+        path_save_read1 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}_R1.trimPolyG.fq.gz"
+        path_save_read2 = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}_R2.trimPolyG.fq.gz"
         
-        path_save_json = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}.trimPolyG.report.json"
-        path_save_html = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}.trimPolyG.report.html"
+        path_save_json = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}.trimPolyG.report.json"
+        path_save_html = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/{datatype}/{filename_format}.trimPolyG.report.html"
 
         assert os.path.exists(path_fasta_read1)
         assert os.path.exists(path_fasta_read2)

@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_SALMON = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Salmon/Salmon_v1.10.0/salmon-latest_linux_x86_64/bin/salmon"
+PATH_SALMON = "/path/to/KOREF/Resources/Tools/Salmon/Salmon_v1.10.0/salmon-latest_linux_x86_64/bin/salmon"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
     #Header
@@ -66,34 +66,34 @@ def run(list_rnaseq_read1, list_rnaseq_read2, path_salmon_index, dir_output, dir
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     dict_rnaseq_data = {
         "Blood_NovaSeq_20190403":{
             "read1":[
-                "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01_R1.trimPolyG.Trim_F15_T5.fq.gz"
+                "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01_R1.trimPolyG.Trim_F15_T5.fq.gz"
             ],
             "read2":[
-                "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01_R2.trimPolyG.Trim_F15_T5.fq.gz"
+                "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01_R2.trimPolyG.Trim_F15_T5.fq.gz"
             ]
         },
         "CellLine_HiSeq_20180417":{
             "read1":[
-                "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01_R1.trimPolyG.Trim_F15_T5.fq.gz"
+                "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01_R1.trimPolyG.Trim_F15_T5.fq.gz"
             ],
             "read2":[
-                "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01_R2.trimPolyG.Trim_F15_T5.fq.gz"
+                "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01_R2.trimPolyG.Trim_F15_T5.fq.gz"
             ]
         }
     }
 
     for hap in [1, 2]:
-        path_salmon_index = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.whole_gff.salmon_index"
+        path_salmon_index = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Index_Salmon/KOREF1_ASM_Hap{hap}.whole_gff.salmon_index"
 
         for rna_type in dict_rnaseq_data.keys():
-            dir_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_{rna_type}"
+            dir_output = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/Postprocess_CAT/CDS_Fasta/Hap{hap}.Blood_Cellline.CGP_PB/Salmon/Quant_Salmon/RNASeq_{rna_type}"
             
             run(
                 dict_rnaseq_data[rna_type]["read1"], dict_rnaseq_data[rna_type]["read2"], path_salmon_index, dir_output,

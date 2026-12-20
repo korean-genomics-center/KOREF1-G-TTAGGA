@@ -2,8 +2,8 @@ import os, time
 import subprocess
 from copy import deepcopy
 
-PATH_LIFTOFF = "/BiO/Access/yoonsung/anaconda3/envs/liftoff/bin/liftoff"
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+PATH_LIFTOFF = "/path/to/conda/envs/liftoff/bin/liftoff"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -90,23 +90,23 @@ def run(path_asm_qry, path_ref, path_gff_db, dict_chromosomes_qry_to_ref, path_o
     
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
     modified_option = {
     }
     
-    path_ref = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/chm13v2.0.fa"
-    # path_gff = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13v2.0_RefSeq_Liftoff_v5.2.gff3"
-    path_gff_db = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13.draft_v2.0.gene_annotation.gff3_db"
+    path_ref = "/path/to/KOREF/Resources/ReferenceGenome/CHM13/chm13v2.0.fa"
+    # path_gff = "/path/to/KOREF/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13v2.0_RefSeq_Liftoff_v5.2.gff3"
+    path_gff_db = "/path/to/KOREF/Resources/ReferenceGenome/CHM13/Gene_Annotation/chm13.draft_v2.0.gene_annotation.gff3_db"
     
     list_chr_order = list(map(lambda val: f"chr{val}", range(1, 23))) # + ["chrX", "chrY"]
     
     for hap in [1, 2]:
-        path_asm_qry = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_asm_qry = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
         
-        path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.chm13v2_CATLiftoff_v2.To.KOREF_ASM_20251027_Hap{hap}/liftoff_annotation.KOREF_ASM_Hap{hap}.from_chm13v2_CATLiftoff_v2"
+        path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.chm13v2_CATLiftoff_v2.To.KOREF_ASM_20251027_Hap{hap}/liftoff_annotation.KOREF_ASM_Hap{hap}.from_chm13v2_CATLiftoff_v2"
         
         dict_chromosomes_qry_to_ref = dict(zip(list_chr_order, list_chr_order))
         if hap == 1:

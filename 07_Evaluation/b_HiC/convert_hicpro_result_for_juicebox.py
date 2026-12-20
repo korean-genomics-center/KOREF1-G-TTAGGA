@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_HICPRO2JUICEBOX = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/hicpro2juicebox.sh"
-PATH_JUICERTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Juicer/Juicer_v1.6_master/juicer_1.6_CPU/juicer_tools_1.22.01.jar"
+PATH_HICPRO2JUICEBOX = "/path/to/KOREF/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/hicpro2juicebox.sh"
+PATH_JUICERTOOLS = "/path/to/KOREF/Resources/Tools/Juicer/Juicer_v1.6_master/juicer_1.6_CPU/juicer_tools_1.22.01.jar"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,16 +65,16 @@ def run(path_validpairs, path_genomesize, path_fragment_bed, dir_output, dir_sav
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     
     for hap in [1, 2]:
-        path_validpairs = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/results/hic_results/data/sample/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01.dedup.trim_F15_T0_FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.bwt2pairs.validPairs"
-        path_genomesize = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/genome/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.genome"
-        path_fragment_bed = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/genome/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.GATC_GANTC.bed"
+        path_validpairs = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/results/hic_results/data/sample/KOREF-S1_PBMC_Hi-C_NovaSeq_20190425_DpnII-HinfI_L01.dedup.trim_F15_T0_FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.bwt2pairs.validPairs"
+        path_genomesize = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/genome/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.genome"
+        path_fragment_bed = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/genome/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta.GATC_GANTC.bed"
 
-        dir_save_tmp = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/HiCPro2Juicer/tmp"
-        dir_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/HiCPro2Juicer/"
+        dir_save_tmp = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/HiCPro2Juicer/tmp"
+        dir_output = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20190425_DpnII-HinfI.MapQ0/Hap{hap}/HiCPro2Juicer/"
         
         curr_time = int(time.time())
         run(

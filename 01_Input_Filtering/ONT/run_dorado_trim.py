@@ -1,7 +1,7 @@
 #%%
 import subprocess, os, time
 
-PATH_DORADO = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/dorado/dorado-0.9.6-linux-x64/bin/dorado"
+PATH_DORADO = "/path/to/KOREF/Resources/Tools/dorado/dorado-0.9.6-linux-x64/bin/dorado"
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hold_jids = list()):
     #Header
@@ -66,10 +66,10 @@ def run_job(path_fastq, path_save, sequencing_kit, jobsuffix, dir_tmp, dir_shell
 
 
 if __name__ == "__main2__":
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Trim_ONT_Adapter"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Trim_ONT_Adapter"
     
-    path_fastq = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_WGS/KOREF-S1/Blood/ONT/20240517_1158_P2S-01506-B_PAW01562_215af4e8.fastq"
-    path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/20240517_1158_P2S-01506-B_PAW01562_215af4e8.Adapt_Filt.fastq"
+    path_fastq = "/path/to/KOREF/Resources/RawData_WGS/KOREF-S1/Blood/ONT/20240517_1158_P2S-01506-B_PAW01562_215af4e8.fastq"
+    path_save = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/20240517_1158_P2S-01506-B_PAW01562_215af4e8.Adapt_Filt.fastq"
     
     sequencing_kit = "SQK-ULK114"
     
@@ -151,14 +151,14 @@ if __name__ == "__main__":
         # "20240611_1318_P2S-01506-A_PAU91094_93be457b_simplex"
     ]
     
-    workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis/Trim_ONT_Adapter"
-    # path_fastq = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Resources/RawData/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.subreads.bam"
-    # path_save = "/BiO/Access/yoonsung/Research/Test_m6A_Methylation/Results/Subread_to_CCS/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.bam"
-    dir_save = "/BiO/Access/yoonsung/Research/KOREF_Assembly/Results/PacBio/Subread_to_CCS"
+    workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis/Trim_ONT_Adapter"
+    # path_fastq = "/path/to/Test_m6A_Methylation/Resources/RawData/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.subreads.bam"
+    # path_save = "/path/to/Test_m6A_Methylation/Results/Subread_to_CCS/KOREF-S1_Blood_WTS_Sequel-II_20230519_FC00.ccs.bam"
+    dir_save = "/path/to/KOREF/Workspace/KOREF_Assembly/Results/PacBio/Subread_to_CCS"
     
     for seqname in list_seq_name:
-        path_fastq = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/RawData_WGS/KOREF-S1/Blood/ONT/{seqname}.fastq"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq"
+        path_fastq = f"/path/to/KOREF/Resources/RawData_WGS/KOREF-S1/Blood/ONT/{seqname}.fastq"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/{seqname}.Adapt_Filt.fastq"
         
         sequencing_kit = "SQK-ULK114"
         

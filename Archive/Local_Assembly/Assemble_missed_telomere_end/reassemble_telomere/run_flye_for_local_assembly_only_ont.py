@@ -4,7 +4,7 @@ import subprocess
 
 from glob import glob
 
-PATH_FLYE = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/flye/flye_v2.9.6/Flye/bin/flye"
+PATH_FLYE = "/path/to/other_project/Resources/Tools/flye/flye_v2.9.6/Flye/bin/flye"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -69,13 +69,13 @@ def run(path_ont_hq, dir_out, dir_tmp, dir_shell, dir_log, jobname, n_jobs, host
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     
     for align_ratio in [75, 80]:
-        path_ont_src = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/KoGoral.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{align_ratio}.fastq"
+        path_ont_src = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Collect_ONT_with_telomere/sample.Merged.ONT_reads.Adapt_Filt.Edge_Trim_Front_500_Tail_500.Filter_L50kb_QV15.telomere_count.highrepeat_500.readid.unaligned_reads.ratio_{align_ratio}.fastq"
 
-        dir_out = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Flye_Assembly/Flye.ONT.telorepeat_500.unaligned_ratio_{align_ratio}.g300k"
+        dir_out = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/Telomere_with_read_classification/Flye_Assembly/Flye.ONT.telorepeat_500.unaligned_ratio_{align_ratio}.g300k"
 
         
         assert os.path.exists(path_ont_src)

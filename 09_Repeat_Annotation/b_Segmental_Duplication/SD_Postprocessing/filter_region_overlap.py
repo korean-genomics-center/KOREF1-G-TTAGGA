@@ -7,7 +7,7 @@ import seaborn as sns
 import numpy as np
 
 #%%
-path_bedpe = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap2/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.masked.SD.check_overlap"
+path_bedpe = "/path/to/KOREF/Results/KOREF_Assembly/Repeat_Annotation/Segmental_Duplication/Biser/Hap2/FinalASM.KOREF_S1.Trio_Specific.hap2.Reordered.masked.SD.check_overlap"
 
 thresh_filt = 50
 path_save = f"{path_bedpe}.filt_overlap_{thresh_filt}"

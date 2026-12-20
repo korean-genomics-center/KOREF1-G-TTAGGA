@@ -1,7 +1,7 @@
 import os, time
 import subprocess
 
-PATH_TIDK = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/tidk/tidk_v0.2.65/telomeric-identifier/target/release/tidk"
+PATH_TIDK = "/path/to/other_project/Resources/Tools/tidk/tidk_v0.2.65/telomeric-identifier/target/release/tidk"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -85,15 +85,15 @@ def run(path_draft, path_output_prefix, dir_tmp, dir_shell, dir_log, jobname, n_
             
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     curr_time = int(time.time())
             
     region_name = region.replace(':', '_').replace('-', '_')
     
-    path_draft = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Genome_Assembly/Local_Assembly/Assembly/Flye/Hap{hap}/{region_name}.Mapped_CuratedDraftASM.J495799_Child.Hap{hap_extract}.with_{additional_name}/assembly.fasta"
+    path_draft = f"/path/to/other_project/Results/Genome_Assembly/Local_Assembly/Assembly/Flye/Hap{hap}/{region_name}.Mapped_CuratedDraftASM.J495799_Child.Hap{hap_extract}.with_{additional_name}/assembly.fasta"
     
-    path_output_prefix = f"/BiO/Research/Project2/Endangered_Jindo_Dog/Results/Genome_Assembly/Local_Assembly/Assembly/Flye/Hap{hap}/{region_name}.Mapped_CuratedDraftASM.J495799_Child.Hap{hap_extract}.with_{additional_name}/Telomere_Detection/assembly.tidk_search_CCCTAA.w_1000"
+    path_output_prefix = f"/path/to/other_project/Results/Genome_Assembly/Local_Assembly/Assembly/Flye/Hap{hap}/{region_name}.Mapped_CuratedDraftASM.J495799_Child.Hap{hap_extract}.with_{additional_name}/Telomere_Detection/assembly.tidk_search_CCCTAA.w_1000"
 
     modified_option = {
         'w' : "1000"

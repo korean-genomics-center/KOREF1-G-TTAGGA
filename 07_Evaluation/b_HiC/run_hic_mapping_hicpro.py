@@ -1,9 +1,9 @@
 #%%
 import subprocess, os, time
 
-PATH_BOWTIEBUILD = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Bowtie2/bowtie2-2.5.1-linux-x86_64/bowtie2-build"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
-PATH_HICPRO_DIGESTGENOME = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/digest_genome.py"
+PATH_BOWTIEBUILD = "/path/to/KOREF/Resources/Tools/Bowtie2/bowtie2-2.5.1-linux-x86_64/bowtie2-build"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_HICPRO_DIGESTGENOME = "/path/to/KOREF/Resources/Tools/HiC-Pro/HiC-Pro_v3.1.0/HiC-Pro/bin/utils/digest_genome.py"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -221,20 +221,20 @@ docker run --ipc=host \\
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     
     list_restriction_motifs = ["^GATC", "G^ANTC", "C^TNAG", "T^TAA"]
     list_ligation_motifs = ["GATCGATC","GATCANTC","GATCTNAG","GATCTAA","GANTGATC","GANTANTC","GANTTNAG","GANTTAA","CTNAGATC","CTNAANTC","CTNATNAG","CTNATAA","TTAGATC","TTAANTC","TTATNAG","TTATAA"]
     
     for hap in [1, 2]:
-        path_genome = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_genome = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
         
-        dir_hic_data = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged_Read/NovaSeq_20250113_Arima"
+        dir_hic_data = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/HiC/Merged_Read/NovaSeq_20250113_Arima"
         
         read1_suffix = "_R1"
         read2_suffix = "_R2"
         
-        dir_output = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}"
+        dir_output = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/HiC_Evaluation/HiC_Alignment/NovaSeq_20250113_Arima.MapQ0.4Enz/Hap{hap}"
         
         curr_time = int(time.time())
         run(

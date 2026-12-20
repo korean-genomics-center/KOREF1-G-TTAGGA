@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_STAR = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/STAR-2.7.10b/bin/Linux_x86_64/STAR"
+PATH_STAR = "/path/to/KOREF/Resources/Tools/STAR-2.7.10b/bin/Linux_x86_64/STAR"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,24 +66,24 @@ def run(dir_reference, path_read1, path_read2, path_output_prefix, dir_tmp, dir_
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     curr_time = int(time.time())
     
     
     dict_dataprefix_format = {
-        "Blood":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01",
-        "CellLine":"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01"
+        "Blood":"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/Blood/KOREF-S1_Blood_WTS_NovaSeq_20190403_L01",
+        "CellLine":"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WTS/RemoveAdapter/CellLine/KOREF-S1_CellLine_WTS_HiSeq_20180417_L01"
     }
 
     for datatype, path_read_prefix in dict_dataprefix_format.items():
         for hap in [1, 2]:
             
-            dir_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Reference/Hap{hap}"
+            dir_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Reference/Hap{hap}"
 
             path_read1 = f"{path_read_prefix}_R1.trimPolyG.Trim_F15_T5.fq.gz"
             path_read2 = f"{path_read_prefix}_R2.trimPolyG.Trim_F15_T5.fq.gz"
 
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_{datatype}_Trim_F15_T5.twopassMode"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Alignment/Hap{hap}/STAR_Align.Ref_KOREF1_FinalASM_Hap{hap}.QRY_{datatype}_Trim_F15_T5.twopassMode"
 
             curr_time = int(time.time())
             run(

@@ -1,8 +1,8 @@
 import os, time
 import subprocess
 
-PATH_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
-PATH_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
+PATH_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux/minimap2"
+PATH_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin/samtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -84,7 +84,7 @@ def run(qryfasta, reffasta, path_save, dir_tmp, dir_shell, dir_log, jobname, n_j
     
 
 if __name__ == "__main2__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -92,11 +92,11 @@ if __name__ == "__main2__":
     }
 
     dict_ref = {
-        "hap1" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap1.fasta",
-        "hap2" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap2.fasta"
+        "hap1" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap1.fasta",
+        "hap2" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Polished_Fasta/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap2.fasta"
     }
 
-    path_output_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_{refname}.Qry_{qryname}/Align_Minimap2.Ref_{refname}.Qry_{qryname}.sorted.paf"
+    path_output_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Align_Gapclosed_ASM/Between_Haplotype/Before_SV_Polishing/Ref_{refname}.Qry_{qryname}/Align_Minimap2.Ref_{refname}.Qry_{qryname}.sorted.paf"
 
     for refname in dict_ref.keys():
         for qryname in dict_ref.keys():
@@ -120,7 +120,7 @@ if __name__ == "__main2__":
             )
             
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     curr_time = int(time.time())
 
@@ -128,15 +128,15 @@ if __name__ == "__main__":
     }
 
     dict_ref_bef = {
-        "hap1" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap1.fasta",
-        "hap2" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap2.fasta"
+        "hap1" : "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap1.fasta",
+        "hap2" : "/path/to/KOREF/Results/KOREF_Assembly/Gapfilling/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TGS_Gapcloser_wo_Racon/Final.TGS_Gapcloser_Modified_V2_re.Gap_Closed/CuratedGapclosedASM.KOREF_S1.Trio_Specific.UpperCase.hap2.fasta"
     }
     dict_ref_aft = {
-        "hap1" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round1.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R1.SV.hap1.fasta",
-        "hap2" : "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round1.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R1.SV.hap2.fasta"
+        "hap1" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round1.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R1.SV.hap1.fasta",
+        "hap2" : "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round1.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R1.SV.hap2.fasta"
     }
 
-    path_output_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Align_against_before/Align_Minimap2.{hap}.Ref_Bef.Qry_Aft.sorted.paf"
+    path_output_format = "/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Align_against_before/Align_Minimap2.{hap}.Ref_Bef.Qry_Aft.sorted.paf"
 
     for hap in ["hap1", "hap2"]:
 

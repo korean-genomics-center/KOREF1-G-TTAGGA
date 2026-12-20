@@ -10,7 +10,7 @@ list_ref = ["chr13.Front1Mb", "chr13.End1Mb"]
 list_qry = ["h1tg000041l","h1tg000044l","h1tg000060l"]
 # list_qry = ["ntLink_3.Right.0", "h2tg000033l"]
 
-path_paf_format = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Alignment/Align.Between_Unmatched.Ref_CHM13.{{ref}}.Qry_{{qry}}.paf"
+path_paf_format = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/ntLink.telomasked.without_T2T_scaffold.ONT_triobin_specific.sensitive_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.Trio_Specific.ntLink.adjusted_telomere.telo_single.hap{hap}.RagTag.default_option.minimap2_latest.CHM13/OneToOneMapping/Alignment/Align.Between_Unmatched.Ref_CHM13.{{ref}}.Qry_{{qry}}.paf"
 
 match_decision_ratio = 0.7
 strand_decision_Ratio = 0.9

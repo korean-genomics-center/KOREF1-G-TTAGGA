@@ -7,10 +7,10 @@ minalign = 1000
 maxhang = 1000
 mina2h = 0.90
 
-path_script = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/TGS-Gapcloser/TGS-Gapcloser_fork/TGS-GapCloser/filter_hanged_candidate.py"
+path_script = "/path/to/other_project/Resources/Tools/TGS-Gapcloser/TGS-Gapcloser_fork/TGS-GapCloser/filter_hanged_candidate.py"
 
 
-path_paf_format = "/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_round1/Minimap2_Align/Align_Minimap2.Ref_{contig}.R1.QRY_Raw_ONT.mapontN20cw5U101000000e0m100r2k.endaligned1000.tmp.paf"
+path_paf_format = "/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/Telomere_from_RawRead/From_ONT/RawReads_Aligned_ONT/from_round1/Minimap2_Align/Align_Minimap2.Ref_{contig}.R1.QRY_Raw_ONT.mapontN20cw5U101000000e0m100r2k.endaligned1000.tmp.paf"
 list_contigs = [
     "h1tg000012l",
     # "h1tg000026l"

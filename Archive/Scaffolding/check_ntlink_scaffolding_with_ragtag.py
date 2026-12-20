@@ -50,11 +50,11 @@ def get_ntlink_linkage(path_ntlink_agp_format, n_rounds = 5):
     return dict_linkage
 
 #%%
-path_ntlink_agp_format = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap1.p_ctg.fa.k32.w100.z1000.{round}.gap_fill.fa.agp"
+path_ntlink_agp_format = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap1.p_ctg.fa.k32.w100.z1000.{round}.gap_fill.fa.agp"
 n_rounds = 5
 
-path_ragtag_agp = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap1.RagTag.default_option.CHM13/ragtag.scaffold.agp"
-path_ragtag_agp_with_ntlink = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap1.ntLink.ONT_triobin_specific.round5_gapfilling.RagTag.default_option.CHM13/ragtag.scaffold.agp"
+path_ragtag_agp = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap1.RagTag.default_option.CHM13/ragtag.scaffold.agp"
+path_ragtag_agp_with_ntlink = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Scaffolding/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/ntLink.ONT_triobin_specific.round5_gapfilling.RagTag.default_option.CHM13/DraftASM.KOREF_S1.ul_L100kb_QV15.default_option.hap1.ntLink.ONT_triobin_specific.round5_gapfilling.RagTag.default_option.CHM13/ragtag.scaffold.agp"
 # %%
 dict_final_ntlink_linkage = get_ntlink_linkage(path_ntlink_agp_format, n_rounds)
 dict_ragtag_linkage_with_ntlink = get_linked_components_from_agp(path_ragtag_agp_with_ntlink)

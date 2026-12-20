@@ -7,7 +7,7 @@ import pandas as pd
 import numpy as np
 
 # %%
-path_flagger_result = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Flagger/ONT_10kb_QV15/prediction_summary_final.tsv"
+path_flagger_result = "/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/Flagger_Evaluation/Flagger/ONT_10kb_QV15/prediction_summary_final.tsv"
 
 table_flagger_result = pd.read_csv(path_flagger_result, sep = '\t')
 # %%

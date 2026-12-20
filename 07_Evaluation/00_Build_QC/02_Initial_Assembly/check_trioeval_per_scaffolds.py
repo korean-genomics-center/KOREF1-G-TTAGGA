@@ -2,8 +2,8 @@
 import pandas as pd
 
 #%%
-# path_trioeval_s = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/TrioEval/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap1.p_ctg.parental_specific_kmer.trioeval_err_stdout.S_line"
-path_trioeval_s = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TrioEval/KKOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap1.p_ctg.parental_only_kmer.trioeval_err_stdout.S_line"
+# path_trioeval_s = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.default_option/TrioEval/KOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.asm.dip.hap1.p_ctg.parental_specific_kmer.trioeval_err_stdout.S_line"
+path_trioeval_s = "/path/to/KOREF/Results/KOREF_Assembly/Initial_Assembly/Hifiasm/KOREF_S1.ul_L100kb_QV15.Trio_Specific.default_option/TrioEval/KKOREF_S1.ul_L100kb_QV15.hifi_L1000_QV20.triobinning.Trio_Specific.asm.dip.hap1.p_ctg.parental_only_kmer.trioeval_err_stdout.S_line"
 
 col_kmercount_hap = "#patKmer"
 table_trioeval = pd.read_csv(path_trioeval_s, delim_whitespace = True, names = ["S",  "seqName",     "#patKmer",  "#matKmer",  "#pat-pat",  "#pat-mat",  "#mat-pat",  "#mat-mat",  "seqLen"])

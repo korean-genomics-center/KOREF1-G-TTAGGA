@@ -22,7 +22,7 @@ list_read1_length = list()
 list_read2_length = list()
 
 for run in runs:
-    path_report = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F15_T5.noNbase.report.json"
+    path_report = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/{sampleid}/Trim_FQ/{sampleid}_L{run}_Trimmed_F15_T5.noNbase.report.json"
     with open(path_report, 'r') as fr:
         dict_report = json.load(fr)
         

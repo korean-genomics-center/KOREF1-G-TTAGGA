@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_YAK = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/yak/yak/yak"
+PATH_YAK = "/path/to/KOREF/Resources/Tools/yak/yak/yak"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -62,12 +62,12 @@ def run(path_fastq, path_bin_pat, path_bin_mat, path_save_binned, dir_tmp, dir_s
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
-    path_fastq = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.fastq"
-    paternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
-    maternal_count = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
-    path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.split_info.txt"
+    path_fastq = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Merged/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.fastq"
+    paternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/PATERNAL/Yak_Binning/PATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
+    maternal_count = "/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/WGS/Trio/MATERNAL/Yak_Binning/MATERNAL_Trimmed_F15_T5.noNbase.merged.yak"
+    path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Parental_Split/ONT_UL.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.Filter_L10kb_QV15.merged.split_info.txt"
     
     curr_time = int(time.time())
     run(

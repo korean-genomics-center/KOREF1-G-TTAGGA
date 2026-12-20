@@ -1,9 +1,9 @@
 #%%
 import subprocess, os, time
 
-PATH_SAMTOOLS = "/BiO/Research/Project2/Endangered_Jindo_Dog/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
-PATH_BWA = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/bwa/bwa_0.7.19/bwa-0.7.19/bwa"
-PATH_PAIRTOOLS = "/BiO/Access/yoonsung/anaconda3/envs/pairtools/bin/pairtools"
+PATH_SAMTOOLS = "/path/to/other_project/Resources/Tools/samtools/samtools_v1.17/samtools-1.17/bin/samtools"
+PATH_BWA = "/path/to/other_project/Resources/Tools/bwa/bwa_0.7.19/bwa-0.7.19/bwa"
+PATH_PAIRTOOLS = "/path/to/conda/envs/pairtools/bin/pairtools"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -92,15 +92,15 @@ cut -f1,2 {path_copy_asm}.fai > {path_save_asm_size};
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Initial_Assembly/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
+        path_asm = f"/path/to/other_project/Results/Genome_Assembly/Initial_Assembly/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
         
-        path_hic_1 = "/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ShortRead/HiC/KoGoral/Merged_Fastq/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5.R1.fq.gz"
-        path_hic_2 = "/BiO/Research/Project2/Endangered_Goral/Results/Input_Data_Filtering/ShortRead/HiC/KoGoral/Merged_Fastq/KoGoral.Merged.HiC_reads.fastp.trim_F15_T5.R2.fq.gz"
+        path_hic_1 = "/path/to/other_project/Results/Input_Data_Filtering/ShortRead/HiC/sample/Merged_Fastq/sample.Merged.HiC_reads.fastp.trim_F15_T5.R1.fq.gz"
+        path_hic_2 = "/path/to/other_project/Results/Input_Data_Filtering/ShortRead/HiC/sample/Merged_Fastq/sample.Merged.HiC_reads.fastp.trim_F15_T5.R2.fq.gz"
         
-        path_output_prefix = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment/Hap{hap}/HiC_Processing.Ref_KoGoral_DraftASM_Hap{hap}"
+        path_output_prefix = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment/Hap{hap}/HiC_Processing.Ref_sample_DraftASM_Hap{hap}"
         
         curr_time = int(time.time())
         run(
@@ -111,7 +111,7 @@ if __name__ == "__main__":
             f"{dir_workspace}/HiC_Alignment/tmp",
             f"{dir_workspace}/HiC_Alignment/sh",
             f"{dir_workspace}/HiC_Alignment/log",
-            f"HiC_Alignment.KoGoral.DraftASM.Hap{hap}.{curr_time}",
+            f"HiC_Alignment.sample.DraftASM.Hap{hap}.{curr_time}",
             32,
             [],
             []

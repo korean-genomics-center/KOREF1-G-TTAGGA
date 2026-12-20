@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_MOSDEPTH = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/mosdepth/mosdepth_v0.3.11/mosdepth"
+PATH_MOSDEPTH = "/path/to/KOREF/Resources/Tools/mosdepth/mosdepth_v0.3.11/mosdepth"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -65,7 +65,7 @@ def run(path_bam, path_reference, path_output_prefix, dir_tmp, dir_shell, dir_lo
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     dict_tgs_to_name = {
         "ONT": "ONT_UL.Filter_L10kb_QV15",
@@ -81,11 +81,11 @@ if __name__ == "__main__":
         for hap in [1, 2]:
             triobin = dict_hap_to_parental[hap]
                 
-            path_fasta_ref = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.fasta"
+            path_fasta_ref = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Reference_Fasta/Round8.SV_Polished_Fasta/PolishedASM.KOREF_S1.Trio_Specific.UpperCase.Polish_R8.SV.hap{hap}.fasta"
 
-            path_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Docker_Input/{tgs}.Hap{hap}.triobin_{dict_hap_to_parental[hap]}/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{name}.triobin_split.triobin_{triobin}.sorted.bam"
+            path_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Read_Alignment/Align.Winnowmap2/Align_PolishedASM.Polish_R8.SV/Primary_Alignment/Docker_Input/{tgs}.Hap{hap}.triobin_{dict_hap_to_parental[hap]}/Winnowmap_Align.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{name}.triobin_split.triobin_{triobin}.sorted.bam"
 
-            path_output_prefix = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{name}.triobin_split.triobin_{triobin}"
+            path_output_prefix = f"/path/to/KOREF/Results/KOREF_Assembly/Polishing/Variant_Call/Round8_SNV_Call/SNV_Filtering/Alignment_Depth/Mosdepth.Primary.Ref.KOREF_PolishedASM.Polish_R8.SV.hap{hap}.QRY.{name}.triobin_split.triobin_{triobin}"
 
             assert os.path.exists(path_fasta_ref)
             assert os.path.exists(path_bam)

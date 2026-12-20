@@ -1,9 +1,9 @@
 import os, time
 import subprocess
 
-PATH_CRAQ = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/CRAQ/CRAQ_v1.10/CRAQ/bin/craq"
-DIR_MINIMAP2 = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux"
-DIR_SAMTOOLS = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
+PATH_CRAQ = "/path/to/KOREF/Resources/Tools/CRAQ/CRAQ_v1.10/CRAQ/bin/craq"
+DIR_MINIMAP2 = "/path/to/KOREF/Resources/Tools/minimap2/minimap2_2.29_r1283/minimap2-2.29_x64-linux"
+DIR_SAMTOOLS = "/path/to/KOREF/Resources/Tools/Samtools/samtools-1.17/samtools-1.17/bin"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -78,16 +78,16 @@ if __name__ == "__main__":
         2:'m'
     }
     
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
 
     for hap in [1, 2]:
         
-        path_reference = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        path_reference = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
         
-        path_shortread_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2/Bwamem2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.IlluminaWGS.sorted.bam"
-        path_longread_bam = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.LongRead.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_Hifi_Merged.sorted.bam"
+        path_shortread_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.ShortRead.Bwamem2/Bwamem2_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.IlluminaWGS.sorted.bam"
+        path_longread_bam = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/Align.LongRead.Winnowmap/Winnowmap_Align.Ref.KOREF_FinalASM.hap{hap}.QRY.ONT_Hifi_Merged.sorted.bam"
         
-        dir_out = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}"
+        dir_out = f"/path/to/KOREF/Results/KOREF_Assembly/Assembly_Evaluation/CRAQ_Evaluation/CRAQ_Result/LongRead_Merged_All.ShortRead/Hap{hap}"
 
         assert os.path.exists(path_reference)
         assert os.path.exists(path_shortread_bam)

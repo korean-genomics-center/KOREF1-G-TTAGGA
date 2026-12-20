@@ -279,10 +279,10 @@ for seqname in list_seqname:
     list_name_val = seqname.split('_')
     seqname_repr = f"{list_name_val[0]}:{list_name_val[-2]}"
     
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Stat_{seqname}.Adapt_Filt.pickle", "rb") as frb:
         dict_seqname_to_stat_untrimmed = pickle.load(frb)
         
-    with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as frb:
+    with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Stat_{seqname}.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "rb") as frb:
         dict_seqname_to_stat_trimmed = pickle.load(frb)
         
     cnt_front_unt, cnt_end_unt = get_lowquality_base_count_from_end(dict_seqname_to_stat_untrimmed, 5000)
@@ -310,8 +310,8 @@ for seqname in list_seqname:
     del dict_seqname_to_stat_trimmed, dict_seqname_to_stat_untrimmed
     print(seqname)
 
-with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.pickle", "wb") as fwb:
+with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Adapter_Filtered/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.pickle", "wb") as fwb:
     pickle.dump(dict_seqname_to_lowqcnt_untrimmed, fwb)
     
-with open(f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "wb") as fwb:
+with open(f"/path/to/KOREF/Results/KOREF_Assembly/Input_Filtering/ONT/Edge_Trimmed/Stat_pickle/Edge_Lowq_Stat.Adapt_Filt.Edge_Trim_Front_1500_Tail_1500.pickle", "wb") as fwb:
     pickle.dump(dict_seqname_to_lowqcnt_trimmed, fwb)

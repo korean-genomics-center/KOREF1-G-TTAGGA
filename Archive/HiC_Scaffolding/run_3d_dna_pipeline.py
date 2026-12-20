@@ -1,8 +1,8 @@
 #%%
 import subprocess, os, time
 
-PATH_3DDNAPIPELINE = "/BiO/Research/Project2/Endangered_Goral/Resources/Tools/3D_DNA/3D_DNA_v201008/3d-dna-201008/run-asm-pipeline.sh"
-DIR_GAWK = "/BiO/Access/yoonsung/anaconda3/bin"
+PATH_3DDNAPIPELINE = "/path/to/other_project/Resources/Tools/3D_DNA/3D_DNA_v201008/3d-dna-201008/run-asm-pipeline.sh"
+DIR_GAWK = "/path/to/conda/bin"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -76,14 +76,14 @@ def run(path_asm, path_mnd, dir_save, dir_tmp, dir_shell, dir_log, jobname, n_jo
     )
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project2/Endangered_Goral/Analysis"
+    dir_workspace = "/path/to/other_project/Analysis"
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Initial_Assembly/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
+        path_asm = f"/path/to/other_project/Results/Genome_Assembly/Initial_Assembly/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.asm.hic.hap{hap}.p_ctg.fasta"
         
-        path_mnd = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.Juicer/Hap{hap}/aligned/merged_nodups.txt"
+        path_mnd = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/YaHS_Scaffolding/HiC_Alignment.Juicer/Hap{hap}/aligned/merged_nodups.txt"
         
-        dir_save = f"/BiO/Research/Project2/Endangered_Goral/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/KoGoral.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/3D_DNA_Scaffolding/Hap{hap}"
+        dir_save = f"/path/to/other_project/Results/Genome_Assembly/Assembly_Scaffolding/Hifiasm/sample.ont_L50kb_QV15.hifi_1kb_QV20.with_HiC.default_option/3D_DNA_Scaffolding/Hap{hap}"
         
         curr_time = int(time.time())
         run(
@@ -93,7 +93,7 @@ if __name__ == "__main__":
             f"{dir_workspace}/3D_DNA_Scaffolding/tmp",
             f"{dir_workspace}/3D_DNA_Scaffolding/sh",
             f"{dir_workspace}/3D_DNA_Scaffolding/log",
-            f"Job.3D_DNA_Scaffolding.KoGoral.DraftASM.Hap{hap}.{curr_time}",
+            f"Job.3D_DNA_Scaffolding.sample.DraftASM.Hap{hap}.{curr_time}",
             128,
             [],
             []

@@ -2,7 +2,7 @@ import pandas as pd
 import os, time
 import subprocess
 
-PATH_STAR = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Resources/Tools/STAR-2.7.10b/bin/Linux_x86_64/STAR"
+PATH_STAR = "/path/to/KOREF/Resources/Tools/STAR-2.7.10b/bin/Linux_x86_64/STAR"
 
 
 def get_context_for_qsub_submission(cmd, jobname, stderr_path, stdout_path, nthreads, hostname = list(), hold_jids = list()):
@@ -66,12 +66,12 @@ def run(path_asm, dir_save, dir_tmp, dir_shell, dir_log, jobname, n_jobs, hostna
 
 
 if __name__ == "__main__":
-    dir_workspace = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Workspace/Yoonsung/KOREF_Assembly/Analysis"
+    dir_workspace = "/path/to/KOREF/Workspace/KOREF_Assembly/Analysis"
     curr_time = int(time.time())
     
     for hap in [1, 2]:
-        path_asm = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
-        dir_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Reference/Hap{hap}"
+        path_asm = f"/path/to/KOREF/Results/KOREF_Assembly/Final_Assembly/FinalASM.KOREF_S1.Trio_Specific.hap{hap}.Reordered.fasta"
+        dir_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/CAT_Annotation/ShortRead_Alignment/STAR_Reference/Hap{hap}"
 
         curr_time = int(time.time())
         run(

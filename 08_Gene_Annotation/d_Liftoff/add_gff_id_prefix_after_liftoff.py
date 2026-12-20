@@ -32,15 +32,15 @@ def add_prefix_to_dict_gff(dict_gff, prefix):
 #%%
 
 if __name__ == "__main2__":
-    path_gff = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.GRCh38_primary_GENCODEv49.To.KOREF1_G_ASM_Hap2/liftoff_annotation.KOREF1_G_ASM_Hap2.from_GRCh38_primary_GENCODEv49.annotate.gff3_polished"
+    path_gff = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.GRCh38_primary_GENCODEv49.To.KOREF1_G_ASM_Hap2/liftoff_annotation.KOREF1_G_ASM_Hap2.from_GRCh38_primary_GENCODEv49.annotate.gff3_polished"
     prefix = "GRCh38"
-    path_save = "/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.GRCh38_primary_GENCODEv49.To.KOREF1_G_ASM_Hap2/liftoff_annotation.KOREF1_G_ASM_Hap2.from_GRCh38_primary_GENCODEv49.annotate.prefix_add.gff3_polished"
+    path_save = "/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.GRCh38_primary_GENCODEv49.To.KOREF1_G_ASM_Hap2/liftoff_annotation.KOREF1_G_ASM_Hap2.from_GRCh38_primary_GENCODEv49.annotate.prefix_add.gff3_polished"
     run(path_gff, prefix, path_save)
 # %%
 
 if __name__ == "__main__":
     for hap in [1, 2]:
-        path_gff = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.CHM13v2_GENCODEv35_CATLiftoff.To.KOREF1_G_ASM_Hap{hap}/liftoff_annotation.KOREF1_G_ASM_Hap{hap}.from_CHM13v2_GENCODEv35_CATLiftoff.annotate.gff3_polished"
+        path_gff = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.CHM13v2_GENCODEv35_CATLiftoff.To.KOREF1_G_ASM_Hap{hap}/liftoff_annotation.KOREF1_G_ASM_Hap{hap}.from_CHM13v2_GENCODEv35_CATLiftoff.annotate.gff3_polished"
         prefix = "CHM13"
-        path_save = f"/BiO/Research/Project1/KOREF_PersonalMultiomicsReference/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.CHM13v2_GENCODEv35_CATLiftoff.To.KOREF1_G_ASM_Hap{hap}/liftoff_annotation.KOREF1_G_ASM_Hap{hap}.from_CHM13v2_GENCODEv35_CATLiftoff.annotate.prefix_add.gff3_polished"
+        path_save = f"/path/to/KOREF/Results/KOREF_Assembly/Gene_Annotation/Liftoff/From.CHM13v2_GENCODEv35_CATLiftoff.To.KOREF1_G_ASM_Hap{hap}/liftoff_annotation.KOREF1_G_ASM_Hap{hap}.from_CHM13v2_GENCODEv35_CATLiftoff.annotate.prefix_add.gff3_polished"
         run(path_gff, prefix, path_save)
