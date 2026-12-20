@@ -1,0 +1,16 @@
+strategy_class	haplotype	rDNA_gaps	rDNA_filled_bp	CenSat_gaps	CenSat_filled_bp	AcroPArm_gaps	AcroPArm_filled_bp	SD_gaps	SD_filled_bp	TeloSubtelo_gaps	TeloSubtelo_filled_bp	OtherRepeat_gaps	OtherRepeat_filled_bp	Unique_gaps	Unique_filled_bp
+terminal end restored by local assembly	hap1	0	0	1	2791608	0	0	0	0	0	0	0	0	0	0
+terminal end restored by local assembly	hap2	0	0	0	0	0	0	1	96392	0	0	0	0	0	0
+terminal end restored by local assembly	diploid	0	0	1	2791608	0	0	1	96392	0	0	0	0	0	0
+unplaced scaffold	hap1	1	240539	6	2520814	0	0	0	0	0	0	0	0	0	0
+unplaced scaffold	hap2	4	163276	2	329137	0	0	0	0	0	0	0	0	0	0
+unplaced scaffold	diploid	5	403815	8	2849951	0	0	0	0	0	0	0	0	0	0
+binned HiFi re-assembly (hifiasm)	hap1	0	0	4	374717	0	0	0	0	0	0	5	99401	0	0
+binned HiFi re-assembly (hifiasm)	hap2	0	0	11	558082	0	0	0	0	1	829875	1	0	0	0
+binned HiFi re-assembly (hifiasm)	diploid	0	0	15	932799	0	0	0	0	1	829875	6	99401	0	0
+binned HiFi re-assembly (Flye)	hap1	0	0	1	792	0	0	0	0	0	0	0	0	1	704736
+binned HiFi re-assembly (Flye)	hap2	0	0	0	0	0	0	0	0	0	0	1	43383	0	0
+binned HiFi re-assembly (Flye)	diploid	0	0	1	792	0	0	0	0	0	0	1	43383	1	704736
+contig chaining	hap1	1	592136	0	0	0	0	0	0	1	5622	1	7975	1	5243
+contig chaining	hap2	0	0	2	7899099	0	0	0	0	0	0	0	0	0	0
+contig chaining	diploid	1	592136	2	7899099	0	0	0	0	1	5622	1	7975	1	5243

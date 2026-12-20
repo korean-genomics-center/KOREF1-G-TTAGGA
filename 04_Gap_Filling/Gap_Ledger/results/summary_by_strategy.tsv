@@ -1,0 +1,7 @@
+strategy_class	hap1_gaps	hap1_N_bp	hap1_filled_bp_final	hap2_gaps	hap2_N_bp	hap2_filled_bp_final	diploid_gaps	diploid_N_bp	diploid_filled_bp_final
+terminal end restored by local assembly	1	100	2791608	1	100	96392	2	200	2888000
+unplaced scaffold	7	2491607	2761353	6	701082	492413	13	3192689	3253766
+binned HiFi re-assembly (hifiasm)	9	120154	474118	13	940618	1387957	22	1060772	1862075
+binned HiFi re-assembly (Flye)	2	700590	705528	1	43378	43383	3	743968	748911
+contig chaining	4	29786	610976	2	200	7899099	6	29986	8510075
+TOTAL	23	3342237	7343583	23	1685378	9919244	46	5027615	17262827
