@@ -4,7 +4,7 @@
 
 **KOREF1-G-TTAGGA** is the Telomere-to-Telomere Accurate and Gapless Genome Assembly (TTAGGA) of KOREF1, a Korean male donor (sample KOREF-S1). It is a diploid assembly with fully phased paternal and maternal haplotypes, built from PacBio HiFi, Oxford Nanopore ultra-long and parental short reads. Both haplotypes are gapless and telomere-to-telomere for every chromosome. The assembly is integrated with over a decade of multi-omic data from the same person (genome, transcriptome, epigenome, proteome, microbiome and clinical data). Reference materials from the same donor are also available: a B lymphoblastoid cell line (KCLB #60211) and an iPSC line.
 
-All data are open access without any restriction.
+All data are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) and can be downloaded without registration.
 
 - Portal: **<https://koreanreference.org>**
 - Dataset page: <https://koreanreference.org/datasets/KOREF1-G-TTAGGA/>
@@ -119,11 +119,12 @@ The scripts that produced, evaluated and annotated the assembly, ordered by stag
 
 ## Data reuse and license
 
-All KOREF data are released as open access without any restriction. If you use KOREF1-G-TTAGGA, please cite the reference publication below.
+All KOREF data are released under CC BY 4.0, without registration or application. If you use KOREF1-G-TTAGGA, please cite the article and the Zenodo record below.
 
 ### KOREF1-G-TTAGGA
 
 - Bhak J, Kwon Y, Shin D-H, An K, Choi H, Park S, Yoon C, Choi Y, et al. [Telomere-to-Telomere Accurate and Gapless Korean Standard Reference Genome](https://doi.org/10.1101/2025.11.17.688257). bioRxiv, 2025. *Preprint, not peer reviewed.*
+- Bhak J, et al. [KOREF1-G-TTAGGA: Telomere-to-Telomere Accurate and Gapless Korean Standard Reference Genome](https://doi.org/10.5281/zenodo.22064223). Zenodo, 2026. Assemblies, annotations, quality-control tracks and analysis code (version 1.1).
 
 ### Earlier KOREF releases
 
