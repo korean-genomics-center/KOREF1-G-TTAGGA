@@ -41,7 +41,7 @@ All files are served over HTTPS from `koreanreference.org`. FASTA, GFF3, BED and
 - [KOREF1_HAP1.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1.1/assemblies/KOREF1_HAP1/annotation/genes.gff3.gz)
 - [KOREF1_HAP2.genes.gff3.gz](https://koreanreference.org/data/releases/korefome-p0-reference-v1.1/assemblies/KOREF1_HAP2/annotation/genes.gff3.gz)
 
-Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Liftoff of GENCODE (GRCh38) and the CHM13 annotation. Version 1.1 has 19,368 paternal and 20,219 maternal protein-coding genes. It corrects the names of three HLA-DRB genes and returns 248 genes from `protein_coding` to `unknown_likely_coding`; coordinates and identifiers did not change.
+Gene models from the Comparative Annotation Toolkit (CAT), supplemented with Liftoff of GENCODE (GRCh38) and the CHM13 annotation. Version 1.1 has 19,368 paternal and 20,219 maternal protein-coding genes. It corrects the names of three HLA-DRB genes and returns 248 genes from `protein_coding` to `unknown_likely_coding`; coordinates and identifiers did not change (see [Versions](#versions)).
 
 ### Repeat annotation
 
@@ -116,6 +116,16 @@ The scripts that produced, evaluated and annotated the assembly, ordered by stag
 | `11_Release_tracks/` | Scripts that made the annotation and quality-control tracks of the release |
 | `figures/` | Main figures of the article (PDF and PNG) with the script of each figure |
 | `common/` · `Archive/` | Shared helpers, and superseded branches |
+
+## Versions
+
+**1.1 (2026-12-18)** is the current version. It is the version described in the article and deposited in [Zenodo](https://doi.org/10.5281/zenodo.22064223). The sequence of the nuclear haplotypes is the same as in version 1.0. Version 1.1 corrects the gene annotation and the mitochondrial genome:
+
+- **Protein-coding gene count.** 248 genes (63 paternal, 185 maternal) lie at the locus of a protein-coding gene, but their coding sequence shares no exon on the same strand with an annotated gene of T2T-CHM13 or GRCh38: it lies on the opposite strand, in an intron, or outside the gene. Version 1.0 counted them as `protein_coding` from their position alone; version 1.1 labels them `unknown_likely_coding`. Genes labelled `protein_coding`: 19,368 paternal (19,431 in version 1.0) and 20,219 maternal (20,404). These genes carry the attribute `changed_in_version=1.1`.
+- **HLA-DRB gene names.** On the paternal haplotype, `KOREF1_ASM_G0061362` is HLA-DRB1 (no symbol in version 1.0), and `KOREF1_ASM_G0061358` and `KOREF1_ASM_G0061359` are HLA-DRB4 (HLA-DRB6 in version 1.0). On the maternal haplotype, `KOREF1_ASM_G0063399` is HLA-DRB3 (HLA-DRB5 in version 1.0). Iso-Seq reads at each locus carry the complete coding sequence of the corrected gene. The old names are kept in the attribute `previous_gene_name`.
+- **Mitochondrial genome version 2.** chrM:14,533 (rCRS position 15110) is G instead of A; 98% of the HiFi reads carry G. The boundaries of all 37 mitochondrial genes now follow the rCRS record NC_012920.1, so that `MT-ATP6` starts at 7,950 instead of 8,076 and includes its first 42 codons.
+
+Coordinates, gene identifiers and the total number of genes did not change.
 
 ## Data reuse and license
 
