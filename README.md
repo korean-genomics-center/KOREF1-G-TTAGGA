@@ -147,5 +147,5 @@ All KOREF data are released under CC BY 4.0, without registration or application
 
 Korean Genomics Center (KOGIC), Ulsan National Institute of Science and Technology (UNIST)
 
-- Questions about the research and the data: Jihun Bhak, jihun147278@gmail.com
-- Principal investigator: Jong Hwa Bhak, jongbhak@genomics.org
+- General inquiries: Jong Hwa Bhak, principal investigator (jongbhak@genomics.org, jongbhak@gmail.com, jongbhak@unist.ac.kr)
+- Questions about the research and the data: Jihun Bhak, main researcher (jihun147278@gmail.com)
